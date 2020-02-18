@@ -26,4 +26,4 @@ The Idle plugin offers a built in screensaver for wayfire. It has options to cho
 a2 = /opt/xscreensaver/bin/xscreensaver -nosplash
 a3 = swayidle timeout 60 '/opt/xscreensaver/bin/xscreensaver-command -activate' resume '/opt/xscreensaver/bin/xscreensaver-command -deactivate'
 ```
-Change the prefix accordingly. The first will start the daemon and the second will activate the screensaver after 60 seconds of inactivity. You may change this value to your liking but the timeout specified must be less than that specified in xscreensaver settings via xscreensaver-demo. Note that swayidle timeout is in seconds and xscreensaver timeout is in minutes.
+Change the prefix accordingly. The first will start the daemon and the second will activate the screensaver after 60 seconds of inactivity. You may change this value to your liking.
