@@ -1,0 +1,391 @@
+# Tutorial
+
+**Table of contents**
+
+- [Default key-bindings](#default-key-bindings)
+- [Using Wayfire](#using-wayfire)
+  - [Opening terminals and moving around](#opening-terminals-and-moving-around)
+  - [Opening other applications](#opening-other-applications)
+  - [Closing windows](#closing-windows)
+  - [Moving windows](#moving-windows)
+  - [Resizing windows](#resizing-windows)
+  - [Switching between windows](#switching-between-windows)
+  - [Positioning windows](#positioning-windows)
+  - [Using workspaces](#using-workspaces)
+  - [Moving windows to workspaces](#moving-windows-to-workspaces)
+  - [Changing the opacity](#changing-the-opacity)
+  - [Reloading the configuration](#reloading-the-configuration)
+  - [Exiting Wayfire](#exiting-wayfire)
+- [Configuring Wayfire](#configuring-wayfire)
+  - [Setting your keyboard layout](#setting-your-keyboard-layout)
+  - [Terminal](#terminal)
+  - [Application launcher](#application-launcher)
+  - [Setting the wallpaper](#setting-the-wallpaper)
+  - [Adding a panel and dock](#adding-a-panel-and-dock)
+  - [Configuring your outputs](#configuring-your-outputs)
+  - [Idle configuration](#idle-configuration)
+  - [Screen locker](#screen-locker)
+  - [Changing the volume](#changing-the-volume)
+  - [Taking screenshots](#taking-screenshots)
+  - [Creating screencasts](#creating-screencasts)
+  - [Automatically maximizing windows](#automatically-maximizing-windows)
+
+## Default key-bindings
+
+Here is an overview (non-exhaustive) of the key-bindings you can find in the [`wayfire.ini`] config file:
+
+[`wayfire.ini`]: https://github.com/WayfireWM/wayfire/blob/master/wayfire.ini
+
+- <kbd>Super</kbd> ⇒ Overview all workspaces.
+- <kbd>Super</kbd> + <kbd>Enter</kbd> ⇒ Open a terminal ([Alacritty]).
+- <kbd>Super</kbd> + <kbd>Shift</kbd> + <kbd>Enter</kbd> ⇒ Open the launcher ([Launcher]).
+- <kbd>Super</kbd> + <kbd>w</kbd> ⇒ Close window.
+- <kbd>Super</kbd> + <kbd>Tab</kbd> ⇒ Preview windows and select the next window; add <kbd>Shift</kbd> for previous.
+- <kbd>Super</kbd> + <kbd>n</kbd> ⇒ Select the next window.
+- <kbd>Super</kbd> + [<kbd>Up</kbd><kbd>Down</kbd><kbd>Left</kbd><kbd>Right</kbd><kbd>Home</kbd><kbd>End</kbd>] ⇒ Arrange window into a grid; add <kbd>Shift</kbd> for bottom.
+- <kbd>Super</kbd> + [<kbd>h</kbd><kbd>j</kbd><kbd>k</kbd><kbd>l</kbd>] ⇒ Switch to adjacent workspace; add <kbd>Shift</kbd> to move with the focused window.
+- <kbd>Super</kbd> + <kbd>Control</kbd> + [<kbd>h</kbd><kbd>l</kbd>] ⇒ Switch to the previous or next workspace, by using the cube.
+- <kbd>Super</kbd> + <kbd>m</kbd> ⇒ Move focus to the next output (monitor); add <kbd>Shift</kbd> to move with the focused window.
+
+[Alacritty]: https://github.com/alacritty/alacritty
+[Launcher]: https://github.com/alexherbo2/launcher
+
+**Note** that you probably need to adapt the applications, such as the _terminal_ and _launcher_, in your config file.
+
+## Using Wayfire
+
+### Opening terminals and moving around
+
+One very basic operation is opening a new terminal.
+By pressing <kbd>Super</kbd> + <kbd>Enter</kbd>, a new terminal will be opened.
+By default, the key-binding opens [Alacritty].
+
+[Alacritty]: https://github.com/alacritty/alacritty
+
+![open-terminal](https://github.com/alexherbo2/wayfire-resources/raw/master/demos/open-terminal/2020-02-18_17:31:03.gif)
+
+### Opening other applications
+
+Aside from opening applications from a terminal, you can also use the handy [Launcher] which is opened by pressing <kbd>Super</kbd> + <kbd>Shift</kbd> + <kbd>Enter</kbd> by default.
+It runs with [fzf] and [Alacritty] by default.
+
+![open-applications](https://github.com/alexherbo2/wayfire-resources/raw/master/demos/open-applications/2020-02-18_17:39:34.gif)
+
+Additionally, if you have applications you open very frequently, you can create a key-binding for starting the application directly.
+See the section [Configuring Wayfire](#configuring-wayfire) for details.
+
+[Launcher]: https://github.com/alexherbo2/launcher
+[fzf]: https://github.com/junegunn/fzf
+[Alacritty]: https://github.com/alacritty/alacritty
+
+### Closing windows
+
+If an application does not provide a mechanism for closing (most applications provide a menu, the middle mouse button for tabs, the escape key or a shortcut like <kbd>Control</kbd> + <kbd>w</kbd> to close), you can press <kbd>Super</kbd> + <kbd>w</kbd> or <kbd>Super</kbd> and middle mouse button to close a window.
+
+![close-window](https://github.com/alexherbo2/wayfire-resources/raw/master/demos/close-window/2020-02-18_17:41:03.gif)
+
+### Moving windows
+
+By dragging the window’s title bar with your mouse you can move the window around.
+You can also drag windows by holding down <kbd>Super</kbd> and left mouse button.
+
+![drag-window](https://github.com/alexherbo2/wayfire-resources/raw/master/demos/drag-window/2020-02-18_16:49:54.gif)
+
+### Resizing windows
+
+By grabbing the borders and moving them you can resize the window.
+You can also do that by holding down <kbd>Super</kbd> and right mouse button.
+
+![resize-window](https://github.com/alexherbo2/wayfire-resources/raw/master/demos/resize-window/2020-02-18_17:44:25.gif)
+
+### Switching between windows
+
+By pressing <kbd>Super</kbd> + <kbd>Tab</kbd>, you can preview the windows in the current workspace and select the next window; add <kbd>Shift</kbd> for previous.
+To switch without animation, press <kbd>Super</kbd> + <kbd>n</kbd>.
+
+![switch-between-windows](https://github.com/alexherbo2/wayfire-resources/raw/master/demos/switch-between-windows/2020-02-18_17:24:41.gif)
+
+### Positioning windows
+
+Press <kbd>Super</kbd> and the arrow keys for arranging windows into a grid of 2 cells.
+Press <kbd>Super</kbd> + [<kbd>Home</kbd><kbd>End</kbd>] for arranging windows into a grid of 4 cells; add <kbd>Shift</kbd> for bottom.
+
+![grid](https://github.com/alexherbo2/wayfire-resources/raw/master/demos/grid/2020-02-18_16:21:37.gif)
+
+### Using workspaces
+
+Workspaces are an easy way to group a set of windows.
+Wayfire allows you to arrange your workspaces spatially, rather than linearly.
+By default, there is 9 – 3 horizontal and 3 vertical – workspaces, and you are on the first workspace.
+
+To switch to another workspace, press <kbd>Super</kbd> + [HJKL]; add <kbd>Shift</kbd> to move with the focused window.
+
+[HJKL]: https://en.wikipedia.org/wiki/Arrow_keys#HJKL_keys
+
+![switch-to-workspace](https://github.com/alexherbo2/wayfire-resources/raw/master/demos/switch-to-workspace/2020-02-18_17:59:00.gif)
+
+You can also use the cube, by holding <kbd>Super</kbd> + <kbd>Shift</kbd> and left mouse button,
+or via the keyboard with <kbd>Super</kbd> + <kbd>Control</kbd> + [<kbd>h</kbd><kbd>l</kbd>].
+
+![cube](https://github.com/alexherbo2/wayfire-resources/raw/master/demos/cube/2020-02-18_18:23:53.gif)
+
+Pressing <kbd>Super</kbd> allows you to preview all workspaces in the current output.
+You can use your mouse to select a workspace.
+[HJKL], <kbd>Home</kbd>, <kbd>End</kbd> and <kbd>f</kbd> can be used to select a workspace with your keyboard.
+
+![expo](https://github.com/alexherbo2/wayfire-resources/raw/master/demos/expo/2020-02-18_18:43:52.gif)
+
+### Moving windows to workspaces
+
+To move a window to another workspace, simply press <kbd>Super</kbd> + <kbd>Shift</kbd> + [HJKL].
+
+### Changing the opacity
+
+When the modifier key <kbd>Super</kbd> is held down, you can scroll down and up to adjust the opacity of the window.
+
+### Reloading the configuration
+
+To reload the configuration, simply save the config file.
+Most of the options are automatically reloaded.
+
+### Exiting Wayfire
+
+Press <kbd>Super</kbd> + <kbd>Shift</kbd> + <kbd>Escape</kbd>.
+
+## Configuring Wayfire
+
+To change the configuration of Wayfire, copy [`wayfire.ini`] to `~/.config/wayfire.ini` and edit it with a text editor.
+For a complete reference, see the [Configuration] document.
+
+[Configuration]: configuration.md
+[Autostart]: configuration.md#autostart
+[Command]: configuration.md#command
+[Idle]: configuration.md#idle
+[Input]: configuration.md#input
+[Window rules]: configuration.md#window-rules
+
+### Setting your keyboard layout
+
+`~/.config/wayfire.ini`
+
+``` ini
+[input]
+xkb_layout = us,fr
+```
+
+See [Input] for more information.
+
+### Terminal
+
+Open [Alacritty], [kitty] or another terminal:
+
+`~/.config/wayfire.ini`
+
+``` ini
+[command]
+binding_terminal = <super> KEY_ENTER
+command_terminal = alacritty
+```
+
+[Alacritty]: https://github.com/alacritty/alacritty
+[kitty]: https://sw.kovidgoyal.net/kitty/
+
+See [Command] for more information.
+
+### Application launcher
+
+Run the [Launcher] with [fzf] and [Alacritty]:
+
+`~/.config/wayfire.ini`
+
+``` ini
+[command]
+binding_launcher = <super> <shift> KEY_ENTER
+command_launcher = alacritty --command sh -c 'nohup launcher $(launcher | fzf) > /dev/null'
+```
+
+[Launcher]: https://github.com/alexherbo2/launcher
+[fzf]: https://github.com/junegunn/fzf
+[Alacritty]: https://github.com/alacritty/alacritty
+
+See [Command] for more information.
+
+You might prefer a graphical launcher, similar to [dmenu]:
+
+- [Wofi]
+
+[dmenu]: https://tools.suckless.org/dmenu/
+[Wofi]: https://hg.sr.ht/~scoopta/wofi
+
+### Setting the wallpaper
+
+You can use `wf-background`, provided by [wf-shell].
+
+[wf-shell]: https://github.com/WayfireWM/wf-shell
+
+`~/.config/wayfire.ini`
+
+``` ini
+[autostart]
+background = wf-background
+```
+
+See [Autostart] for more information.
+
+If you prefer [swaybg], adapt the command as follows.
+
+**Example** – Simple:
+
+``` sh
+swaybg --image /path/to/wallpaper.webp
+```
+
+**Example** – Random wallpaper:
+
+``` sh
+find -L /path/to/wallpapers -type f | sort -R | head -n 1 | xargs swaybg --image
+```
+
+[swaybg]: https://github.com/swaywm/swaybg
+
+### Adding a panel and dock
+
+You can use `wf-panel` and `wf-dock`, provided by [wf-shell].
+
+[wf-shell]: https://github.com/WayfireWM/wf-shell
+
+`~/.config/wayfire.ini`
+
+``` ini
+[autostart]
+panel = wf-panel
+dock = wf-dock
+```
+
+You can also use [Waybar] if you prefer it.
+
+[Waybar]: https://github.com/Alexays/Waybar
+
+See [Autostart] for more information.
+
+### Configuring your outputs
+
+Example configuration with [kanshi]:
+
+`~/.config/kanshi/config`
+
+```
+{
+  output eDP-1 mode 1920x1080 position 0,0
+}
+{
+  output eDP-1 mode 1920x1080 position 0,900
+  output HDMI-A-1 mode 1440x900 position 0,0
+}
+```
+
+[kanshi]: https://wayland.emersion.fr/kanshi/
+
+You can get the names of your outputs with [wlr-randr].
+
+[wlr-randr]: https://github.com/emersion/wlr-randr
+
+And start [kanshi] on startup with [Autostart].
+
+### Idle configuration
+
+Example configuration with [swayidle] and [swaylock]:
+
+`~/.config/wayfire.ini`
+
+``` ini
+[autostart]
+idle = swayidle before-sleep swaylock
+
+[idle]
+toggle = <super> KEY_Z
+screensaver_timeout = 300
+dpms_timeout = 600
+```
+
+- Disables the compositor going idle with <kbd>Super</kbd> + <kbd>z</kbd>.
+- This will lock your screen after 300 seconds of inactivity, then turn off
+your displays after another 300 seconds.
+
+[swayidle]: https://github.com/swaywm/swayidle
+[swaylock]: https://github.com/swaywm/swaylock
+
+See [Autostart] and [Idle] for more information.
+
+### Screen locker
+
+Lock your screen with [swaylock]:
+
+`~/.config/wayfire.ini`
+
+``` ini
+[command]
+binding_lock = <super> KEY_ESC
+command_lock = swaylock
+```
+
+See [Command] for more information.
+
+### Changing the volume
+
+Changing the volume with [ALSA]:
+
+`~/.config/wayfire.ini`
+
+``` ini
+[command]
+repeatable_binding_volume_up = KEY_VOLUMEUP
+command_volume_up = amixer set Master 5%+
+repeatable_binding_volume_down = KEY_VOLUMEDOWN
+command_volume_down = amixer set Master 5%-
+binding_mute = KEY_MUTE
+command_mute = amixer set Master toggle
+```
+
+[ALSA]: https://alsa-project.org
+
+See [Command] for more information.
+
+### Taking screenshots
+
+Taking screenshots with [grim] and [slurp]:
+
+`~/.config/wayfire.ini`
+
+``` ini
+[command]
+binding_screenshot = KEY_PRINT
+command_screenshot = grim $(date '+%F_%T').webp
+binding_screenshot_interactive = <shift> KEY_PRINT
+command_screenshot_interactive = slurp | grim -g - $(date '+%F_%T').webp
+```
+
+[grim]: https://wayland.emersion.fr/grim/
+[slurp]: https://wayland.emersion.fr/slurp/
+
+See [Command] for more information.
+
+### Creating screencasts
+
+See [wf-recorder] and [wlrobs].
+
+[wf-recorder]: https://github.com/ammen99/wf-recorder
+[wlrobs]: https://hg.sr.ht/~scoopta/wlrobs
+
+### Automatically maximizing windows
+
+You can maximize specific windows by default with the following command:
+
+`~/.config/wayfire.ini`
+
+``` ini
+[window-rules]
+alacritty = app-id Alacritty created -> set maximized
+```
+
+See [Window rules] for more information.
