@@ -1,0 +1,1515 @@
+# Configuration file and options
+
+**Table of contents**
+
+- [Overview](#overview)
+- [Syntax](#syntax)
+- [Values](#values)
+- [Options](#options)
+  - [Accessibility](#accessibility)
+    - [Invert](#invert)
+    - [Zoom](#zoom)
+  - [Desktop](#desktop)
+    - [Alpha](#alpha)
+    - [Cube](#cube)
+    - [Expo](#expo)
+    - [Idle](#idle)
+    - [Output switcher](#output-switcher)
+    - [Window rules](#window-rules)
+    - [Viewport switcher](#viewport-switcher)
+    - [Viewport swipe](#viewport-swipe)
+  - [Effects](#effects)
+    - [Animate](#animate)
+    - [Blur](#blur)
+    - [Decoration](#decoration)
+    - [Fisheye](#fisheye)
+    - [Wobbly](#wobbly)
+    - [Window rotate](#window-rotate)
+  - [General](#general)
+    - [Autostart](#autostart)
+    - [Command](#command)
+    - [Core](#core)
+    - [Input](#input)
+  - [Window management](#window-management)
+    - [Fast switcher](#fast-switcher)
+    - [Grid](#grid)
+    - [Move](#move)
+    - [Place](#place)
+    - [Simple tile](#simple-tile)
+    - [Switcher](#switcher)
+    - [Resize](#resize)
+
+## Overview
+
+The Wayfire configuration file uses an [INI] file format, similar to [Git].
+It contains a number of options that affect the Wayland compositor’s behavior.
+
+[Example](https://github.com/WayfireWM/wayfire/blob/master/wayfire.ini)
+
+[INI]: https://en.wikipedia.org/wiki/INI_file
+[Git]: https://git-scm.com
+
+###### Notation
+
+The variables are divided into sections, wherein the fully qualified variable name of the variable itself is the last dot-separated segment and the section name is everything before the last dot.
+
+## Syntax
+
+The syntax is fairly flexible and permissive; whitespaces are mostly ignored.
+The `#` characters begin comments to the end of line, blank lines are ignored.
+
+The file consists of sections and variables.
+A section begins with the name of the section in square brackets and continues until the next section begins.
+Each variable must belong to some section, which means that there must be a section header before the first setting of a variable.
+
+All the other lines (and the remainder of the line after the section header) are recognized as setting variables, in the form `name = value`.
+
+## Values
+
+Values of many variables are treated as a simple string, but there are variables that take values of specific types and there are rules as to how to spell them.
+
+###### `boolean`
+
+When a variable is said to take a boolean value, `true` or `false`.
+
+###### `integer`
+
+The value for numbers.
+
+###### `double`
+
+The value for floating point numbers.
+
+###### `color`
+
+The value for a variable that takes a color is a tuple of four floating point numbers (between 0 and 1) in [RGBA] format.
+
+[RGBA]: https://en.wikipedia.org/wiki/RGBA_color_model
+
+###### `key`
+
+The value represents a key combo, also called chord.
+A key combo is a key sequence in which the keys are pressed at the same time.
+
+Keys are space-separated and can be:
+
+- Modifier
+  - `<shift>`
+  - `<ctrl>`
+  - `<alt>`
+  - `<super>`
+- Key
+- Button
+
+See [Keys] for a complete reference of key and button names.
+The document is based on [`input-event-codes.h`] from the [Linux] kernel.
+
+[Keys]: keys.txt
+[Linux]: https://kernel.org
+[`input-event-codes.h`]: https://git.kernel.org/pub/scm/linux/kernel/git/stable/linux.git/tree/include/uapi/linux/input-event-codes.h
+
+Multiple key combo can be specified by separating them with `|`.
+
+[`key`]: #key
+
+###### `gesture`
+
+The value represents a touchscreen gesture, as follows:
+
+```
+pinch [in|out] <finger-count>
+swipe [up|down|left|right] <finger-count>
+edge-swipe [up|down|left|right]
+```
+
+Defined in:
+
+- [`wf-config/src/types.cpp`](https://github.com/WayfireWM/wf-config/blob/master/src/types.cpp)
+
+###### `criteria`
+
+The value represents command criteria to affect certain windows, as follows:
+
+```
+title [is|contains] <string>
+app-id [is|contains] <string>
+type is [toplevel|x-or|unmanaged|background|panel|overlay|unknown]
+focuseable is <boolean>
+```
+
+Parenthesis `(…)` and logical operators `!`, `&&` and `||` are supported.
+
+Defined in:
+
+- [`plugins/matcher/matcher-ast.cpp`](https://github.com/WayfireWM/wayfire/blob/master/plugins/matcher/matcher-ast.cpp)
+- [`plugins/matcher/matcher.cpp`](https://github.com/WayfireWM/wayfire/blob/master/plugins/matcher/matcher.cpp)
+
+[`criteria`]: #criteria
+
+## Options
+
+### Accessibility
+
+#### Invert
+
+A plugin to invert the colors of the whole output.
+
+Defined in:
+
+- [`metadata/invert.xml`](https://github.com/WayfireWM/wayfire/blob/master/metadata/invert.xml)
+- [`plugins/single_plugins/invert.cpp`](https://github.com/WayfireWM/wayfire/blob/master/plugins/single_plugins/invert.cpp)
+
+###### `invert.toggle`
+
+Inverts the colors of the whole output with the specified key.
+
+#### Zoom
+
+A plugin to zoom in the desktop with the mouse.
+
+Defined in:
+
+- [`metadata/zoom.xml`](https://github.com/WayfireWM/wayfire/blob/master/metadata/zoom.xml)
+- [`plugins/single_plugins/zoom.cpp`](https://github.com/WayfireWM/wayfire/blob/master/plugins/single_plugins/zoom.cpp)
+
+###### `zoom.modifier`
+
+Scrolls with the specified modifier to zoom in and out.
+
+###### `zoom.smoothing_duration`
+
+Sets the smoothing duration in milliseconds.
+The default is **300**.
+
+###### `zoom.speed`
+
+Sets the speed factor for zooming.
+The default is **0.01**.
+
+### Desktop
+
+#### Alpha
+
+A plugin to change the opacity of windows.
+
+Defined in:
+
+- [`metadata/alpha.xml`](https://github.com/WayfireWM/wayfire/blob/master/metadata/alpha.xml)
+- [`plugins/single_plugins/alpha.cpp`](https://github.com/WayfireWM/wayfire/blob/master/plugins/single_plugins/alpha.cpp)
+
+###### `alpha.min_value`
+
+Sets the minimum opacity of the window between 0 (completely transparent) and 1 (completely opaque).
+The default is **0.1**.
+
+###### `alpha.modifier`
+
+When the modifier key is held down, you can scroll down and up to adjust the opacity of the window.
+
+#### Cube
+
+A plugin to show the current workspace row as a cube.
+
+![cube](https://github.com/alexherbo2/wayfire-resources/raw/master/demos/cube/2020-02-18_18:23:53.gif)
+
+Defined in:
+
+- [`metadata/cube.xml`](https://github.com/WayfireWM/wayfire/blob/master/metadata/cube.xml)
+- [`plugins/cube/cube.cpp`](https://github.com/WayfireWM/wayfire/blob/master/plugins/cube/cube.cpp)
+- [`plugins/cube/cube.hpp`](https://github.com/WayfireWM/wayfire/blob/master/plugins/cube/cube.hpp)
+- [`plugins/cube/cubemap.hpp`](https://github.com/WayfireWM/wayfire/blob/master/plugins/cube/cubemap.hpp)
+- [`plugins/cube/simple-background.hpp`](https://github.com/WayfireWM/wayfire/blob/master/plugins/cube/simple-background.hpp)
+- [`plugins/cube/skydome.hpp`](https://github.com/WayfireWM/wayfire/blob/master/plugins/cube/skydome.hpp)
+
+###### `cube.activate`
+
+Activates the cube with the specified button.
+
+###### `cube.background`
+
+Sets the background color for the simple background mode.
+The default is `0.1 0.1 0.1 1.0`.
+
+###### `cube.background_mode`
+
+Sets the background mode.
+
+Possible values are:
+
+- `simple`
+- `skydome`
+- `cubemap`
+
+The default is `simple`.
+
+See [Cube mapping] for details.
+
+[Cube mapping]: https://en.wikipedia.org/wiki/Cube_mapping
+
+###### `cube.cubemap_image`
+
+Loads the specified image for the cubemap background mode.
+
+###### `cube.deform`
+
+Specifies the deformation to be used.
+
+Possible values are:
+
+- 0 → None
+- 1 → Cylinder
+- 2 → Star
+
+The default is **0**.
+
+Deform values **1** and **2** are supported only with [OpenGL ES] 3.2 support.
+
+[OpenGL ES]: https://khronos.org/opengles/
+
+###### `cube.initial_animation`
+
+Sets the initial animation duration in milliseconds.
+The default is **350**.
+
+###### `cube.light`
+
+Specifies whether to use lighting.
+The default is **true**.
+
+###### `cube.rotate_left`
+
+Rotates left with the specified key.
+
+###### `cube.rotate_right`
+
+Rotates right with the specified key.
+
+###### `cube.skydome_mirror`
+
+Specifies whether to mirror skydome.
+The default is **true**.
+
+###### `cube.skydome_texture`
+
+Loads the specified texture for the skydome background mode.
+
+###### `cube.speed_spin_horiz`
+
+Sets the velocity of horizontal spinning.
+The default is **0.02**.
+
+###### `cube.speed_spin_vert`
+
+Sets the velocity of vertical spinning.
+The default is **0.02**.
+
+###### `cube.speed_zoom`
+
+Sets the speed factor for zooming.
+The default is **0.07**.
+
+###### `cube.zoom`
+
+Sets the level of zoom out.
+Setting the value to **0.0** means to not zoom out.
+The default is **0.1**.
+
+#### Expo
+
+A plugin to show an overview of all workspaces.
+
+![expo](https://github.com/alexherbo2/wayfire-resources/raw/master/demos/expo/2020-02-18_18:43:52.gif)
+
+Defined in:
+
+- [`metadata/expo.xml`](https://github.com/WayfireWM/wayfire/blob/master/metadata/expo.xml)
+- [`plugins/single_plugins/expo.cpp`](https://github.com/WayfireWM/wayfire/blob/master/plugins/single_plugins/expo.cpp)
+
+###### `expo.background`
+
+Sets the background color.
+The default is `0.1 0.1 0.1 1.0`.
+
+###### `expo.duration`
+
+Sets the zoom duration in milliseconds.
+The default is **300**.
+
+###### `expo.offset`
+
+Sets the delimiter offset (in pixels) between workspaces.
+The default is **10.0**.
+
+###### `expo.select_workspace_<number>`
+
+Selects the given workspace with the specified key.
+The numbering is left to right, line by line.
+
+###### `expo.toggle`
+
+Shows an overview of all workspaces with the specified key.
+Pressing again exits.
+
+#### Idle
+
+A plugin for idle settings, such as the screensaver and [DPMS].
+
+[DPMS]: https://en.wikipedia.org/wiki/VESA_Display_Power_Management_Signaling
+
+Defined in:
+
+- [`metadata/idle.xml`](https://github.com/WayfireWM/wayfire/blob/master/metadata/idle.xml)
+- [`plugins/single_plugins/idle.cpp`](https://github.com/WayfireWM/wayfire/blob/master/plugins/single_plugins/idle.cpp)
+
+###### `idle.cube_max_zoom`
+
+Sets the maximum zoom level.
+The default is **1.5**.
+
+###### `idle.cube_rotate_speed`
+
+Sets the speed rotation of the cube.
+The default is **1.0**.
+
+###### `idle.cube_zoom_speed`
+
+Sets the zoom speed.
+The speed means how long it will take from the time the screensaver starts to the time the cube reaches `idle.cube_max_zoom`.
+The default is **1000**.
+
+###### `idle.disable_on_fullscreen`
+
+Disables idle on fullscreen.
+The default is **true**.
+
+###### `idle.dpms_timeout`
+
+Enters power saving mode after the specified seconds of inactivity.
+Setting the value to **-1** disables power saving.
+The default is **-1**.
+
+###### `idle.screensaver_timeout`
+
+Displays the screensaver after the specified seconds of inactivity.
+Setting the value to **-1** disables the screensaver.
+The default is **-1**.
+
+###### `idle.toggle`
+
+Disables the compositor going idle with the specified key.
+Pressing again reactivates.
+
+#### Output switcher
+
+A plugin to change the focused output.
+
+Defined in:
+
+- [`metadata/oswitch.xml`](https://github.com/WayfireWM/wayfire/blob/master/metadata/oswitch.xml)
+- [`plugins/single_plugins/oswitch.cpp`](https://github.com/WayfireWM/wayfire/blob/master/plugins/single_plugins/oswitch.cpp)
+
+###### `oswitch.next_output`
+
+Moves focus to the next output with the specified key.
+
+###### `oswitch.next_output_with_win`
+
+Moves focus to the next output with the focused window with the specified key.
+
+#### Window rules
+
+A plugin to apply specific commands to windows by using various criteria.
+
+Defined in:
+
+- [`metadata/window-rules.xml`](https://github.com/WayfireWM/wayfire/blob/master/metadata/window-rules.xml)
+- [`single_plugins/window-rules.cpp`](https://github.com/WayfireWM/wayfire/blob/master/plugins/single_plugins/window-rules.cpp)
+
+Rules syntax:
+
+```
+<property> [contains] <value> <event> -> <command>
+```
+
+Properties:
+
+- `app-id`: Compares value against the application ID.  Specific to Wayland applications.
+- `title`: Compares value against the window title.
+
+You may like to use a command similar to the following for finding the values of these properties.
+
+``` sh
+WAYLAND_DEBUG=1 alacritty 2>&1 | kak
+```
+
+Events:
+
+- `created`
+- `maximized`
+- `fullscreened`
+
+Commands:
+
+- `move <x> <y>`
+- `resize <width> <height>`
+- `set <property>`
+- `unset <property>`
+
+Properties:
+
+- `maximized`
+- `fullscreen`
+
+**Example** – Open a terminal maximized:
+
+`~/.config/wayfire.ini`
+
+``` ini
+[window-rules]
+alacritty = app-id Alacritty created -> set maximized
+```
+
+#### Viewport switcher
+
+A plugin to switch workspaces in a grid.
+
+![switch-to-workspace](https://github.com/alexherbo2/wayfire-resources/raw/master/demos/switch-to-workspace/2020-02-18_17:59:00.gif)
+
+Defined in:
+
+- [`metadata/vswitch.xml`](https://github.com/WayfireWM/wayfire/blob/master/metadata/vswitch.xml)
+- [`plugins/single_plugins/vswitch.cpp`](https://github.com/WayfireWM/wayfire/blob/master/plugins/single_plugins/vswitch.cpp)
+
+###### `vswitch.binding_down`
+
+Switches to workspace down with the specified key.
+
+###### `vswitch.binding_left`
+
+Switches to workspace left with the specified key.
+
+###### `vswitch.binding_right`
+
+Switches to workspace right with the specified key.
+
+###### `vswitch.binding_up`
+
+Switches to workspace up with the specified key.
+
+###### `vswitch.binding_win_down`
+
+Switches to workspace down with the focused window with the specified key.
+
+###### `vswitch.binding_win_left`
+
+Switches to workspace left with the focused window with the specified key.
+
+###### `vswitch.binding_win_right`
+
+Switches to workspace right with the focused window with the specified key.
+
+###### `vswitch.binding_win_up`
+
+Switches to workspace up with the focused window with the specified key.
+
+###### `vswitch.duration`
+
+Sets the duration of the workspace switching animation in milliseconds.
+The default is **300**.
+
+#### Viewport swipe
+
+A plugin to swipe workspaces in a grid.
+
+Defined in:
+
+- [`metadata/vswipe.xml`](https://github.com/WayfireWM/wayfire/blob/master/metadata/vswipe.xml)
+- [`plugins/single_plugins/vswipe.cpp`](https://github.com/WayfireWM/wayfire/blob/master/plugins/single_plugins/vswipe.cpp)
+
+###### `vswipe.background`
+
+Sets the background color.
+The default is `0.1 0.1 0.1 1.0`.
+
+###### `vswipe.delta_threshold`
+
+Sets the delta threshold.
+The default is **24.0**.
+
+###### `vswipe.duration`
+
+Sets the duration of the animation in milliseconds.
+The default is **180**.
+
+###### `vswipe.enable_horizontal`
+
+Enables or disables horizontal swiping.
+The default is **true**.
+
+###### `vswipe.enable_smooth_transition`
+
+Enables or disables smooth transition.
+The default is **false**.
+
+###### `vswipe.enable_vertical`
+
+Enables or disables vertical swiping.
+The default is **true**.
+
+###### `vswipe.fingers`
+
+Specifies the number of fingers to swipe.
+The default is **4**.
+
+###### `vswipe.gap`
+
+Changes the gap in pixels.
+The default is **32.0**.
+
+###### `vswipe.speed_cap`
+
+Sets the speed cap.
+The default is **0.05**.
+
+###### `vswipe.speed_factor`
+
+Sets the speed factor.
+The default is **256.0**.
+
+###### `vswipe.threshold`
+
+Sets the threshold.
+The default is **0.35**.
+
+### Effects
+
+#### Animate
+
+A plugin which provides animations when a window is opened or closed.
+
+![open-close-zoom](https://github.com/alexherbo2/wayfire-resources/raw/master/demos/open-close-zoom/2020-02-18_16:42:23.gif)
+
+![open-close-fade](https://github.com/alexherbo2/wayfire-resources/raw/master/demos/open-close-fade/2020-02-18_16:40:32.gif)
+
+![open-close-fire](https://github.com/alexherbo2/wayfire-resources/raw/master/demos/open-close-fire/2020-02-18_16:34:01.gif)
+
+Defined in:
+
+- [`metadata/animate.xml`](https://github.com/WayfireWM/wayfire/blob/master/metadata/animate.xml)
+- [`plugins/animate/animate.cpp`](https://github.com/WayfireWM/wayfire/blob/master/plugins/animate/animate.cpp)
+- [`plugins/animate/fire/fire.cpp`](https://github.com/WayfireWM/wayfire/blob/master/plugins/animate/fire/fire.cpp)
+
+###### `animate.close_animation`
+
+Specifies the type of animation when closing a window.
+
+Possible values are:
+
+- `none`
+- `fade`
+- `zoom`
+- `fire`
+
+The default is `zoom`.
+
+###### `animate.duration`
+
+Sets the duration of the animation in milliseconds.
+The default is **500**.
+
+###### `animate.enabled_for`
+
+Specifies the window types to be animated.
+The default is `(type is toplevel || (type is x-or && focuseable is true))`.
+
+See [`criteria`] for details.
+
+###### `animate.fade_duration`
+
+Sets the duration for the _fade_ animation in milliseconds.
+Only applies for windows matched by `animate.fade_enabled_for`.
+The default is **400**.
+
+###### `animate.fade_enabled_for`
+
+Specifies the window types to be animated with a fade effect.
+The default is `type is overlay`.
+
+See [`criteria`] for details.
+
+###### `animate.fire_duration`
+
+Sets the duration for the _fire_ animation in milliseconds.
+Only applies for windows matched by `animate.fire_enabled_for`.
+The default is **300**.
+
+###### `animate.fire_enabled_for`
+
+Specifies the window types to be animated with a fire effect.
+The default is `none`.
+
+See [`criteria`] for details.
+
+###### `animate.fire_particles`
+
+Sets the number of fire particles.
+The default is **2000**.
+
+###### `animate.fire_particle_size`
+
+Sets the size of the fire particles in pixels.
+The default is **16.0**.
+
+###### `animate.open_animation`
+
+Specifies the type of animation when opening a window.
+
+Possible values are:
+
+- `none`
+- `fade`
+- `zoom`
+- `fire`
+
+The default is `zoom`.
+
+###### `animate.startup_duration`
+
+Sets the duration of fading (in milliseconds) when Wayfire starts.
+The default is **600**.
+
+###### `animate.zoom_duration`
+
+Sets the duration for the _zoom_ animation in milliseconds.
+Only applies for windows matched by `animate.zoom_enabled_for`.
+The default is **500**.
+
+###### `animate.zoom_enabled_for`
+
+Specifies the window types to be animated with a zoom effect.
+The default is `none`.
+
+See [`criteria`] for details.
+
+#### Blur
+
+A plugin to blur windows.
+
+Supported methods:
+
+- [Bokeh](https://en.wikipedia.org/wiki/Bokeh)
+- [Box](https://en.wikipedia.org/wiki/Box_blur)
+- [Gaussian](https://en.wikipedia.org/wiki/Gaussian_blur)
+- Kawase
+
+Each method has its own set of options: `offset`, `degrade` and `iterations`.
+Different combinations result in various levels of blur strength, performance and visual appearance.
+
+Defined in:
+
+- [`metadata/blur.xml`](https://github.com/WayfireWM/wayfire/blob/master/metadata/blur.xml)
+- [`plugins/blur/blur-base.cpp`](https://github.com/WayfireWM/wayfire/blob/master/plugins/blur/blur-base.cpp)
+- [`plugins/blur/blur.cpp`](https://github.com/WayfireWM/wayfire/blob/master/plugins/blur/blur.cpp)
+- [`plugins/blur/bokeh.cpp`](https://github.com/WayfireWM/wayfire/blob/master/plugins/blur/bokeh.cpp)
+- [`plugins/blur/box.cpp`](https://github.com/WayfireWM/wayfire/blob/master/plugins/blur/box.cpp)
+- [`plugins/blur/gaussian.cpp`](https://github.com/WayfireWM/wayfire/blob/master/plugins/blur/gaussian.cpp)
+- [`plugins/blur/kawase.cpp`](https://github.com/WayfireWM/wayfire/blob/master/plugins/blur/kawase.cpp)
+
+###### `blur.bokeh_degrade`
+
+Sets the degrade value for the bokeh method.
+The value must be between **1** and **5**.
+The default is **1**.
+
+###### `blur.bokeh_iterations`
+
+Sets the iterations for the bokeh method.
+The value must be between **0** and **250**.
+The default is **15**.
+
+###### `blur.bokeh_offset`
+
+Sets the offset value for the bokeh method.
+The value must be between **0** and **50**.
+The default is **5**.
+
+###### `blur.box_degrade`
+
+Sets the degrade value for the box method.
+The value must be between **1** and **5**.
+The default is **1**.
+
+###### `blur.box_iterations`
+
+Sets the iterations for the box method.
+The value must be between **0** and **25**.
+The default is **2**.
+
+###### `blur.box_offset`
+
+Sets the offset value for the box method.
+The value must be between **0** and **25**.
+The default is **2**.
+
+###### `blur.gaussian_degrade`
+
+Sets the degrade value for the gaussian method.
+The value must be between **1** and **5**.
+The default is **1**.
+
+###### `blur.gaussian_iterations`
+
+Sets the iterations for the gaussian method.
+The value must be between **0** and **25**.
+The default is **2**.
+
+###### `blur.gaussian_offset`
+
+Sets the offset value for the gaussian method.
+The value must be between **0** and **25**.
+The default is **2**.
+
+###### `blur.kawase_degrade`
+
+Sets the degrade value for the kawase method.
+The value must be between **1** and **5**.
+The default is **1**.
+
+###### `blur.kawase_iterations`
+
+Sets the iterations for the kawase method.
+The value must be between **0** and **10**.
+The default is **2**.
+
+###### `blur.kawase_offset`
+
+Sets the offset value for the kawase method.
+The value must be between **0** and **25**.
+The default is **5**.
+
+###### `blur.method`
+
+Chooses a blur algorithm.  The variants are as follows:
+
+- `bokeh`
+- `box`
+- `gaussian`
+- `kawase`
+
+The default is `kawase`.
+
+###### `blur.mode`
+
+Specifies whether blurring should be automatic or manual.
+Possible values are `normal` and `toggle`.
+`normal` means automatic and `toggle` manual.
+The default is `normal`.
+
+###### `blur.toggle`
+
+Sets the shortcut to toggle blurring for a specific window.
+
+#### Decoration
+
+Default decorations around [XWayland] windows.
+
+Defined in:
+
+- [`metadata/decoration.xml`](https://github.com/WayfireWM/wayfire/blob/master/metadata/decoration.xml)
+- [`plugins/decor/deco-layout.hpp`](https://github.com/WayfireWM/wayfire/blob/master/plugins/decor/deco-layout.hpp)
+- [`plugins/decor/deco-theme.cpp`](https://github.com/WayfireWM/wayfire/blob/master/plugins/decor/deco-theme.cpp)
+- [`plugins/decor/deco-theme.hpp`](https://github.com/WayfireWM/wayfire/blob/master/plugins/decor/deco-theme.hpp)
+
+[XWayland]: https://wayland.freedesktop.org/xserver.html
+
+###### `decoration.active_color`
+
+Sets the color when the window is active.
+The default is `0.0 0.0 0.0 0.6`.
+
+For its counterpart, see `decoration.inactive_color`.
+
+###### `decoration.border_size`
+
+Sets the border size in pixels.
+The default is **4**.
+
+###### `decoration.button_order`
+
+Sets the order of the window buttons.
+The default is `minimize maximize close`.
+
+###### `decoration.font`
+
+Sets the font to use for the title bars.
+The default is `sans-serif`.
+
+###### `decoration.inactive_color`
+
+Sets the color when the window is inactive.
+The default is `0.0 0.0 0.0 0.3`.
+
+For its counterpart, see `decoration.active_color`.
+
+###### `decoration.title_height`
+
+Sets the height of the title bars in pixels.
+The default is **30**.
+
+#### Fisheye
+
+A plugin which provides fisheye effect.
+
+Defined in:
+
+- [`metadata/fisheye.xml`](https://github.com/WayfireWM/wayfire/blob/master/metadata/fisheye.xml)
+- [`plugins/single_plugins/fisheye.cpp`](https://github.com/WayfireWM/wayfire/blob/master/plugins/single_plugins/fisheye.cpp)
+
+###### `fisheye.radius`
+
+Sets the border radius in pixels.
+The default is **450.0**.
+
+###### `fisheye.toggle`
+
+Toggles fisheye with the specified key.
+
+###### `fisheye.zoom`
+
+Sets the zoom factor.
+The default is **7.0**.
+
+#### Wobbly
+
+A plugin to get wobbly windows.
+
+Defined in:
+
+- [`metadata/wobbly.xml`](https://github.com/WayfireWM/wayfire/blob/master/metadata/wobbly.xml)
+- [`plugins/wobbly/wobbly.cpp`](https://github.com/WayfireWM/wayfire/blob/master/plugins/wobbly/wobbly.cpp)
+
+###### `wobbly.friction`
+
+Sets the friction value.
+The default is **3.0**.
+
+###### `wobbly.spring_k`
+
+Sets the spring constant.
+The default is **8.0**.
+
+###### `wobbly.grid_resolution`
+
+Sets the grid resolution.
+The default is **6**.
+
+#### Window rotate
+
+A plugin to rotate windows with the mouse.
+
+![rotate-window](https://github.com/alexherbo2/wayfire-resources/raw/master/demos/rotate-window/2020-02-18_16:44:54.gif)
+
+Defined in:
+
+- [`metadata/wrot.xml`](https://github.com/WayfireWM/wayfire/blob/master/metadata/wrot.xml)
+- [`plugins/single_plugins/wrot.cpp`](https://github.com/WayfireWM/wayfire/blob/master/plugins/single_plugins/wrot.cpp)
+
+###### `wrot.activate`
+
+Rotates the window with the specified button.
+
+### General
+
+#### Autostart
+
+A plugin to run shell commands on startup.
+
+Defined in:
+
+- [`metadata/autostart.xml`](https://github.com/WayfireWM/wayfire/blob/master/metadata/autostart.xml)
+- [`plugins/single_plugins/autostart.cpp`](https://github.com/WayfireWM/wayfire/blob/master/plugins/single_plugins/autostart.cpp)
+
+###### `autostart.<program-id> <shell-command>`
+
+Executes shell command with `sh` on startup.
+The program ID does not matter, but must be different for distinct commands.
+
+**Example**
+
+`~/.config/wayfire.ini`
+
+``` ini
+[autostart]
+background = wf-background
+panel = wf-panel
+dock = wf-dock
+```
+
+#### Command
+
+A plugin to bind key combo (key, button, touch) to execute shell commands.
+
+**Example** – Start a terminal:
+
+`~/.config/wayfire.ini`
+
+``` ini
+[command]
+binding_terminal = <super> KEY_ENTER
+command_terminal = alacritty
+```
+
+**Example** – Volume controls:
+
+`~/.config/wayfire.ini`
+
+``` ini
+[command]
+repeatable_binding_volume_up = KEY_VOLUMEUP
+command_volume_up = amixer set Master 5%+
+repeatable_binding_volume_down = KEY_VOLUMEDOWN
+command_volume_down = amixer set Master 5%-
+```
+
+See [`key`] for more information on the syntax.
+
+Defined in:
+
+- [`metadata/command.xml`](https://github.com/WayfireWM/wayfire/blob/master/metadata/command.xml)
+- [`plugins/single_plugins/command.cpp`](https://github.com/WayfireWM/wayfire/blob/master/plugins/single_plugins/command.cpp)
+
+###### `command.binding_<id> <key>`
+
+Associates `binding_<id>` to `command_<id>` when pressing the specified key.
+
+See also `command.repeatable_binding_<id>`.
+
+###### `command.command_<id> <shell-command>`
+
+Executes shell command with `sh` on associated `binding_<id>`.
+
+###### `command.repeatable_binding_<id> <key>`
+
+Same as `command.binding_<id>`, but command is repeatable by holding the key.
+
+#### Core
+
+General options.
+
+Defined in:
+
+- [`metadata/core.xml`](https://github.com/WayfireWM/wayfire/blob/master/metadata/core.xml)
+- [`src/core/core.cpp`](https://github.com/WayfireWM/wayfire/blob/master/src/core/core.cpp)
+- [`src/core/wm.cpp`](https://github.com/WayfireWM/wayfire/blob/master/src/core/wm.cpp)
+- [`src/output/plugin-loader.cpp`](https://github.com/WayfireWM/wayfire/blob/master/src/output/plugin-loader.cpp)
+- [`src/output/render-manager.cpp`](https://github.com/WayfireWM/wayfire/blob/master/src/output/render-manager.cpp)
+- [`src/output/workspace-impl.cpp`](https://github.com/WayfireWM/wayfire/blob/master/src/output/workspace-impl.cpp)
+- [`src/output/workspace-impl.cpp`](https://github.com/WayfireWM/wayfire/blob/master/src/output/workspace-impl.cpp)
+
+###### `core.background_color`
+
+Sets the background color of workspaces.
+Visible when nothing is drawing the background.
+The default is `0.1 0.1 0.1 1.0`.
+
+###### `core.close_top_view`
+
+Closes the currently focused window with the specified key.
+
+###### `core.plugins`
+
+Loads the specified plugins, space-separated list.
+
+###### `core.preferred_decoration_mode`
+
+Sets the preferred [window decoration] mode.
+Possible values are `client` and `server`.
+`client` allows the client to draw its own decorations.
+The default is `client`.
+
+[Window decoration]: https://en.wikipedia.org/wiki/Window_decoration
+
+###### `core.vheight`
+
+Sets the number of vertical workspaces.
+Currently, cannot be changed at runtime.
+The default is **3**.
+
+###### `core.vwidth`
+
+Sets the number of horizontal workspaces.
+Currently, cannot be changed at runtime.
+The default is **3**.
+
+###### `core.xwayland`
+
+Enables or disables [XWayland] support, which allows X11 applications to be used.
+The default is **true**.
+
+[XWayland]: https://wayland.freedesktop.org/xserver.html
+
+#### Input
+
+Input configuration.
+
+Defined in:
+
+- [`metadata/input.xml`](https://github.com/WayfireWM/wayfire/blob/master/metadata/input.xml)
+
+##### Keyboard configuration
+
+Defined in:
+
+- [`src/core/seat/keyboard.cpp`](https://github.com/WayfireWM/wayfire/blob/master/src/core/seat/keyboard.cpp)
+
+###### `input.kb_repeat_delay`
+
+Sets the amount of time a key must be held before it starts repeating.
+The default is **400**.
+
+###### `input.kb_repeat_rate`
+
+Sets the frequency of key repeats once the `input.kb_repeat_delay` has passed.
+The default is **40**.
+
+###### `input.modifier_binding_timeout`
+
+Cancels modifier actions (like <kbd>Super</kbd> for the [`expo`](#expo) plugin) when held for the specified timeout (in milliseconds).
+Setting the value to **0** never cancels.
+The default is **400**.
+
+###### `input.xkb_layout`
+
+Sets the layout of the keyboard, like `us` or `fr`.
+Multiple layouts can be specified by separating them with commas.
+The default is `us`.
+
+###### `input.xkb_model`
+
+Sets the model of the keyboard.
+This has an influence for some extra keys your keyboard might have.
+
+###### `input.xkb_option`
+
+Sets extra XKB configuration options for the keyboard.
+Multiple options can be specified by separating them with commas.
+
+###### `input.xkb_rule`
+
+Sets files of rules to be used for keyboard mapping composition.
+The default is `evdev`.
+
+###### `input.xkb_variant`
+
+Sets the variant of the keyboard, like `dvorak` or `colemak`.
+
+##### libinput configuration
+
+See [libinput documentation] for details.
+
+[libinput documentation]: https://wayland.freedesktop.org/libinput/doc/latest/
+
+Defined in:
+
+- [`src/core/seat/pointing-device.cpp`](https://github.com/WayfireWM/wayfire/blob/master/src/core/seat/pointing-device.cpp)
+
+###### `input.mouse_accel_profile`
+
+Sets the pointer acceleration profile.
+
+Possible values are:
+
+- `default`
+- `none`
+- `adaptive`
+- `flat`
+
+The default is `default`.
+
+See [Pointer acceleration] for details.
+
+[Pointer acceleration]: https://wayland.freedesktop.org/libinput/doc/latest/pointer-acceleration.html
+
+###### `input.touchpad_accel_profile`
+
+Sets the touchpad acceleration profile.
+
+Possible values are:
+
+- `default`
+- `none`
+- `adaptive`
+- `flat`
+
+The default is `default`.
+
+See [Pointer acceleration] for details.
+
+[Pointer acceleration]: https://wayland.freedesktop.org/libinput/doc/latest/pointer-acceleration.html
+
+###### `input.tap_to_click`
+
+Enables or disables tap-to-click.
+The default is **true**.
+
+See [Tap-to-click behaviour] for details.
+
+[Tap-to-click behaviour]: https://wayland.freedesktop.org/libinput/doc/latest/tapping.html
+
+###### `input.click_method`
+
+Changes the click method.
+
+Possible values are:
+
+- `default`
+- `none`
+- `button-areas`
+- `clickfinger`
+
+The default is `default`.
+
+See [Clickpad software button behavior] for details.
+
+[Clickpad software button behavior]: https://wayland.freedesktop.org/libinput/doc/latest/clickpad-softbuttons.html
+
+###### `input.scroll_method`
+
+Changes the scroll method.
+
+Possible values are:
+
+- `default`
+- `none`
+- `two-finger`
+- `edge`
+- `on-button-down`
+
+The default is `default`.
+
+See [Scrolling] for details.
+
+[Scrolling]: https://wayland.freedesktop.org/libinput/doc/latest/scrolling.html
+
+###### `input.disable_while_typing`
+
+Disables the touchpad while typing.
+The default is **false**.
+
+###### `input.disable_touchpad_while_mouse`
+
+Disables the touchpad while using the mouse.
+The default is **false**.
+
+###### `input.natural_scroll`
+
+Enables or disables natural (inverted) scrolling.
+The default is **false**.
+
+###### `input.mouse_cursor_speed`
+
+Changes the pointer acceleration.
+The value must be between **-1.0** and **1.00**.
+The default is **0.0**.
+
+###### `input.touchpad_cursor_speed`
+
+Changes the touchpad acceleration.
+The value must be between **-1.0** and **1.00**.
+The default is **0.0**.
+
+###### `input.mouse_scroll_speed`
+
+Changes the mouse scroll factor.
+Scroll speed will be scaled by the given value, which must be non-negative.
+The default is **1.0**.
+
+###### `input.touchpad_scroll_speed`
+
+Changes the touchpad scroll factor.
+Scroll speed will be scaled by the given value, which must be non-negative.
+The default is **1.0**.
+
+##### Cursor configuration
+
+Defined in:
+
+- [`src/core/seat/cursor.cpp`](https://github.com/WayfireWM/wayfire/blob/master/src/core/seat/cursor.cpp)
+
+###### `input.cursor_theme`
+
+Overrides the system default `XCursor` theme.
+The default is `default`.
+
+###### `input.cursor_size`
+
+Overrides the system default `XCursor` size.
+The default is **24**.
+
+### Window management
+
+#### Fast switcher
+
+A plugin to switch active window.
+
+Defined in:
+
+- [`metadata/fast-switcher.xml`](https://github.com/WayfireWM/wayfire/blob/master/metadata/fast-switcher.xml)
+- [`plugins/single_plugins/fast-switcher.cpp`](https://github.com/WayfireWM/wayfire/blob/master/plugins/single_plugins/fast-switcher.cpp)
+
+###### `fast-switcher.activate`
+
+Activates fast switcher with the specified key.
+
+#### Grid
+
+A plugin to position the windows in certain regions of the output.
+
+![grid](https://github.com/alexherbo2/wayfire-resources/raw/master/demos/grid/2020-02-18_16:21:37.gif)
+
+Defined in:
+
+- [`metadata/grid.xml`](https://github.com/WayfireWM/wayfire/blob/master/metadata/grid.xml)
+- [`plugins/single_plugins/grid.cpp`](https://github.com/WayfireWM/wayfire/blob/master/plugins/single_plugins/grid.cpp)
+
+###### `grid.duration`
+
+Sets the duration of the animation in milliseconds.
+The default is **300**.
+
+###### `grid.restore`
+
+Restores the window to its original size and position with the specified key.
+
+###### `grid.slot_b`
+
+Positions the window in the bottom edge of the screen with the specified key.
+The window takes half of the screen.
+
+###### `grid.slot_bl`
+
+Positions the window in the bottom left corner of the screen with the specified key.
+The window takes 1/4 of the screen.
+
+###### `grid.slot_br`
+
+Positions the window in the bottom right corner of the screen with the specified key.
+The window takes 1/4 of the screen.
+
+###### `grid.slot_c`
+
+Positions the window in the center of the screen with the specified key.
+The window is maximized.
+
+###### `grid.slot_l`
+
+Positions the window in the left edge of the screen with the specified key.
+The window takes half of the screen.
+
+###### `grid.slot_r`
+
+Positions the window in the right edge of the screen with the specified key.
+The window takes half of the screen.
+
+###### `grid.slot_t`
+
+Positions the window in the top edge of the screen with the specified key.
+The window takes half of the screen.
+
+###### `grid.slot_tl`
+
+Positions the window in the top left corner of the screen with the specified key.
+The window takes 1/4 of the screen.
+
+###### `grid.slot_tr`
+
+Positions the window in the top right corner of the screen with the specified key.
+The window takes 1/4 of the screen.
+
+###### `grid.type`
+
+Sets the type of the animation.
+
+Possible values are:
+
+- `none`
+- `simple`
+- `wobbly`
+
+The default is `simple`.
+
+#### Move
+
+A plugin to move windows around by dragging them from any part (not just the title bar).
+
+![drag-window](https://github.com/alexherbo2/wayfire-resources/raw/master/demos/drag-window/2020-02-18_16:49:54.gif)
+
+Defined in:
+
+- [`metadata/move.xml`](https://github.com/WayfireWM/wayfire/blob/master/metadata/move.xml)
+- [`plugins/single_plugins/move.cpp`](https://github.com/WayfireWM/wayfire/blob/master/plugins/single_plugins/move.cpp)
+- [`plugins/single_plugins/move-snap-helper.hpp`](https://github.com/WayfireWM/wayfire/blob/master/plugins/single_plugins/move-snap-helper.hpp)
+
+###### `move.activate`
+
+When the specified button is held down, you can drag windows to move them.
+
+###### `move.enable_snap`
+
+Enables or disables snapping the window being moved to an edge of the screen.
+The default is **true**.
+
+###### `move.enable_snap_off`
+
+Enables or disables snapping off the window being grabbed from an edge of the screen.
+The default is **true**.
+
+###### `move.join_views`
+
+Disallows independently moving dialogues.
+The default is **false**.
+
+###### `move.snap_off_threshold`
+
+When attempting to move a snapped window, this option requires the user to move at least the specified amount of pixels before the window actually moves.
+This only takes effect with `move.enable_snap_off`.
+The default is **10**.
+
+###### `move.snap_threshold`
+
+Sets the amount of pixels from the edge of the screen for which aero-snap gets triggered.
+The default is **10**.
+
+#### Place
+
+A plugin to position newly opened windows.
+
+Defined in:
+
+- [`metadata/place.xml`](https://github.com/WayfireWM/wayfire/blob/master/metadata/place.xml)
+- [`plugins/single_plugins/place.cpp`](https://github.com/WayfireWM/wayfire/blob/master/plugins/single_plugins/place.cpp)
+
+###### `place.mode`
+
+Specifies how to position newly opened windows.
+
+Possible values are:
+
+- `center`
+- `cascade`
+- `random`
+
+The default is `center`.
+
+#### Simple tile
+
+A plugin which provides some tiling features, inspired by [Sway].
+The plugin is meant to contain only the basics.
+
+[Sway]: https://swaywm.org
+
+Defined in:
+
+- [`metadata/simple-tile.xml`](https://github.com/WayfireWM/wayfire/blob/master/metadata/simple-tile.xml)
+- [`plugins/tile/tile-plugin.cpp`](https://github.com/WayfireWM/wayfire/blob/master/plugins/tile/tile-plugin.cpp)
+
+###### `simple-tile.button_move`
+
+When the specified button is held down, you can drag and drop tiled windows to reorder them and to change the tiling direction.
+
+###### `simple-tile.button_resize`
+
+When the specified button is held down, you can drag tiled windows to resize them.
+
+###### `simple-tile.keep_fullscreen_on_adjacent`
+
+Specifies whether to keep fullscreen state when changing the focus.
+If **true**, the next focused window will also get fullscreen.
+If **false**, leaves fullscreen.
+The default is **true**.
+
+###### `simple-tile.key_focus_above`
+
+Moves focus to the window above with the specified key.
+
+###### `simple-tile.key_focus_below`
+
+Moves focus to the window below with the specified key.
+
+###### `simple-tile.key_focus_left`
+
+Moves focus to the window left with the specified key.
+
+###### `simple-tile.key_focus_right`
+
+Moves focus to the window right with the specified key.
+
+###### `simple-tile.key_toggle_fullscreen`
+
+Makes focused view fullscreen with the specified key.
+
+###### `simple-tile.key_toggle`
+
+Toggles tiling mode with the specified key.
+
+###### `simple-tile.tile_by_default`
+
+Enables tiling for windows matching the specified criteria.
+The default is `any`.
+
+See [`criteria`] for details.
+
+#### Switcher
+
+A plugin to change active window with an animation.
+
+![switch-between-windows](https://github.com/alexherbo2/wayfire-resources/raw/master/demos/switch-between-windows/2020-02-18_17:24:41.gif)
+
+Defined in:
+
+- [`metadata/switcher.xml`](https://github.com/WayfireWM/wayfire/blob/master/metadata/switcher.xml)
+- [`plugins/single_plugins/switcher.cpp`](https://github.com/WayfireWM/wayfire/blob/master/plugins/single_plugins/switcher.cpp)
+- [`wf-config/src/types.cpp`](https://github.com/WayfireWM/wf-config/blob/master/src/types.cpp)
+
+###### `switcher.gesture_toggle`
+
+Toggles the switcher with the specified gesture.
+The default is `edge-swipe down 3`.
+
+###### `switcher.next_view`
+
+Switches to the next view with the specified key.
+
+###### `switcher.prev_view`
+
+Switches to the previous view with the specified key.
+
+###### `switcher.speed`
+
+Sets the duration of the animation in milliseconds.
+The default is **500**.
+
+###### `switcher.touch_sensitivity`
+
+Sets the touch sensitivity.
+The default is **1.0**.
+
+###### `switcher.view_thumbnail_scale`
+
+Sets the thumbnail size.
+The default is **1.0**.
+
+#### Resize
+
+A plugin to resize windows by dragging them from any part (not just the edges).
+
+![resize-window](https://github.com/alexherbo2/wayfire-resources/raw/master/demos/resize-window/2020-02-18_17:44:25.gif)
+
+Defined in:
+
+- [`metadata/resize.xml`](https://github.com/WayfireWM/wayfire/blob/master/metadata/resize.xml)
+- [`plugins/single_plugins/resize.cpp`](https://github.com/WayfireWM/wayfire/blob/master/plugins/single_plugins/resize.cpp)
+
+###### `resize.activate`
+
+When the specified button is held down, you can drag windows to resize them.
