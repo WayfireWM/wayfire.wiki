@@ -1285,7 +1285,7 @@ Output configuration.
 ``` ini
 [eDP-1]
 mode = 1920x1080@60.000000
-layout = 0@0
+layout = 0,0
 transform = normal
 scale = 1.000000
 ```
