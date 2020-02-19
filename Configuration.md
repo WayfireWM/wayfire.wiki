@@ -86,7 +86,7 @@ The value for a variable that takes a color is a tuple of four floating point nu
 
 [RGBA]: https://en.wikipedia.org/wiki/RGBA_color_model
 
-###### `key`
+###### `key` and `button`
 
 The value represents a key combo, also called chord.
 A key combo is a key sequence in which the keys are pressed at the same time.
@@ -108,9 +108,8 @@ The document is based on [`input-event-codes.h`] from the [Linux] kernel.
 [Linux]: https://kernel.org
 [`input-event-codes.h`]: https://git.kernel.org/pub/scm/linux/kernel/git/stable/linux.git/tree/include/uapi/linux/input-event-codes.h
 
-Multiple key combo can be specified by separating them with `|`.
-
 [`key`]: #key
+[`button`]: #button
 
 ###### `gesture`
 
@@ -122,9 +121,21 @@ swipe [up|down|left|right] <finger-count>
 edge-swipe [up|down|left|right]
 ```
 
+[`gesture`]: #gesture
+
 Defined in:
 
 - [`wf-config/src/types.cpp`](https://github.com/WayfireWM/wf-config/blob/master/src/types.cpp)
+
+###### `activator`
+
+The value represents a group of bindings which can all be used for the same action.
+
+The bindings can be [`key`]s, [`button`]s and [`gesture`]s, separated by a `|`.
+
+Example:
+
+`<super> KEY_E | <ctrl> <alt> BTN_EXTRA | pinch in 4`
 
 ###### `criteria`
 
@@ -161,7 +172,7 @@ Defined in:
 
 ###### `invert.toggle`
 
-Inverts the colors of the whole output with the specified key.
+Inverts the colors of the whole output with the specified activator.
 
 #### Zoom
 
@@ -278,11 +289,11 @@ The default is **true**.
 
 ###### `cube.rotate_left`
 
-Rotates left with the specified key.
+Rotates left with the specified activator.
 
 ###### `cube.rotate_right`
 
-Rotates right with the specified key.
+Rotates right with the specified activator.
 
 ###### `cube.skydome_mirror`
 
@@ -347,7 +358,7 @@ The numbering is left to right, line by line.
 
 ###### `expo.toggle`
 
-Shows an overview of all workspaces with the specified key.
+Shows an overview of all workspaces with the specified activator.
 Pressing again exits.
 
 #### Idle
@@ -396,7 +407,7 @@ The default is **-1**.
 
 ###### `idle.toggle`
 
-Disables the compositor going idle with the specified key.
+Disables the compositor going idle with the specified activator.
 Pressing again reactivates.
 
 #### Output switcher
@@ -410,11 +421,11 @@ Defined in:
 
 ###### `oswitch.next_output`
 
-Moves focus to the next output with the specified key.
+Moves focus to the next output with the specified activator.
 
 ###### `oswitch.next_output_with_win`
 
-Moves focus to the next output with the focused window with the specified key.
+Moves focus to the next output with the focused window with the specified activator.
 
 #### Window rules
 
@@ -482,35 +493,35 @@ Defined in:
 
 ###### `vswitch.binding_down`
 
-Switches to workspace down with the specified key.
+Switches to workspace down with the specified activator.
 
 ###### `vswitch.binding_left`
 
-Switches to workspace left with the specified key.
+Switches to workspace left with the specified activator.
 
 ###### `vswitch.binding_right`
 
-Switches to workspace right with the specified key.
+Switches to workspace right with the specified activator.
 
 ###### `vswitch.binding_up`
 
-Switches to workspace up with the specified key.
+Switches to workspace up with the specified activator.
 
 ###### `vswitch.binding_win_down`
 
-Switches to workspace down with the focused window with the specified key.
+Switches to workspace down with the focused window with the specified activator.
 
 ###### `vswitch.binding_win_left`
 
-Switches to workspace left with the focused window with the specified key.
+Switches to workspace left with the focused window with the specified activator.
 
 ###### `vswitch.binding_win_right`
 
-Switches to workspace right with the focused window with the specified key.
+Switches to workspace right with the focused window with the specified activator.
 
 ###### `vswitch.binding_win_up`
 
-Switches to workspace up with the focused window with the specified key.
+Switches to workspace up with the focused window with the specified activator.
 
 ###### `vswitch.duration`
 
@@ -1279,51 +1290,51 @@ The default is **300**.
 
 ###### `grid.restore`
 
-Restores the window to its original size and position with the specified key.
+Restores the window to its original size and position with the specified activatoor.
 
 ###### `grid.slot_b`
 
-Positions the window in the bottom edge of the screen with the specified key.
+Positions the window in the bottom edge of the screen with the specified activator.
 The window takes half of the screen.
 
 ###### `grid.slot_bl`
 
-Positions the window in the bottom left corner of the screen with the specified key.
+Positions the window in the bottom left corner of the screen with the specified activator.
 The window takes 1/4 of the screen.
 
 ###### `grid.slot_br`
 
-Positions the window in the bottom right corner of the screen with the specified key.
+Positions the window in the bottom right corner of the screen with the specified activator.
 The window takes 1/4 of the screen.
 
 ###### `grid.slot_c`
 
-Positions the window in the center of the screen with the specified key.
+Positions the window in the center of the screen with the specified activator.
 The window is maximized.
 
 ###### `grid.slot_l`
 
-Positions the window in the left edge of the screen with the specified key.
+Positions the window in the left edge of the screen with the specified activator.
 The window takes half of the screen.
 
 ###### `grid.slot_r`
 
-Positions the window in the right edge of the screen with the specified key.
+Positions the window in the right edge of the screen with the specified activator.
 The window takes half of the screen.
 
 ###### `grid.slot_t`
 
-Positions the window in the top edge of the screen with the specified key.
+Positions the window in the top edge of the screen with the specified activator.
 The window takes half of the screen.
 
 ###### `grid.slot_tl`
 
-Positions the window in the top left corner of the screen with the specified key.
+Positions the window in the top left corner of the screen with the specified activator.
 The window takes 1/4 of the screen.
 
 ###### `grid.slot_tr`
 
-Positions the window in the top right corner of the screen with the specified key.
+Positions the window in the top right corner of the screen with the specified activator.
 The window takes 1/4 of the screen.
 
 ###### `grid.type`
