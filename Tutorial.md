@@ -150,7 +150,9 @@ Most of the options are automatically reloaded.
 
 ### Exiting Wayfire
 
-Press <kbd>Super</kbd> + <kbd>Shift</kbd> + <kbd>Escape</kbd>.
+Press <kbd>Control</kbd> + <kbd>Alt</kbd> + <kbd>Backspace</kbd>.
+
+**TODO**: Add a configuration option.
 
 ## Configuring Wayfire
 
