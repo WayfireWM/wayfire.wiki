@@ -273,6 +273,18 @@ See [Autostart] for more information.
 
 ### Configuring your outputs
 
+Example configuration:
+
+`~/.config/kanshi/config`
+
+``` ini
+[eDP-1]
+layout = 0@0
+mode = 1920x1080@60.000000
+transform = normal
+scale = 1.000000
+```
+
 Example configuration with [kanshi]:
 
 `~/.config/kanshi/config`
