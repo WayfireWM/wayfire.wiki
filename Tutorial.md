@@ -41,11 +41,11 @@ Here is an overview (non-exhaustive) of the key-bindings you can find in the [`w
 - <kbd>Super</kbd> + <kbd>Shift</kbd> + <kbd>Enter</kbd> ⇒ Open the launcher ([Launcher]).
 - <kbd>Super</kbd> + <kbd>w</kbd> ⇒ Close window.
 - <kbd>Super</kbd> + <kbd>Tab</kbd> ⇒ Preview windows and select the next window; add <kbd>Shift</kbd> for previous.
-- <kbd>Super</kbd> + <kbd>n</kbd> ⇒ Select the next window.
+- <kbd>Alt</kbd> + <kbd>Escape</kbd> ⇒ Select the next window.
 - <kbd>Super</kbd> + [<kbd>Up</kbd><kbd>Down</kbd><kbd>Left</kbd><kbd>Right</kbd><kbd>Home</kbd><kbd>End</kbd>] ⇒ Arrange window into a grid; add <kbd>Shift</kbd> for bottom.
 - <kbd>Super</kbd> + [<kbd>h</kbd><kbd>j</kbd><kbd>k</kbd><kbd>l</kbd>] ⇒ Switch to adjacent workspace; add <kbd>Shift</kbd> to move with the focused window.
 - <kbd>Super</kbd> + <kbd>Control</kbd> + [<kbd>h</kbd><kbd>l</kbd>] ⇒ Switch to the previous or next workspace, by using the cube.
-- <kbd>Super</kbd> + <kbd>m</kbd> ⇒ Move focus to the next output (monitor); add <kbd>Shift</kbd> to move with the focused window.
+- <kbd>Super</kbd> + <kbd>o</kbd> ⇒ Move focus to the next output; add <kbd>Shift</kbd> to move with the focused window.
 
 [Alacritty]: https://github.com/alacritty/alacritty
 [Launcher]: https://github.com/alexherbo2/launcher
@@ -80,7 +80,7 @@ See the section [Configuring Wayfire](#configuring-wayfire) for details.
 
 ### Closing windows
 
-If an application does not provide a mechanism for closing (most applications provide a menu, the middle mouse button for tabs, the escape key or a shortcut like <kbd>Control</kbd> + <kbd>w</kbd> to close), you can press <kbd>Super</kbd> + <kbd>w</kbd> or <kbd>Super</kbd> and middle mouse button to close a window.
+If an application does not provide a mechanism for closing (most applications provide a menu, the middle mouse button for tabs, the escape key or a shortcut like <kbd>Control</kbd> + <kbd>w</kbd> to close), you can press <kbd>Super</kbd> + <kbd>w</kbd>, <kbd>Super</kbd> and middle mouse button or <kbd>Alt</kbd> + <kbd>F4</kbd> to close a window.
 
 ![close-window](https://github.com/alexherbo2/wayfire-resources/raw/master/demos/close-window/2020-02-18_17:41:03.gif)
 
@@ -101,7 +101,7 @@ You can also do that by holding down <kbd>Super</kbd> and right mouse button.
 ### Switching between windows
 
 By pressing <kbd>Super</kbd> + <kbd>Tab</kbd>, you can preview the windows in the current workspace and select the next window; add <kbd>Shift</kbd> for previous.
-To switch without animation, press <kbd>Super</kbd> + <kbd>n</kbd>.
+To switch without animation, press <kbd>Alt</kbd> + <kbd>Escape</kbd>.
 
 ![switch-between-windows](https://github.com/alexherbo2/wayfire-resources/raw/master/demos/switch-between-windows/2020-02-18_17:24:41.gif)
 
@@ -109,6 +109,7 @@ To switch without animation, press <kbd>Super</kbd> + <kbd>n</kbd>.
 
 Press <kbd>Super</kbd> and the arrow keys for arranging windows into a grid of 2 cells.
 Press <kbd>Super</kbd> + [<kbd>Home</kbd><kbd>End</kbd>] for arranging windows into a grid of 4 cells; add <kbd>Shift</kbd> for bottom.
+You can also use the keypad, which is laid out exactly to match the slots.
 
 ![grid](https://github.com/alexherbo2/wayfire-resources/raw/master/demos/grid/2020-02-18_16:21:37.gif)
 
