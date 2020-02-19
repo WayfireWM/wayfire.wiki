@@ -30,6 +30,7 @@
     - [Command](#command)
     - [Core](#core)
     - [Input](#input)
+    - [Output](#output)
   - [Window management](#window-management)
     - [Fast switcher](#fast-switcher)
     - [Grid](#grid)
@@ -1256,6 +1257,45 @@ The default is `default`.
 
 Overrides the system default `XCursor` size.
 The default is **24**.
+
+#### Output
+
+Output configuration.
+
+**Note**: You can get the names of your outputs with [wlr-randr].
+
+[wlr-randr]: https://github.com/emersion/wlr-randr
+
+**Example**:
+
+`~/.config/wayfire.ini`
+
+``` ini
+[eDP-1]
+mode = 1920x1080@60.000000
+layout = 0@0
+transform = normal
+scale = 1.000000
+```
+
+###### `<output>.layout`
+
+Places the specified output at the specific position in the global coordinate space.
+The format is `<x>@<y>` in pixels.
+
+###### `<output>.mode`
+
+Configures the specified output to use the given mode.
+Modes are a combination of width and height (in pixels) and a refresh rate (in hertz) that your display can be configured to use.
+The format is `<width>x<height>@<rate>`.
+
+###### `<output>.scale`
+
+Scales the specified output by the specified scale factor.
+
+###### `<output>.transform`
+
+Sets the background transform for the specified output.
 
 ### Window management
 
