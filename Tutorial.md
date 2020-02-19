@@ -164,6 +164,7 @@ For a complete reference, see the [[Configuration]] document.
 [Command]: Configuration#command
 [Idle]: Configuration#idle
 [Input]: Configuration#input
+[Output]: Configuration#output
 [Window rules]: Configuration#window-rules
 
 ### Setting your keyboard layout
@@ -284,6 +285,8 @@ mode = 1920x1080@60.000000
 transform = normal
 scale = 1.000000
 ```
+
+See [Output] for more information.
 
 Example configuration with [kanshi]:
 
