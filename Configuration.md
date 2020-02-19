@@ -104,7 +104,7 @@ Keys are space-separated and can be:
 See [Keys] for a complete reference of key and button names.
 The document is based on [`input-event-codes.h`] from the [Linux] kernel.
 
-[Keys]: keys.txt
+[Keys]: https://github.com/alexherbo2/wayfire-resources/blob/master/docs/keys.txt
 [Linux]: https://kernel.org
 [`input-event-codes.h`]: https://git.kernel.org/pub/scm/linux/kernel/git/stable/linux.git/tree/include/uapi/linux/input-event-codes.h
 
