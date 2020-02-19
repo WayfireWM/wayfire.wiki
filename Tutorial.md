@@ -38,7 +38,7 @@ Here is an overview (non-exhaustive) of the key-bindings you can find in the [`w
 
 - <kbd>Super</kbd> ⇒ Overview all workspaces.
 - <kbd>Super</kbd> + <kbd>Enter</kbd> ⇒ Open a terminal ([Alacritty]).
-- <kbd>Super</kbd> + <kbd>Shift</kbd> + <kbd>Enter</kbd> ⇒ Open the launcher ([Launcher]).
+- <kbd>Super</kbd> + <kbd>Shift</kbd> + <kbd>Enter</kbd> ⇒ Open the launcher ([Wofi]).
 - <kbd>Super</kbd> + <kbd>w</kbd> ⇒ Close window.
 - <kbd>Super</kbd> + <kbd>Tab</kbd> ⇒ Preview windows and select the next window; add <kbd>Shift</kbd> for previous.
 - <kbd>Alt</kbd> + <kbd>Escape</kbd> ⇒ Select the next window.
@@ -48,7 +48,7 @@ Here is an overview (non-exhaustive) of the key-bindings you can find in the [`w
 - <kbd>Super</kbd> + <kbd>o</kbd> ⇒ Move focus to the next output; add <kbd>Shift</kbd> to move with the focused window.
 
 [Alacritty]: https://github.com/alacritty/alacritty
-[Launcher]: https://github.com/alexherbo2/launcher
+[Wofi]: https://hg.sr.ht/~scoopta/wofi
 
 **Note** that you probably need to adapt the applications, such as the _terminal_ and _launcher_, in your config file.
 
@@ -66,17 +66,12 @@ By default, the key-binding opens [Alacritty].
 
 ### Opening other applications
 
-Aside from opening applications from a terminal, you can also use the handy [Launcher] which is opened by pressing <kbd>Super</kbd> + <kbd>Shift</kbd> + <kbd>Enter</kbd> by default.
-It runs with [fzf] and [Alacritty] by default.
+Aside from opening applications from a terminal, you can also use the handy [Wofi] which is opened by pressing <kbd>Super</kbd> + <kbd>Shift</kbd> + <kbd>Enter</kbd> by default.
 
 ![open-applications](https://github.com/alexherbo2/wayfire-resources/raw/master/demos/open-applications/2020-02-18_17:39:34.gif)
 
 Additionally, if you have applications you open very frequently, you can create a key-binding for starting the application directly.
 See the section [Configuring Wayfire](#configuring-wayfire) for details.
-
-[Launcher]: https://github.com/alexherbo2/launcher
-[fzf]: https://github.com/junegunn/fzf
-[Alacritty]: https://github.com/alacritty/alacritty
 
 ### Closing windows
 
@@ -198,7 +193,25 @@ See [Command] for more information.
 
 ### Application launcher
 
-Run the [Launcher] with [fzf] and [Alacritty]:
+**Example** – Run [Wofi], a graphical launcher, similar to [dmenu]:
+
+`~/.config/wayfire.ini`
+
+``` ini
+[command]
+binding_launcher = <super> <shift> KEY_ENTER
+command_launcher = wofi
+```
+
+**Note**: Add `mode=run` or `mode=drun` to `~/.config/wofi/config`.
+You can also specify the mode with `--show` option.
+
+[dmenu]: https://tools.suckless.org/dmenu/
+[Wofi]: https://hg.sr.ht/~scoopta/wofi
+
+You might prefer [fzf] running in a terminal.
+
+**Example** – Run [Launcher] with [fzf] and [Alacritty]:
 
 `~/.config/wayfire.ini`
 
@@ -213,13 +226,6 @@ command_launcher = alacritty --command sh -c 'nohup launcher $(launcher | fzf) >
 [Alacritty]: https://github.com/alacritty/alacritty
 
 See [Command] for more information.
-
-You might prefer a graphical launcher, similar to [dmenu]:
-
-- [Wofi]
-
-[dmenu]: https://tools.suckless.org/dmenu/
-[Wofi]: https://hg.sr.ht/~scoopta/wofi
 
 ### Setting the wallpaper
 
