@@ -276,6 +276,13 @@ You can also use [Waybar] if you prefer it.
 
 [Waybar]: https://github.com/Alexays/Waybar
 
+`~/.config/wayfire.ini`
+
+``` ini
+[autostart]
+bar = waybar
+```
+
 See [Autostart] for more information.
 
 ### Configuring your outputs
