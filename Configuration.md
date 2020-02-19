@@ -1258,11 +1258,23 @@ The default is `default`.
 Overrides the system default `XCursor` size.
 The default is **24**.
 
+##### Input device-specific options
+
+You can map a specific input device to a specific output (useful for touchscreens). Look at the output of Wayfire
+to find the name of the device you want to map to an output (`handle new input: <device_name>`), then create a section like this:
+
+```ini
+[Wacom Pen and multitouch sensor Finger]
+output = eDP-1
+```
+
+Replace `Wacom Pen and multitouch sensor Finger` with the name of your device and `eDP-1` with the name of the output you want to bind the input device to.
+
 #### Output
 
 Output configuration.
 
-**Note**: You can get the names of your outputs with [wlr-randr].
+**Note**: You can get the names of your outputs with [wlr-randr], or look at the output of Wayfire (`new output: <name>`)
 
 [wlr-randr]: https://github.com/emersion/wlr-randr
 
@@ -1281,13 +1293,15 @@ scale = 1.000000
 ###### `<output>.layout`
 
 Places the specified output at the specific position in the global coordinate space.
-The format is `<x>@<y>` in pixels.
+The format is `<x>,<y>` in pixels.
 
 ###### `<output>.mode`
 
 Configures the specified output to use the given mode.
 Modes are a combination of width and height (in pixels) and a refresh rate (in hertz) that your display can be configured to use.
-The format is `<width>x<height>@<rate>`.
+The format is `<width>x<height>@<rate>`, or `off`, which turns the output off.
+
+Mode can also be `mirror <output_name>`, where `<output_name>` is the name of another output. In this case, the output will simply mirror the contents of the given output.
 
 ###### `<output>.scale`
 
