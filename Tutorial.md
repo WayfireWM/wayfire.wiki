@@ -155,14 +155,13 @@ Press <kbd>Super</kbd> + <kbd>Shift</kbd> + <kbd>Escape</kbd>.
 ## Configuring Wayfire
 
 To change the configuration of Wayfire, copy [`wayfire.ini`] to `~/.config/wayfire.ini` and edit it with a text editor.
-For a complete reference, see the [Configuration] document.
+For a complete reference, see the [[Configuration]] document.
 
-[Configuration]: configuration.md
-[Autostart]: configuration.md#autostart
-[Command]: configuration.md#command
-[Idle]: configuration.md#idle
-[Input]: configuration.md#input
-[Window rules]: configuration.md#window-rules
+[Autostart]: Configuration#autostart
+[Command]: Configuration#command
+[Idle]: Configuration#idle
+[Input]: Configuration#input
+[Window rules]: Configuration#window-rules
 
 ### Setting your keyboard layout
 
