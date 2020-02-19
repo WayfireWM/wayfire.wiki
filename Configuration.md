@@ -836,7 +836,7 @@ Defined in:
 ###### `decoration.active_color`
 
 Sets the color when the window is active.
-The default is `0.0 0.0 0.0 0.6`.
+The default is `0.9 0.9 0.9 1.0`.
 
 For its counterpart, see `decoration.inactive_color`.
 
@@ -858,7 +858,7 @@ The default is `sans-serif`.
 ###### `decoration.inactive_color`
 
 Sets the color when the window is inactive.
-The default is `0.0 0.0 0.0 0.3`.
+The default is `0.6 0.6 0.6 1.0`.
 
 For its counterpart, see `decoration.active_color`.
 
