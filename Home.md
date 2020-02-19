@@ -5,9 +5,10 @@
 ![Version](https://img.shields.io/badge/version-alpha-important)
 [![IRC](https://img.shields.io/badge/irc-%23wayfire-informational)](https://webchat.freenode.net/#wayfire)
 
-###### [Get started] | [[Manual]] | [[Configuration]]
+###### [Get started] | [Manual] | [[Configuration]]
 
 [Get started]: Tutorial
+[Manual]: General
 
 Wayfire is a 3D [Wayland] compositor, inspired by [Compiz] and based on [wlroots].
 
@@ -106,4 +107,4 @@ See the [[Configuration]] document for information on the options.
 
 ## Running
 
-Run [`wayfire`](Manual) from a TTY, or via a Wayland-compatible login manager.
+Run [`wayfire`][Manual] from a TTY, or via a Wayland-compatible login manager.
