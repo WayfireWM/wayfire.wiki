@@ -40,7 +40,6 @@ Currently, `wayfire` does not make use of `$XDG_CONFIG_HOME`.
 An example configuration can be found [here][`wayfire.ini`].
 You are encouraged to copy this to `~/.config/wayfire.ini` and edit it from there.
 
-For information on the config file format, see [Configuration].
+For information on the config file format, see [[Configuration]].
 
 [`wayfire.ini`]: https://github.com/WayfireWM/wayfire/blob/master/wayfire.ini
-[Configuration]: configuration.md
