@@ -173,6 +173,7 @@ For a complete reference, see the [[Configuration]] document.
 ``` ini
 [input]
 xkb_layout = us,fr
+xkb_variant = dvorak,bepo
 ```
 
 See [Input] for more information.
