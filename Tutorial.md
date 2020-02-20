@@ -218,7 +218,7 @@ You might prefer [fzf] running in a terminal.
 ``` ini
 [command]
 binding_launcher = <super> <shift> KEY_ENTER
-command_launcher = alacritty --command sh -c 'nohup launcher $(launcher | fzf) > /dev/null'
+command_launcher = alacritty --command sh -c 'launcher-run $(launcher-list | fzf)'
 ```
 
 [Launcher]: https://github.com/alexherbo2/launcher
