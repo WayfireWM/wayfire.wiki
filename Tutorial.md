@@ -419,4 +419,10 @@ You can maximize specific windows by default with the following command:
 alacritty = app-id Alacritty created -> set maximized
 ```
 
+You can get the properties of your applications with the following command:
+
+``` sh
+WAYLAND_DEBUG=1 alacritty 2>&1 | kak
+```
+
 See [Window rules] for more information.
