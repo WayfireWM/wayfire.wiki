@@ -132,7 +132,7 @@ or via the keyboard with <kbd>Super</kbd> + <kbd>Control</kbd> + [<kbd>h</kbd><k
 
 Pressing <kbd>Super</kbd> allows you to preview all workspaces in the current output.
 You can use your mouse to select a workspace.
-[HJKL], <kbd>Enter</kbd>, <kbd>Home</kbd> and <kbd>End</kbd> can be used to select a workspace with your keyboard.
+[HJKL], <kbd>Enter</kbd>, <kbd>Home</kbd> and <kbd>End</kbd> can be used to select a workspace with your keyboard; add <kbd>Shift</kbd> for bottom.
 
 ![expo](https://github.com/alexherbo2/wayfire-resources/raw/master/demos/expo/2020-02-18_18:43:52.gif)
 
