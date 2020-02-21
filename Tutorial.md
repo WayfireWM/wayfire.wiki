@@ -25,6 +25,7 @@
   - [Configuring your outputs](#configuring-your-outputs)
   - [Idle configuration](#idle-configuration)
   - [Screen locker](#screen-locker)
+  - [Logout](#logout)
   - [Changing the volume](#changing-the-volume)
   - [Changing the screen brightness](#changing-the-screen-brightness)
   - [Taking screenshots](#taking-screenshots)
@@ -360,6 +361,22 @@ Lock your screen with [swaylock]:
 binding_lock = <super> KEY_ESC
 command_lock = swaylock
 ```
+
+See [Command] for more information.
+
+### Logout
+
+Logout with [wlogout]:
+
+`~/.config/wayfire.ini`
+
+``` ini
+[command]
+binding_logout = <super> <shift> KEY_ESC
+command_logout = wlogout
+```
+
+[wlogout]: https://github.com/ArtsyMacaw/wlogout
 
 See [Command] for more information.
 
