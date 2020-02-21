@@ -26,6 +26,7 @@
   - [Idle configuration](#idle-configuration)
   - [Screen locker](#screen-locker)
   - [Changing the volume](#changing-the-volume)
+  - [Changing the screen brightness](#changing-the-screen-brightness)
   - [Taking screenshots](#taking-screenshots)
   - [Creating screencasts](#creating-screencasts)
   - [Automatically maximizing windows](#automatically-maximizing-windows)
@@ -395,6 +396,26 @@ command_mute = pactl set-sink-mute 0 toggle
 ```
 
 [PulseAudio]: https://freedesktop.org/wiki/Software/PulseAudio/
+
+See [Command] for more information.
+
+### Changing the screen brightness
+
+**Example** – Changing the screen brightness with [Light]:
+
+`~/.config/wayfire.ini`
+
+``` ini
+[command]
+repeatable_binding_light_up = KEY_BRIGHTNESSUP
+command_light_up = sudo light -A 5
+repeatable_binding_light_down = KEY_BRIGHTNESSDOWN
+command_light_down = sudo light -U 5
+```
+
+**Note**: The command requires `sudo`.
+
+[Light]: https://haikarainen.github.io/light/
 
 See [Command] for more information.
 
