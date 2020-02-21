@@ -364,7 +364,7 @@ See [Command] for more information.
 
 ### Changing the volume
 
-Changing the volume with [ALSA]:
+**Example** – Changing the volume with [ALSA]:
 
 `~/.config/wayfire.ini`
 
@@ -379,6 +379,22 @@ command_mute = amixer set Master toggle
 ```
 
 [ALSA]: https://alsa-project.org
+
+**Example** – Changing the volume with [PulseAudio]:
+
+`~/.config/wayfire.ini`
+
+``` ini
+[command]
+repeatable_binding_volume_up = KEY_VOLUMEUP
+command_volume_up = pactl set-sink-volume 0 +5%
+repeatable_binding_volume_down = KEY_VOLUMEDOWN
+command_volume_down = pactl set-sink-volume 0 -5%
+binding_mute = KEY_MUTE
+command_mute = pactl set-sink-mute 0 toggle
+```
+
+[PulseAudio]: https://freedesktop.org/wiki/Software/PulseAudio/
 
 See [Command] for more information.
 
