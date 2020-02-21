@@ -1344,7 +1344,7 @@ The default is **300**.
 
 ###### `grid.restore`
 
-Restores the window to its original size and position with the specified activatoor.
+Restores the window to its original size and position with the specified activator.
 
 ###### `grid.slot_b`
 
