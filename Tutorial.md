@@ -45,7 +45,7 @@ Here is an overview (non-exhaustive) of the key-bindings you can find in the [`w
 - <kbd>Super</kbd> + <kbd>w</kbd> ⇒ Close window.
 - <kbd>Super</kbd> + <kbd>Tab</kbd> ⇒ Preview windows and select the next window; add <kbd>Shift</kbd> for previous.
 - <kbd>Alt</kbd> + <kbd>Escape</kbd> ⇒ Select the next window.
-- <kbd>Super</kbd> + [<kbd>Up</kbd><kbd>Down</kbd><kbd>Left</kbd><kbd>Right</kbd><kbd>Home</kbd><kbd>End</kbd><kbd>c</kbd><kbd>d</kbd>] ⇒ Arrange window into a grid; add <kbd>Shift</kbd> for bottom.
+- <kbd>Super</kbd> + [<kbd>Up</kbd><kbd>Down</kbd><kbd>Left</kbd><kbd>Right</kbd><kbd>Home</kbd><kbd>End</kbd><kbd>f</kbd><kbd>d</kbd>] ⇒ Arrange window into a grid; add <kbd>Shift</kbd> for bottom.
 - <kbd>Super</kbd> + [<kbd>h</kbd><kbd>j</kbd><kbd>k</kbd><kbd>l</kbd>] ⇒ Switch to adjacent workspace; add <kbd>Shift</kbd> to move with the focused window.
 - <kbd>Super</kbd> + <kbd>Control</kbd> + [<kbd>h</kbd><kbd>l</kbd>] ⇒ Switch to the previous or next workspace, by using the cube.
 - <kbd>Super</kbd> + <kbd>o</kbd> ⇒ Move focus to the next output; add <kbd>Shift</kbd> to move with the focused window.
@@ -107,7 +107,7 @@ To switch without animation, press <kbd>Alt</kbd> + <kbd>Escape</kbd>.
 
 Press <kbd>Super</kbd> and the arrow keys for arranging windows into a grid of 2 cells.
 Press <kbd>Super</kbd> + [<kbd>Home</kbd><kbd>End</kbd>] for arranging windows into a grid of 4 cells; add <kbd>Shift</kbd> for bottom.
-Press <kbd>Super</kbd> + <kbd>c</kbd> to position the window in the center of the screen.
+Press <kbd>Super</kbd> + <kbd>f</kbd> to position the window in the center of the screen.
 Press <kbd>Super</kbd> + <kbd>d</kbd> to restore the window to its original size and position.
 You can also use the keypad, which is laid out exactly to match the slots.
 
