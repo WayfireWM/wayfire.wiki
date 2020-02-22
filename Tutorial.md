@@ -502,11 +502,10 @@ See [Command] for more information.
 
 ### Creating screencasts
 
-See [wf-recorder], [wlrobs] and [wlstream].
+See [wf-recorder] and [wlrobs].
 
 [wf-recorder]: https://github.com/ammen99/wf-recorder
 [wlrobs]: https://hg.sr.ht/~scoopta/wlrobs
-[wlstream]: https://github.com/atomnuker/wlstream
 
 ### Automatically maximizing windows
 
