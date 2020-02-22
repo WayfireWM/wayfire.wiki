@@ -33,6 +33,8 @@
   - [Taking screenshots](#taking-screenshots)
   - [Creating screencasts](#creating-screencasts)
   - [Automatically maximizing windows](#automatically-maximizing-windows)
+  - [Remote desktop](#remote-desktop)
+  - [Logout and shutdown](#logout-and-shutdown)
 
 ## Default key-bindings
 
@@ -487,6 +489,11 @@ command_screenshot = grim $(date '+%F_%T').webp
 binding_screenshot_interactive = <shift> KEY_PRINT
 command_screenshot_interactive = slurp | grim -g - $(date '+%F_%T').webp
 ```
+You can also use `wl-clipboard` in combination with `grim` and `slurp` capture a screenshot to clipboard. Put this entry in `[command]` section.
+``` ini
+binding_screenshot_clip = <super> <ctrl> KEY_S
+command_screenshot_clip = grim -g \"$(slurp)" - | wl-copy
+```
 
 [grim]: https://wayland.emersion.fr/grim/
 [slurp]: https://wayland.emersion.fr/slurp/
@@ -495,10 +502,11 @@ See [Command] for more information.
 
 ### Creating screencasts
 
-See [wf-recorder] and [wlrobs].
+See [wf-recorder], [wlrobs] and [wlstream].
 
 [wf-recorder]: https://github.com/ammen99/wf-recorder
 [wlrobs]: https://hg.sr.ht/~scoopta/wlrobs
+[wlstream]: https://github.com/atomnuker/wlstream
 
 ### Automatically maximizing windows
 
@@ -518,3 +526,23 @@ WAYLAND_DEBUG=1 alacritty 2>&1 | kak
 ```
 
 See [Window rules] for more information.
+
+### Logout and shutdown
+
+Wayfire supports layer shell protocol, which means it is possible to use a program such as [wlogout] to log out and shut down.
+
+[wlogout]: https://github.com/ArtsyMacaw/wlogout
+
+### Remote desktop
+
+With virtual pointer support, programs like [wayvnc] are possible. No special wayfire configuration is required.
+
+[wayvnc]: https://github.com/any1/wayvnc
+
+### Native webcam
+
+Use the following command to show /dev/video0 in a native window with gst-launch-1.0 ([gstreamer]). Note that glimagesink must be available.
+```
+gst-launch-1.0 -v v4l2src device=/dev/video0 ! glimagesink
+```
+[gstreamer]: https://gitlab.freedesktop.org/gstreamer
