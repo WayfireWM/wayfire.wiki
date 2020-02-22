@@ -29,6 +29,7 @@
   - [Logout](#logout)
   - [Changing the volume](#changing-the-volume)
   - [Changing the screen brightness](#changing-the-screen-brightness)
+  - [Screen color temperature](#screen-color-temperature)
   - [Taking screenshots](#taking-screenshots)
   - [Creating screencasts](#creating-screencasts)
   - [Automatically maximizing windows](#automatically-maximizing-windows)
@@ -454,6 +455,24 @@ command_light_down = sudo light -U 5
 [Light]: https://haikarainen.github.io/light/
 
 See [Command] for more information.
+
+### Screen color temperature
+
+Adjust the color temperature of your screen with [Redshift]:
+
+`~/.config/wayfire.ini`
+
+``` ini
+[autostart]
+redshift = redshift -m wayland
+```
+
+**Note**: Requires [Redshift with Wayland support][Redshift – #663].
+
+[Redshift]: http://jonls.dk/redshift/
+[Redshift – #663]: https://github.com/jonls/redshift/pull/663
+
+See [Autostart] for more information.
 
 ### Taking screenshots
 
