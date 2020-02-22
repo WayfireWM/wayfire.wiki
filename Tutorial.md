@@ -23,6 +23,7 @@
   - [Setting the wallpaper](#setting-the-wallpaper)
   - [Adding a panel and dock](#adding-a-panel-and-dock)
   - [Configuring your outputs](#configuring-your-outputs)
+  - [Notifications](#notifications)
   - [Idle configuration](#idle-configuration)
   - [Screen locker](#screen-locker)
   - [Logout](#logout)
@@ -327,6 +328,21 @@ You can get the names of your outputs with [wlr-randr].
 [wlr-randr]: https://github.com/emersion/wlr-randr
 
 And start [kanshi] on startup with [Autostart].
+
+### Notifications
+
+Using [mako]:
+
+`~/.config/wayfire.ini`
+
+``` ini
+[autostart]
+notifications = mako
+```
+
+[mako]: https://wayland.emersion.fr/mako/
+
+See [Autostart] for more information.
 
 ### Idle configuration
 
