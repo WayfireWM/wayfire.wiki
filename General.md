@@ -35,9 +35,9 @@ You can run `wayfire` directly from a TTY, or via a Wayland-compatible login man
 
 `wayfire` searches for a config file in the following locations, in this order:
 
-1. `~/.config/wayfire.ini`
+1. `$XDG_CONFIG_HOME/wayfire.ini`
+2. `~/.config/wayfire.ini`
 
-Currently, `wayfire` does not make use of `$XDG_CONFIG_HOME`.
 
 An example configuration can be found [here][`wayfire.ini`].
 You are encouraged to copy this to `~/.config/wayfire.ini` and edit it from there.
