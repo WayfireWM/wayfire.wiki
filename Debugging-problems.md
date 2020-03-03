@@ -8,12 +8,6 @@ Another thing to bear in mind: If you have tried wayfire awhile ago (before Augu
 **Important**: If the bug is actually a crash, you will get a backtrace in the log (stdout). Send it when reporting the bug. If you can reproduce the bug, it would be even better to compile with ASAN, as it will give a much better stacktrace:
 
 ```
-1. Generate a core dump and send me the backtrace
-or
-2. Run wayfire nested (e.g under another wayland compositor or in X11) and use gdb
-or
-3. Compile with full debugging support and then capture the log (which will have a backtrace):
-```
 meson debugbuild --prefix=/usr --buildtype=debug -Db_sanitize=address,undefined
 ninja -C debugbuild && sudo ninja -C debugbuild install
 
