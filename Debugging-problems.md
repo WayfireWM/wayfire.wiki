@@ -5,7 +5,9 @@ First **identify which component causes the bug**. It can be:
 
 Another thing to bear in mind: If you have tried wayfire awhile ago (before August 2018 actually) you are very likely to have an outdated config file. If this is the case, update it using the new example. Otherwise many of the options may not work or some old plugin might crash the compositor.
 
-**Important**: If the bug is actually a crash, please send me a stack trace. You can either:
+**Important**: If the bug is actually a crash, you will get a backtrace in the log (stdout). Send it when reporting the bug. If you can reproduce the bug, it would be even better to compile with ASAN, as it will give a much better stacktrace:
+
+```
 1. Generate a core dump and send me the backtrace
 or
 2. Run wayfire nested (e.g under another wayland compositor or in X11) and use gdb
