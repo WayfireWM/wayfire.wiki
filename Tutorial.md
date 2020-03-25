@@ -447,12 +447,12 @@ See [Command] for more information.
 ``` ini
 [command]
 repeatable_binding_light_up = KEY_BRIGHTNESSUP
-command_light_up = sudo light -A 5
+command_light_up = light -A 5
 repeatable_binding_light_down = KEY_BRIGHTNESSDOWN
-command_light_down = sudo light -U 5
+command_light_down = light -U 5
 ```
 
-**Note**: The command requires `sudo`.
+**Note**: Make sure that the user is part of the `video` group, otherwise you will not get access to the devices.
 
 [Light]: https://haikarainen.github.io/light/
 
