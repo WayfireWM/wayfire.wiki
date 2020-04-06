@@ -8,3 +8,4 @@
 
 * [Debugging](https://github.com/WayfireWM/wayfire/wiki/Debugging-problems)
 * [Plugin architecture](https://github.com/WayfireWM/wayfire/wiki/Plugin-architecture)
+* [Contributing](https://github.com/WayfireWM/wayfire/wiki/Contributing)
