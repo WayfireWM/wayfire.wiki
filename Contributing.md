@@ -42,3 +42,7 @@ Spaces are used:
 
 1. Before and after operators
 2. Between control flow keywords and the opening brace after them.
+
+## Headers
+
+1. Use #pragma once instead of the traditional include guards.
