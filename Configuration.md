@@ -946,6 +946,11 @@ Defined in:
 Executes shell command with `sh` on startup.
 The program ID does not matter, but must be different for distinct commands.
 
+###### `autostart.autostart_wf_shell`
+
+Executes wf-panel and wf-background if they are not already in the autostart command list.
+The default is true which means that when no configuration file is preset, wayfire will try to run wf-shell.
+
 **Example**
 
 `~/.config/wayfire.ini`
