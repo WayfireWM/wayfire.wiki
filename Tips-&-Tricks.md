@@ -27,3 +27,23 @@ a2 = /opt/xscreensaver/bin/xscreensaver -nosplash
 a3 = swayidle timeout 60 '/opt/xscreensaver/bin/xscreensaver-command -activate' resume '/opt/xscreensaver/bin/xscreensaver-command -deactivate'
 ```
 Change the prefix accordingly. The first will start the daemon and the second will activate the screensaver after 60 seconds of inactivity. You may change this value to your liking.
+
+## Logout and shutdown
+
+Wayfire supports layer shell protocol, which means it is possible to use a program such as [wlogout] to log out and shut down.
+
+[wlogout]: https://github.com/ArtsyMacaw/wlogout
+
+## Remote desktop
+
+With virtual pointer support, programs like [wayvnc] are possible. No special wayfire configuration is required.
+
+[wayvnc]: https://github.com/any1/wayvnc
+
+## Native webcam
+
+Use the following command to show /dev/video0 in a native window with gst-launch-1.0 ([gstreamer]). Note that glimagesink must be available.
+```
+gst-launch-1.0 -v v4l2src device=/dev/video0 ! glimagesink
+```
+[gstreamer]: https://gitlab.freedesktop.org/gstreamer
