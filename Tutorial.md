@@ -525,23 +525,3 @@ WAYLAND_DEBUG=1 alacritty 2>&1 | kak
 ```
 
 See [Window rules] for more information.
-
-### Logout and shutdown
-
-Wayfire supports layer shell protocol, which means it is possible to use a program such as [wlogout] to log out and shut down.
-
-[wlogout]: https://github.com/ArtsyMacaw/wlogout
-
-### Remote desktop
-
-With virtual pointer support, programs like [wayvnc] are possible. No special wayfire configuration is required.
-
-[wayvnc]: https://github.com/any1/wayvnc
-
-### Native webcam
-
-Use the following command to show /dev/video0 in a native window with gst-launch-1.0 ([gstreamer]). Note that glimagesink must be available.
-```
-gst-launch-1.0 -v v4l2src device=/dev/video0 ! glimagesink
-```
-[gstreamer]: https://gitlab.freedesktop.org/gstreamer
