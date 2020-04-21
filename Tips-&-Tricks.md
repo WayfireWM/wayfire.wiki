@@ -30,7 +30,7 @@ Change the prefix accordingly. The first will start the daemon and the second wi
 
 ## Logout and shutdown
 
-Wayfire supports layer shell protocol, which means it is possible to use a program such as [wlogout] to log out and shut down.
+Wayfire has a hard coded keybinding Ctrl+Alt+BkSpc to shutdown. It also supports layer shell protocol, which makes it possible to use a program such as [wlogout] to log out and shut down.
 
 [wlogout]: https://github.com/ArtsyMacaw/wlogout
 
