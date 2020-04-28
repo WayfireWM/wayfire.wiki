@@ -19,8 +19,7 @@ wayfire [options…]
 ```
 -c <config>
   Specifies a config file.
--v
-  Print debug messages.
+
 ```
 
 ## Description
