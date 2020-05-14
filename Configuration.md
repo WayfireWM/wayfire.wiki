@@ -143,18 +143,29 @@ Example:
 The value represents command criteria to affect certain windows, as follows:
 
 ```
-title [is|contains] <string>
-app-id [is|contains] <string>
-type is [toplevel|x-or|unmanaged|background|panel|overlay|unknown]
-focuseable is <boolean>
+title [is|contains] "<string>"
+app-id [is|contains] "<string>"
+type is ["toplevel"|"x-or"|"unmanaged"|"background"|"panel"|"overlay"|"unknown"]
+focuseable is [true|false]
+role is ["TOPLEVEL"|"UNMANAGED"|"DESKTOP_ENVIRONMENT"]
+fullscreen is [true|false]
+activated is [true|false]
+minimized is [true|false]
+maximized is [true|false]
+floating is [true|false]
+tiled-left is [true|false]
+tiled-right is [true|false]
+tiled-top is [true|false]
+tiled-bottom is [true|false]
 ```
 
-Parenthesis `(…)` and logical operators `!`, `&&` and `||` are supported.
+These basic criteria can be combined arbitrarily with parenthesis `(...)` and logical operators `!`, `&`, `|`.
+Note that to chain three criteria together with a logical and, you need parenthesis because there is no order of the operators (so it will be `((critA & critB) & critC)`).
+In addition, there are the special values `all` and `none`, which are always evaluated to `true` and `false` respectively.
 
 Defined in:
-
-- [`plugins/matcher/matcher-ast.cpp`](https://github.com/WayfireWM/wayfire/blob/master/plugins/matcher/matcher-ast.cpp)
-- [`plugins/matcher/matcher.cpp`](https://github.com/WayfireWM/wayfire/blob/master/plugins/matcher/matcher.cpp)
+- [`src/api/wayfire/view-access-interface.hpp`](https://github.com/WayfireWM/wayfire/blob/master/src/api/wayfire/view-access-interface.hpp)
+- [`src/api/wayfire/matcher.hpp`](https://github.com/WayfireWM/wayfire/blob/master/src/api/wayfire/matcher.hpp)
 
 [`criteria`]: #criteria
 
@@ -632,7 +643,7 @@ The default is **500**.
 ###### `animate.enabled_for`
 
 Specifies the window types to be animated.
-The default is `(type is toplevel || (type is x-or && focuseable is true))`.
+The default is `(type is "toplevel" | (type is "x-or" & focusable is true))`.
 
 See [`criteria`] for details.
 
@@ -645,7 +656,7 @@ The default is **400**.
 ###### `animate.fade_enabled_for`
 
 Specifies the window types to be animated with a fade effect.
-The default is `type is overlay`.
+The default is `type is "overlay"`.
 
 See [`criteria`] for details.
 
@@ -1525,7 +1536,7 @@ Toggles tiling mode with the specified key.
 ###### `simple-tile.tile_by_default`
 
 Enables tiling for windows matching the specified criteria.
-The default is `any`.
+The default is `all`.
 
 See [`criteria`] for details.
 
