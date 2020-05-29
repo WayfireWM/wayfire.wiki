@@ -5,10 +5,11 @@
 ![Version](https://img.shields.io/badge/version-alpha-important)
 [![IRC](https://img.shields.io/badge/irc-%23wayfire-informational)](https://webchat.freenode.net/#wayfire)
 
-###### [Get started] | [Manual] | [[Configuration]]
+###### [Get started] | [Manual] | [Configuration]
 
 [Get started]: Tutorial
 [Manual]: General
+[Configuration]: Configuration
 
 Wayfire is a 3D [Wayland] compositor, inspired by [Compiz] and based on [wlroots].
 
@@ -41,10 +42,6 @@ It aims to create a customizable, extendable and lightweight environment without
 - [wf-config](https://github.com/WayfireWM/wf-config)
 - [wlroots](https://github.com/swaywm/wlroots)
 
-### Shell (optional)
-
-- [wf-shell](https://github.com/WayfireWM/wf-shell)
-
 ### Login Provider (optional)
 
 - [systemd](https://systemd.io/) **or**
@@ -68,11 +65,21 @@ It aims to create a customizable, extendable and lightweight environment without
 
 ## Installation
 
+The easiest way to install Wayfire, wf-shell and WCM to get a functional desktop is to use the [install scripts](https://github.com/WayfireWM/wf-install).
+
+Alternatively, you can build from source:
+
 ``` sh
 meson build
 ninja -C build
 sudo ninja -C build install
 ```
+
+**Note**: `wf-config` and `wlroots` can be built as submodules, by specifying
+`-Duse_system_wfconfig=disabled` and `-Duse_system_wlroots=disabled` options to `meson`.
+This is the default if they are not present on your system.
+
+It is recommended to install [wf-shell](https://github.com/WayfireWM/wf-shell) for a complete experience.
 
 ###### Arch Linux
 
@@ -104,6 +111,16 @@ dnf install wayfire
 pkg install wayfire
 ```
 
+###### Gentoo
+Install the latest release with
+```sh
+emerge --ask --verbose wayfire
+```
+and to use the live version
+```sh
+emerge --ask --verbose "=gui-wm/wayfire-9999"
+```
+
 ###### NixOS
 
 See [nixpkgs-wayland].
@@ -127,7 +144,7 @@ xbps-install -S wayfire
 
 Copy [`wayfire.ini`] to `~/.config/wayfire.ini`.
 Before running Wayfire, you may want to change the command to start a terminal.
-See the [[Configuration]] document for information on the options.
+See the [Configuration] document for information on the options.
 
 [`wayfire.ini`]: https://github.com/WayfireWM/wayfire/blob/master/wayfire.ini
 
