@@ -79,7 +79,7 @@ sudo ninja -C build install
 `-Duse_system_wfconfig=disabled` and `-Duse_system_wlroots=disabled` options to `meson`.
 This is the default if they are not present on your system.
 
-It is recommended to install [wf-shell](https://github.com/WayfireWM/wf-shell) for a complete experience.
+Installing [wf-shell](https://github.com/WayfireWM/wf-shell) is recommended for a complete experience.
 
 ###### Arch Linux
 
