@@ -39,8 +39,32 @@ It aims to create a customizable, extendable and lightweight environment without
 - [Wayland](https://wayland.freedesktop.org)
 - [wayland-protocols](https://gitlab.freedesktop.org/wayland/wayland-protocols)
 - [wf-config](https://github.com/WayfireWM/wf-config)
-- [wf-shell](https://github.com/WayfireWM/wf-shell) (optional)
 - [wlroots](https://github.com/swaywm/wlroots)
+
+### Shell (optional)
+
+- [wf-shell](https://github.com/WayfireWM/wf-shell)
+
+### Login Provider (optional)
+
+- [systemd](https://systemd.io/) **or**
+- [elogind](https://github.com/elogind/elogind)
+
+### XWayland Support (optional)
+
+- [xcb](https://xcb.freedesktop.org/)
+- [xcb-errors](https://xcb.freedesktop.org/)
+- [xcb-composite](https://xorg.freedesktop.org/wiki/)
+- [xcb-render](https://xorg.freedesktop.org/wiki/)
+- [xcb-xfixes](https://xorg.freedesktop.org/wiki/)
+- [xcb-icccm](https://xorg.freedesktop.org/wiki/)
+
+### X11 Backend (optional)
+
+- [xcb](https://xcb.freedesktop.org/)
+- [x11-xcb](https://xcb.freedesktop.org/)
+- [xcb-xinput](https://xorg.freedesktop.org/wiki/)
+- [xcb-xfixes](https://xorg.freedesktop.org/wiki/)
 
 ## Installation
 
