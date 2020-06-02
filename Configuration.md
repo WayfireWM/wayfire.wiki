@@ -929,6 +929,7 @@ The default is **6**.
 #### Window rotate
 
 A plugin to rotate windows with the mouse.
+Move the mouse cursor to the center of the window to reset the rotation.
 
 ![rotate-window](https://github.com/alexherbo2/wayfire-resources/raw/master/demos/rotate-window/2020-02-18_16:44:54.gif)
 
