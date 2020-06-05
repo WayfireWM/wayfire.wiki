@@ -296,6 +296,8 @@ See [Autostart] for more information.
 
 ### Configuring your outputs
 
+See [Output](https://github.com/WayfireWM/wayfire/wiki/Configuration#output) for more information, setting mirroring, custom modes, etc.
+
 Example configuration statically via Wayfire:
 
 `~/.config/wayfire.ini`
@@ -307,8 +309,6 @@ layout = 0,0
 transform = normal
 scale = 1.000000
 ```
-
-See [Output](https://github.com/WayfireWM/wayfire/wiki/Configuration#output) for more information, setting mirroring, custom modes, etc.
 
 [Kanshi] supports more dynamic configuration, like switching profiles based on connected outputs:
 
