@@ -1320,6 +1320,23 @@ The format is `<width>x<height>@<rate>`, or `off`, which turns the output off.
 
 Mode can also be `mirror <output_name>`, where `<output_name>` is the name of another output. In this case, the output will simply mirror the contents of the given output.
 
+###### `<output>.custom_mode_N`
+
+Can be used to create a new mode for the output, even if the hardware does not report it. Valid values are modelines, can be generated with cvt. For example, if you want to add a `1280x720` mode:
+
+Output of `cvt 1280 720`:
+```
+# 1280x720 59.86 Hz (CVT 0.92M9) hsync: 44.77 kHz; pclk: 74.50 MHz
+Modeline "1280x720_60.00"   74.50  1280 1344 1472 1664  720 723 728 748 -hsync +vsync
+```
+
+Option value in config file:
+```
+custom_mode_1 = 74.50  1280 1344 1472 1664  720 723 728 748 -hsync +vsync
+```
+
+After that, you can use the new mode in the `<output>.mode` option or via kanshi.
+
 ###### `<output>.scale`
 
 Scales the specified output by the specified scale factor.
