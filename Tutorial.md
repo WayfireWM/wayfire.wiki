@@ -296,21 +296,21 @@ See [Autostart] for more information.
 
 ### Configuring your outputs
 
-Example configuration:
+Example configuration statically via Wayfire:
 
-`~/.config/kanshi/config`
+`~/.config/wayfire.ini`
 
 ``` ini
 [eDP-1]
-mode = 1920x1080@60.000000
+mode = 1920x1080@60.000000 # or just 1920x1080
 layout = 0,0
 transform = normal
 scale = 1.000000
 ```
 
-See [Output] for more information.
+See [Output](https://github.com/WayfireWM/wayfire/wiki/Configuration#output) for more information, setting mirroring, custom modes, etc.
 
-Example configuration with [kanshi]:
+[Kanshi] supports more dynamic configuration, like switching profiles based on connected outputs:
 
 `~/.config/kanshi/config`
 
@@ -326,7 +326,7 @@ Example configuration with [kanshi]:
 
 [kanshi]: https://wayland.emersion.fr/kanshi/
 
-You can get the names of your outputs with [wlr-randr].
+You can get the names of your outputs with [wlr-randr], or by inspecting the log of Wayfire (printed to stdout by default).
 
 [wlr-randr]: https://github.com/emersion/wlr-randr
 
