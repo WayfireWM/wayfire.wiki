@@ -24,7 +24,7 @@ It aims to create a customizable, extendable and lightweight environment without
 
 ## Dependencies
 
-- [Cairo](https://cairographics.org)
+- [cairo](https://cairographics.org)
 - [FreeType](https://freetype.org)
 - [GLM](https://glm.g-truc.net)
 - [libdrm](https://dri.freedesktop.org/wiki/DRM/)
@@ -35,14 +35,14 @@ It aims to create a customizable, extendable and lightweight environment without
 - [libpng](http://libpng.org/pub/png/libpng.html)
 - [libxkbcommon](https://xkbcommon.org)
 - [libxml2](http://xmlsoft.org/)
-- [Pixman](https://pixman.org)
+- [pixman](https://pixman.org)
 - [pkg-config](https://freedesktop.org/wiki/Software/pkg-config/)
-- [Wayland](https://wayland.freedesktop.org)
+- [wayland](https://wayland.freedesktop.org)
 - [wayland-protocols](https://gitlab.freedesktop.org/wayland/wayland-protocols)
 - [wf-config](https://github.com/WayfireWM/wf-config)
 - [wlroots](https://github.com/swaywm/wlroots)
 
-### Login Provider (optional)
+### Login Provider (required)
 
 - [systemd](https://systemd.io/) **or**
 - [elogind](https://github.com/elogind/elogind)
@@ -50,11 +50,9 @@ It aims to create a customizable, extendable and lightweight environment without
 ### XWayland Support (optional)
 
 - [xcb](https://xcb.freedesktop.org/)
-- [xcb-errors](https://xcb.freedesktop.org/)
 - [xcb-composite](https://xorg.freedesktop.org/wiki/)
 - [xcb-render](https://xorg.freedesktop.org/wiki/)
 - [xcb-xfixes](https://xorg.freedesktop.org/wiki/)
-- [xcb-icccm](https://xorg.freedesktop.org/wiki/)
 
 ### X11 Backend (optional)
 
