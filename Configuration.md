@@ -879,6 +879,13 @@ For its counterpart, see `decoration.active_color`.
 Sets the height of the title bars in pixels.
 The default is **30**.
 
+###### `decoration.ignore_views`
+
+Disables decoration for windows matching the specified criteria.
+The default is `none`.
+
+See [`criteria`] for details.
+
 #### Fisheye
 
 A plugin which provides fisheye effect.
