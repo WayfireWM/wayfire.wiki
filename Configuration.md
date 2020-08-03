@@ -39,6 +39,7 @@
     - [Simple tile](#simple-tile)
     - [Switcher](#switcher)
     - [Resize](#resize)
+    - [WM-Actions](#wm-actions)
 
 ## Overview
 
@@ -1550,10 +1551,6 @@ Moves focus to the window left with the specified key.
 
 Moves focus to the window right with the specified key.
 
-###### `simple-tile.key_toggle_fullscreen`
-
-Makes focused view fullscreen with the specified key.
-
 ###### `simple-tile.key_toggle`
 
 Toggles tiling mode with the specified key.
@@ -1619,3 +1616,17 @@ Defined in:
 ###### `resize.activate`
 
 When the specified button is held down, you can drag windows to resize them.
+
+#### WM-Actions
+
+A plugin providing various window management functions.
+
+- [`plugins/single_plugins/wm-actions.cpp`](https://github.com/WayfireWM/wayfire/blob/master/plugins/single_plugins/wm-actions.cpp)
+
+###### `wm-actions.toggle_fullscreen`
+
+Makes focused view fullscreen with the specified key.
+
+###### `wm-actions.toggle_always_on_top`
+
+Toggles the always-on-top state ofo the focused view (as a keybinding) or the view clicked on (as a button binding).
