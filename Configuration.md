@@ -1126,12 +1126,12 @@ The default is `us`.
 Sets the model of the keyboard.
 This has an influence for some extra keys your keyboard might have.
 
-###### `input.xkb_option`
+###### `input.xkb_options`
 
 Sets extra XKB configuration options for the keyboard.
 Multiple options can be specified by separating them with commas.
 
-###### `input.xkb_rule`
+###### `input.xkb_rules`
 
 Sets files of rules to be used for keyboard mapping composition.
 The default is `evdev`.
@@ -1228,7 +1228,7 @@ See [Scrolling] for details.
 
 [Scrolling]: https://wayland.freedesktop.org/libinput/doc/latest/scrolling.html
 
-###### `input.disable_while_typing`
+###### `input.disable_touchpad_while_typing`
 
 Disables the touchpad while typing.
 The default is **false**.
