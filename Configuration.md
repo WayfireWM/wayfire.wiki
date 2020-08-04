@@ -1085,6 +1085,11 @@ The default is **true**.
 
 [XWayland]: https://wayland.freedesktop.org/xserver.html
 
+###### `core.max_render_time`
+
+Controls a latency optimization. Lower values mean that Wayfire will reserve less time for redrawing an output, which leaves more time for clients to update themselves. Values that are too low however will lead to Wayfire missing a frame and lowering the refresh rate.
+Set to `-1` to disable.
+
 #### Input
 
 Input configuration.
