@@ -1120,6 +1120,16 @@ Cancels modifier actions (like <kbd>Super</kbd> for the [`expo`](#expo) plugin) 
 Setting the value to **0** never cancels.
 The default is **400**.
 
+###### `input.kb_numlock_default_state`
+
+Default numlock state when Wayfire starts.
+The default is **false**.
+
+###### `input.kb_capslock_default_state`
+
+Default capslock state when Wayfire starts.
+The default is **false**.
+
 ###### `input.xkb_layout`
 
 Sets the layout of the keyboard, like `us` or `fr`.
