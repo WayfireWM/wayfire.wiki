@@ -523,5 +523,16 @@ You can get the properties of your applications with the following command:
 ``` sh
 WAYLAND_DEBUG=1 alacritty 2>&1 | kak
 ```
-
 See [Window rules] for more information.
+
+### Logout and shutdown
+
+Wayfire supports layer shell protocol, which means it is possible to use a program such as [wlogout] to log out and shut down.
+
+[wlogout]: https://github.com/ArtsyMacaw/wlogout
+
+### Remote desktop
+
+With virtual pointer support, programs like [wayvnc] are possible. No special wayfire configuration is required.
+
+[wayvnc]: https://github.com/any1/wayvnc
