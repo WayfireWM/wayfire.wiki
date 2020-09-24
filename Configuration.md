@@ -1577,6 +1577,18 @@ The default is `all`.
 
 See [`criteria`] for details.
 
+###### `simple-tile.inner_gap_size`
+
+Controls the gap size (free space) between adjacent tiled views. Default is 5 pixels.
+
+###### `simple-tile.outer_horiz_gap_size`
+
+Controls the gap size on the left and the right edge of the workspace. Default is 0 pixels.
+
+###### `simple-tile.outer_vert_gap_size`
+
+Controls the gap size on the top and the bottom edge of the workspace. Default is 0 pixels.
+
 #### Switcher
 
 A plugin to change active window with an animation.
