@@ -452,45 +452,35 @@ Defined in:
 Rules syntax:
 
 ```
-<property> [contains] <value> <event> -> <command>
+rule_N = on <event> if <criteria> then <if_command> else <else_command>
 ```
 
-Properties:
+See [`criteria`] for details on the available conditions.
 
-- `app-id`: Compares value against the application ID.  Specific to Wayland applications.
-- `title`: Compares value against the window title.
+Note: `if <criteria>` can be omitted but special care must be taken, because the rules apply even for panel and background windows.
 
-You may like to use a command similar to the following for finding the values of these properties.
+Available events:
+- `created`: A new window has been opened.
+- `(un)maximized`: A window has been maximized/unmaximized.
+- `minimized`: A window has been minimized.
+- `fullscreened`: A window has been fullscreened.
 
-``` sh
-WAYLAND_DEBUG=1 alacritty 2>&1 | kak
-```
+Available commands:
+- `set alpha <alpha>`: Set window opacity in range `[0, 1]`.
+- `set geometry X Y W H`: Set window geometry.
+- `(un)maximize`: Maximize or unmaximize the window.
+- `(un)minimize`: Minimize or restore the window.
+- `move X Y`: Move the window to `(X,Y)`.
+- `resize W H`: Resize the window to size `(W, H)`.
+- `snap <slot>`: Snap the view to a particular slot using the grid plugin. Available slots: `top_left`, `top`, `top_right`, `right`, `bottom_right`, `bottom`, `bottom_left`, `left`, `center`(same as maximize).
 
-Events:
 
-- `created`
-- `maximized`
-- `fullscreened`
-
-Commands:
-
-- `move <x> <y>`
-- `resize <width> <height>`
-- `set <property>`
-- `unset <property>`
-
-Properties:
-
-- `maximized`
-- `fullscreen`
-
-**Example** – Open a terminal maximized:
-
-`~/.config/wayfire.ini`
+**Example** – Maximize each new alacritty window and set its opacity to 50%:
 
 ``` ini
 [window-rules]
-alacritty = app-id Alacritty created -> set maximized
+rule_1 = on created if app_id is "Alacritty" then maximize
+rule_2 = on created if app_id is "Alacritty" then set alpha 0.5
 ```
 
 #### Viewport switcher
