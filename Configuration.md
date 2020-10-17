@@ -15,6 +15,7 @@
     - [Expo](#expo)
     - [Idle](#idle)
     - [Output switcher](#output-switcher)
+    - [Scale](#scale)
     - [Window rules](#window-rules)
     - [Viewport switcher](#viewport-switcher)
     - [Viewport swipe](#viewport-swipe)
@@ -439,6 +440,58 @@ Moves focus to the next output with the specified activator.
 ###### `oswitch.next_output_with_win`
 
 Moves focus to the next output with the focused window with the specified activator.
+
+#### Scale
+
+A plugin which shows all the windows on the current or on all workspaces, similar to GNOME's Overview.
+
+Defined in:
+
+- [`metadata/scale.xml`](https://github.com/WayfireWM/wayfire/blob/master/metadata/scale.xml)
+- [`plugins/scale/scale.cpp`](https://github.com/WayfireWM/wayfire/blob/master/plugins/scale/scale.cpp)
+
+###### `scale.toggle`
+
+Toggle scale for the windows on the current workspace.
+Default is **<super> KEY_P**.
+
+###### `scale.toggle_all`
+
+Toggle scale for the windows on all workspaces.
+**disabled** by default.
+
+###### `scale.spacing`
+
+The spacing between adjacent windows when scaled.
+Default is **50** pixels.
+
+###### `scale.duration`
+
+The duration of the scale initial animation.
+Default is **750** milliseconds.
+
+###### `scale.interact`
+
+Whether scale is started in interactive mode.
+Interactive mode allows the user to actually type or
+click in the scaled windows, and can only be exited by using the toggle bindings.
+
+If interactive mode is disabled, then a view may be selected by clicking on it. In addition, the arrow keys can be used to change the currently selected views, `KEY_ENTER` can be used to exit scale and focus the currently selected view, and `KEY_ESC` will exit scale without changing the focused view.
+
+Default is **false**, i.e not interactive.
+
+###### `scale.inactive_alpha`
+
+Controls the opacity of windows that are not selected.
+Default is **0.75** percent.
+
+###### `scale.allow_zoom`
+
+Controls whether views may be bigger than their regular size when scaled. Default is **false**.
+
+###### `scale.middle_click_close`
+
+Make middle click on a window close that window in both interactive and non-interactive mode. Default is **false**.
 
 #### Window rules
 
