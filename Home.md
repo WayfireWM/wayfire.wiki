@@ -2,8 +2,11 @@
 
 [Wayfire]: https://wayfire.org
 
-![Version](https://img.shields.io/badge/version-alpha-important)
-[![IRC](https://img.shields.io/badge/irc-%23wayfire-informational)](https://webchat.freenode.net/#wayfire)
+![Version](https://img.shields.io/github/v/release/WayfireWM/wayfire)
+[![IRC: #wayfire on freenode](https://img.shields.io/badge/irc-%23wayfire-informational)](https://webchat.freenode.net/#wayfire)
+[![CI](https://github.com/WayfireWM/wayfire/workflows/CI/badge.svg)](https://github.com/WayfireWM/wayfire/actions)
+[![Packaging status](https://repology.org/badge/tiny-repos/wayfire.svg)](https://repology.org/project/wayfire/versions)
+[![License](https://img.shields.io/github/license/WayfireWM/wayfire)](LICENSE)
 
 ###### [Get started] | [Manual] | [Configuration]
 
@@ -54,7 +57,8 @@ They are relevant for cases when the system doesn't have a version of wlroots in
 #### Session Provider (optional, recommended)
 
 - [systemd](https://systemd.io/) **or**
-- [elogind](https://github.com/elogind/elogind)
+- [elogind](https://github.com/elogind/elogind) **or**
+- [seatd](https://git.sr.ht/~kennylevinsen/seatd)
 
 #### XWayland Support (optional)
 
