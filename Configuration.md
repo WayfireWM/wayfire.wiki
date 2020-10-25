@@ -584,6 +584,11 @@ Switches to workspace up with the focused window with the specified activator.
 Sets the duration of the workspace switching animation in milliseconds.
 The default is **300**.
 
+###### `vswitch.wraparound`
+
+Whether to wrap around when switching workspaces and there is no workspace in the desired direction.
+Default is **false**.
+
 #### Viewport swipe
 
 A plugin to swipe workspaces in a grid.
