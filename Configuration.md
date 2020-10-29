@@ -1527,7 +1527,7 @@ When the specified button is held down, you can drag windows to move them.
 ###### `move.enable_snap`
 
 Enables or disables snapping the window being moved to an edge of the screen.
-The default is **true**.
+The default is **true**. Requires the `grid` plugin to also be enabled.
 
 ###### `move.enable_snap_off`
 
