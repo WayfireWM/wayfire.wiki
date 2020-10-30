@@ -148,7 +148,7 @@ The value represents command criteria to affect certain windows, as follows:
 
 ```
 title [is|contains] "<string>"
-app-id [is|contains] "<string>"
+app_id [is|contains] "<string>"
 type is ["toplevel"|"x-or"|"unmanaged"|"background"|"panel"|"overlay"|"unknown"]
 focuseable is [true|false]
 role is ["TOPLEVEL"|"UNMANAGED"|"DESKTOP_ENVIRONMENT"]
