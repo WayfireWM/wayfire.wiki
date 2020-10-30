@@ -117,12 +117,14 @@ The document is based on [`input-event-codes.h`] from the [Linux] kernel.
 ###### `gesture`
 
 The value represents a touchscreen gesture, as follows:
-Note: e.g edge-swipe right means swiping from left to right.
+
 ```
 pinch [in|out] <finger-count>
 swipe [up|down|left|right] <finger-count>
 edge-swipe [up|down|left|right]
 ```
+
+Note: e.g. edge-swipe right means swiping from left to right.
 
 [`gesture`]: #gesture
 
