@@ -400,8 +400,6 @@ menu_logout_command = wlogout
 [wlogout]: https://github.com/ArtsyMacaw/wlogout
 [wayland-logout]: https://github.com/soreau/wayland-logout
 
-See [Command] for more information.
-
 ### Changing the volume
 
 **Example** – Changing the volume with [ALSA]:
