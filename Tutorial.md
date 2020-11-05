@@ -34,7 +34,6 @@
   - [Creating screencasts](#creating-screencasts)
   - [Automatically maximizing windows](#automatically-maximizing-windows)
   - [Remote desktop](#remote-desktop)
-  - [Logout and shutdown](#logout-and-shutdown)
 
 ## Default key-bindings
 
@@ -388,17 +387,18 @@ See [Command] for more information.
 
 ### Logout
 
-Logout with [wlogout]:
+Use [wayland-logout] to kill the current compositor instance.
+Launch logout GUI [wlogout]:
 
-`~/.config/wayfire.ini`
+`~/.config/wf-shell.ini`
 
 ``` ini
-[command]
-binding_logout = <super> <shift> KEY_ESC
-command_logout = wlogout
+[panel]
+menu_logout_command = wlogout
 ```
 
 [wlogout]: https://github.com/ArtsyMacaw/wlogout
+[wayland-logout]: https://github.com/soreau/wayland-logout
 
 See [Command] for more information.
 
@@ -524,12 +524,6 @@ You can get the properties of your applications with the following command:
 WAYLAND_DEBUG=1 alacritty 2>&1 | kak
 ```
 See [Window rules] for more information.
-
-### Logout and shutdown
-
-Wayfire supports layer shell protocol, which means it is possible to use a program such as [wlogout] to log out and shut down.
-
-[wlogout]: https://github.com/ArtsyMacaw/wlogout
 
 ### Remote desktop
 
