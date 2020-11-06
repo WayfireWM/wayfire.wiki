@@ -1,5 +1,5 @@
 Here is a list of missing features for various functionalities for a full desktop experience with Wayfire.
-Please add more when you notice some new things.
+Please add more here when you notice some new things.
 
 ## Networking
 * VPN activation fails via NetworkManager 
