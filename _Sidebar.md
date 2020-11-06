@@ -4,6 +4,7 @@
 * [Configuration options](https://github.com/WayfireWM/wayfire/wiki/Configuration)
 * [Tips & Tricks](https://github.com/WayfireWM/wayfire/wiki/Tips-&-Tricks)
 * [FAQ](https://github.com/WayfireWM/wayfire/wiki/FAQ)
+* [TODO](https://github.com/WayfireWM/wayfire/wiki/Additional-configuration-for-external-applications)
 
 ***
 
