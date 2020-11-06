@@ -7,6 +7,9 @@ Please add more when you notice some new things.
 > (Error: "Failed to request VPN secrets #3: No agents were available for this request"). 
 > It seems that e.g. gnome-shell provides some agent for NetworkManager that is not running with Wayfire. In GNOME the agent may be provided via network-manager-openvpn-gnome / network-manager-vpnc-gnome / network-manager-openconnect-gnome depending on the selected VPN solution.
 
+## Input
+
+* Selected keyboard layout not applied (U.S. keyboard layout is set)
 
 
 
