@@ -140,10 +140,13 @@ See [nixpkgs-wayland].
 
 ###### Ubuntu
 
-See the [build instructions][Ubuntu build instructions] from [@soreau].
+- *Ubuntu 18.04*: See the [build instructions][Ubuntu 18.04 build instructions] from [@soreau].
+- *Ubuntu 20.04*: See the [build instructions][Ubuntu 20.04 build instructions] from [@DurandA].
 
 [@soreau]: https://github.com/soreau
-[Ubuntu build instructions]: http://blog.northfield.ws/wayfire/
+[Ubuntu 18.04 build instructions]: http://blog.northfield.ws/wayfire/
+[@DurandA]: https://github.com/DurandA
+[Ubuntu 20.04 build instructions]: https://github.com/DurandA/wayfire/wiki/Ubuntu-20.04-installation
 
 ###### Void
 
