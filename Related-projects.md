@@ -13,3 +13,4 @@ Desktop environments:
 Plugins:
 
 - [wstroke](https://github.com/dkondor/wstroke)
+- [ammen99-plugins](https://github.com/ammen99/wayfire-plugins)
