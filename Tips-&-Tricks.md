@@ -33,7 +33,7 @@ Change the prefix accordingly. The first will start the daemon and the second wi
 Wayfire has a hard coded keybinding Ctrl+Alt+BkSpc to shutdown. It also supports layer shell protocol, which makes it possible to use a program such as [wlogout] to log out and shut down. There is also [wayland-logout] which kills the current wayland compositor instance.
 
 [wlogout]: https://github.com/ArtsyMacaw/wlogout
-[wlogout]: https://github.com/soreau/wayland-logout
+[wayland-logout]: https://github.com/soreau/wayland-logout
 
 ## Remote desktop
 
