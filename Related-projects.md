@@ -14,3 +14,6 @@ Plugins:
 
 - [wstroke](https://github.com/dkondor/wstroke)
 - [ammen99-plugins](https://github.com/ammen99/wayfire-plugins)
+- [wf-gsettings](https://github.com/DankBSD/wf-gsettings)
+- [wf-mod2key](https://github.com/DankBSD/wf-mod2key)
+- [wf-wallpaper](https://github.com/DankBSD/wf-wallpaper)
