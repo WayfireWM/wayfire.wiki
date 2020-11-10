@@ -7,7 +7,7 @@ Desktop environments:
 
 - [carbonOS](https://bitbucket.org/carbonOS/carbonshell/src/master/)
 - [waysmoke](https://github.com/DankBSD/waysmoke)
-- [CuboCore](https://gitlab.com/cubocore)
+- [Paper](https://gitlab.com/cubocore/paper)
 - [DesQ](https://desq-project.org/)
 
 Plugins:
