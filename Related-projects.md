@@ -1,0 +1,15 @@
+Here is a list of projects which are related to Wayfire.
+
+See also https://github.com/swaywm/wlr-protocols/wiki for a list of projects which utilize `wlr` protocols, which are also supported in Wayfire.
+
+
+Desktop environments:
+
+- [carbonOS](https://bitbucket.org/carbonOS/carbonshell/src/master/)
+- [waysmoke](https://github.com/DankBSD/waysmoke)
+- [CuboCore](https://gitlab.com/cubocore)
+- [DesQ](https://desq-project.org/)
+
+Plugins:
+
+- [wstroke](https://github.com/dkondor/wstroke)
