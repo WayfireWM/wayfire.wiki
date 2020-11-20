@@ -507,7 +507,7 @@ Defined in:
 Rules syntax:
 
 ```
-rule_N = on <event> if <criteria> then <if_command> else <else_command>
+rule_N = on <event> if <criteria> then <if_command> [else <else_command>]
 rule_N = on <event> then <command>
 ```
 
