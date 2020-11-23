@@ -17,3 +17,4 @@ Plugins:
 - [wf-gsettings](https://github.com/DankBSD/wf-gsettings)
 - [wf-mod2key](https://github.com/DankBSD/wf-mod2key)
 - [wf-wallpaper](https://github.com/DankBSD/wf-wallpaper)
+- [windecor](https://gitlab.com/marcusbritanicus/wayfire-plugins)
