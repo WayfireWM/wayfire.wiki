@@ -28,6 +28,23 @@ a3 = swayidle timeout 60 '/opt/xscreensaver/bin/xscreensaver-command -activate' 
 ```
 Change the prefix accordingly. The first will start the daemon and the second will activate the screensaver after 60 seconds of inactivity. You may change this value to your liking.
 
+## Login and gtkgreet with wayfire
+
+This is a sample config that uses [gtkgreet] and [wayland-logout] and can be used with `wayfire -c`
+```
+[autostart]
+autostart_wf_shell = false
+dm = gtkgreet -l && wayland-logout
+
+[core]
+plugins = autostart
+vheight = 1
+vwidth = 1
+```
+
+[gtkgreet]: https://git.sr.ht/~kennylevinsen/gtkgreet
+[wayland-logout]: https://github.com/soreau/wayland-logout
+
 ## Logout and shutdown
 
 Wayfire has a hard coded keybinding Ctrl+Alt+BkSpc to shutdown. It also supports layer shell protocol, which makes it possible to use a program such as [wlogout] to log out and shut down. There is also [wayland-logout] which kills the current wayland compositor instance.
