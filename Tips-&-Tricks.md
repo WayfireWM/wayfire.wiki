@@ -40,6 +40,7 @@ dm = gtkgreet -l && wayland-logout
 plugins = autostart
 vheight = 1
 vwidth = 1
+xwayland = false
 ```
 
 [gtkgreet]: https://git.sr.ht/~kennylevinsen/gtkgreet
