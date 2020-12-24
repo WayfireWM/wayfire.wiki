@@ -37,6 +37,7 @@
     - [Grid](#grid)
     - [Move](#move)
     - [Place](#place)
+    - [Preserve output](#preserve-output)
     - [Simple tile](#simple-tile)
     - [Switcher](#switcher)
     - [Resize](#resize)
@@ -1573,6 +1574,16 @@ Possible values are:
 - `random`
 
 The default is `center`.
+
+#### Preserve output
+
+Some monitors and/or GPUs disconnect the outputs during DPMS, which can result in all of your windows ending up on one output after waking them from sleep. This plugin prevents that from happening.
+
+##### `preserve-output.last_output_focus_timeout`
+
+When an output is destroyed, if it is focused then it is remembered as the focused output, unless another output was already remembered as the focused output in the last X milliseconds. This option sets that number of milliseconds.
+
+The default is **10000** (10 seconds).
 
 #### Simple tile
 
