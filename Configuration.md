@@ -1579,7 +1579,7 @@ The default is `center`.
 
 Some monitors and/or GPUs disconnect the outputs during DPMS, which can result in all of your windows ending up on one output after waking them from sleep. This plugin prevents that from happening.
 
-##### `preserve-output.last_output_focus_timeout`
+###### `preserve-output.last_output_focus_timeout`
 
 When an output is destroyed, if it is focused then it is remembered as the focused output, unless another output was already remembered as the focused output in the last X milliseconds. This option sets that number of milliseconds.
 
