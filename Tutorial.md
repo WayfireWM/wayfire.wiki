@@ -513,7 +513,7 @@ You can maximize specific windows by default with the following command:
 
 ``` ini
 [window-rules]
-alacritty = app-id Alacritty created -> set maximized
+alacritty = on created if app_id is "Alacritty" then maximize
 ```
 
 You can get the properties of your applications with the following command:
