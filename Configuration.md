@@ -133,11 +133,20 @@ Defined in:
 
 - [`wf-config/src/types.cpp`](https://github.com/WayfireWM/wf-config/blob/master/src/types.cpp)
 
+###### `hotspot`
+It is also possible to activate items by a "hot corner"
+
+hotspot top-left 100x10 1000 where 100x10 is the width x height of the corner
+
+and the 1000 being the time the input (mouse or touch) needs to be inside that area.
+
+[`hotspot`]: #hotspot
+
 ###### `activator`
 
 The value represents a group of bindings which can all be used for the same action.
 
-The bindings can be [`key`]s, [`button`]s and [`gesture`]s, separated by a `|`.
+The bindings can be [`key`]s, [`button`]s and [`gesture`]s, [`hotspot`]s, separated by a `|`.
 
 Example:
 
