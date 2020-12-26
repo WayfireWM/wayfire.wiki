@@ -136,7 +136,9 @@ Defined in:
 ###### `hotspot`
 It is also possible to activate items by a "hot corner"
 
-hotspot top-left 100x10 1000 where 100x10 is the width x height of the corner
+Example: `hotspot top-left 100x10 1000`
+
+where 100x10 is the width x height of the corner
 
 and the 1000 being the time the input (mouse or touch) needs to be inside that area.
 
