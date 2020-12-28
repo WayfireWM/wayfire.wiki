@@ -1367,7 +1367,7 @@ You can map a specific input device to a specific output (useful for touchscreen
 to find the name of the device you want to map to an output (`handle new input: <device_name>`), then create a section like this:
 
 ```ini
-[Wacom Pen and multitouch sensor Finger]
+[input-device:Wacom Pen and multitouch sensor Finger]
 output = eDP-1
 ```
 
@@ -1386,8 +1386,8 @@ Output configuration.
 `~/.config/wayfire.ini`
 
 ``` ini
-[eDP-1]
-mode = 1920x1080@60.000000
+[output:eDP-1]
+mode = 1920x1080@60000
 layout = 0,0
 transform = normal
 scale = 1.000000
