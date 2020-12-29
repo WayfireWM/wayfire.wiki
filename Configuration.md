@@ -1388,12 +1388,12 @@ Output configuration.
 ``` ini
 [output:eDP-1]
 mode = 1920x1080@60000
-layout = 0,0
+position = 0,0
 transform = normal
 scale = 1.000000
 ```
 
-###### `<output>.layout`
+###### `<output>.position`
 
 Places the specified output at the specific position in the global coordinate space.
 The format is `<x>,<y>` in pixels.
