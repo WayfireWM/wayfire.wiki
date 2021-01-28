@@ -118,4 +118,27 @@ A good number of plugins need to present views in a different way than they typi
 Each view can be in a number of states. It can be fullscreen, maximized (in the code tiled), minimized or sticky. Note that changing the view's state should almost never be done by setting `view->fullscreen` & co directly. Instead, you should at least use the wrapper functions `set_fullscreen()/...`, or even better, `request_fullscreen()/...`. The former does basic sanity checking for the new state of the view, and might perform a few necessary actions, and will notify plugins of the change. The latter will allow core and/or other plugins to actively react to the change in the state - for example, `request_fullscreen()` will actually change the view size to match the full output size, and will also trigger an animation with the Grid plugin, if it is enabled.
 
 ## Plugins
-TODO
+
+Plugins are the most important feature in Wayfire. Its philosophy is: almost everything is a plugin! This allows the user to overwrite most of the compositor's behavior and/or add new powerful features. Most plugins are meant to be self-sufficient and to not interact with other plugins directly (with a few notable exceptions).
+
+#### Life-time
+
+The life-time of a plugin is like this:
+
+- For each new output, an output-local instance is created for each plugin. There are also mechanisms for having shared data between instances, or having a single instance.
+- For each removed output, the output-local instance of each plugin is destroyed.
+- If a plugin is disabled in the config, then all instances on all outputs are destroyed.
+
+#### Internal plugin architecture
+
+A typical plugin will register callbacks for various signals, effect hooks and bindings in its `init()` function.
+Then, the plugin reacts to these events, keeps internal state, and calls core or other plugins to achieve its purpose.
+
+#### Plugin interaction
+
+Plugins interact with each other in one of the following ways:
+
+- Synchronizing/communicating via core interfaces. For example, a plugin calls `view->request_maximize()`, core emits a signal and another plugin carries out this action.
+- Creating common interfaces, which are like extensions of core's own interfaces. As an example, take the wobbly plugin: it provides an extension to the view interface, where you can trigger a set of predefined actions (anchoring, translating, resizing, etc.).
+- Some plugins export some of their functionality in their headers (e.g. workspace-wall). These plugins are then not manually enabled in the config file by the user, they are directly included in each plugin which needs them.
+- Using capabilities. A plugin can request that it is activated with certain capabilities. This means, it wants exclusive access to certain parts of Core. For example, a plugin which wishes to grab input via input grabs (there can only be one grab at a time!) need to activate with the input grabbing capability. If other plugins attempt to activate this way, they will fail in the activation stage and will thus know that they cannot proceed.
