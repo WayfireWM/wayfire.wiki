@@ -2,7 +2,7 @@ The goal of this document is to describe the various components in Wayfire's cor
 
 **Note 1**: If you are not sure what a Wayland compositor is, make sure to first read [some of the tasks of a wayland compositor](https://github.com/WayfireWM/wayfire/wiki/%5BWIP%5D-What-does-a-compositor-do%3F) to better understand what all of the classes below are needed for.
 
-**Note 2**: this isn't a full description of Wayfire's API. For details, refer to the corresponding header files and the doc strings for each method/field.
+**Note 2**: this isn't a full description of Wayfire's API. For details, refer to the corresponding header files and the doc strings for each method/field. Sometimes the doc strings can provide more context or explain why a certain feature is useful.
 
 ## High-level overview
 
@@ -51,13 +51,41 @@ The core implementation (not public API, accessible by `wf::get_core_impl()`) ha
 Note: While some wlroots compositors support multiple seats, Wayfire's design currently does not allow more than one.
 
 ## Output
-TODO
+
+Outputs are important objects in Wayfire. In contrast to some compositors like Mutter(GNOME), every output is almost completely independent from the others. This means: every output has its own set of workspaces. Each output has its own set of plugin instances. Different plugins (actually plugin instances) can be active on different outputs at the same time.
+
 ### Render Manager
-TODO
+
+Render manager is, yet again, a composition of smaller modules with various rendering-related functionalities. Together, they have the following tasks:
+
+- Damage tracking. This is a technique employed by many compositors, which in nutshell means: track which regions of the output have changed (for example, a fullscreen client updates its left half, so the left half of the output needs to be updated).
+
+- Frame scheduling and repaint delay: Whenever something on the output changes, schedule and wait for the next page flip (on DRM backend), then after a particular delay, repaint the output and swap the buffers (everything is double-buffered).
+
+- Update workspace streams. Workspace streams are a mechanism used by Wayfire to update buffers on each frame with the contents of a particular workspace. For example, the Expo plugins has a workspace stream per workspace, and the corresponding buffers are then arranged next to each other on the output space.
+
+- Keep track of various hooks and custom renderers. The default Wayfire renderer simply has a workspace stream to the output's buffer. However, plugins can override the default renderer to achieve different perspectives of the workspaces and windows (cube, expo), and can also add various overlays and postprocessing effects.
+
 ### Workspace Manager
-TODO
+
+Workspace manager is also a composition of multiple subobjects. Its main tasks are:
+
+- Keep track of the stacking order of views. All views on a workspace are part of a tree-like structure:
+  - The workspace manager has a list of layers. These are used for rough ordering of the views, and differentiating them by their role (i.e panels, backgrounds, regular views, menus). The available layers and their Z-ordering are hardcoded.
+
+  - Each layer consists of several sublayers. A sublayer is a container of several views, which are kept together in their stacking order relative to other views, but views inside a sublayer can be reordered relative to each other. A layer has three types of sublayers:
+    - sublayers docked below: Fixed-position sublayers, always below other views in the layer.
+    - sublayers docked above: Fixed-position sublayers, always above other views in the layer.
+    - floating sublayers: sublayers below the docked sublayers, they can be reordered wrt. each other.
+
+  - An exception to this Z-ordering are fullscreen views. If and only if a fullscreen view is the topmost view in the workspace layer, this view is temporarily pushed on top of panels (it is promoted). However, as soon as another view is restacked on top of the fullscreen view, it loses its promoted status.
+
+- Keep track of the current workspace, and view <-> workspace mappings. In Wayfire, workspaces are arranged in a grid, and each workspace has different coordinates (the current workspace starts at (0, 0), the one on the left workspace at (1920, 0) if 1920 is the output's logical size). Since workspace's coordinates are relative to the current workspace, each workspace's coordinates actually change whenever the current workspace changes.
+
 ### Plugin Loader
-TODO
+
+This is perhaps the simplest part of an output. The plugin loader is created after an output has been initialized, and it creates a plugin instance for each enabled plugin for this output. This plugin is then destroyed if it is disabled in the config file or the output is destroyed.
+
 ## Views
 TODO
 ## Plugins
