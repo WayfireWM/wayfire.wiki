@@ -23,7 +23,32 @@ The following sections should provide a little more detail on each of these part
 
 ## Core
 
-TODO 
+This is the first object that gets created in Wayfire. It is usually accessed via `wf::get_core()` which returns the single instance of this class.
+
+#### Public API
+- `output_layout` is the pointer to the output layout manager. This object is responsible for managing the current configuration of outputs (their mode, position, scale, mirroring, DPMS, etc.), as well as for creating and destroying outputs when they are plugged and unplugged by the wlroots backend. It also is responsible for creating and destroying virtual outputs in case that no physical outputs are present.
+
+- `config` is the object where all of Wayfire's configuration is stored. This is the glue code between plugins (which directly consume options via `wf::option_wrapper`) and the configuration backend, which is responsible for populating the config manager with options and for updating it at runtime.
+
+- `protocols` contains objects to all wlroots-enabled protocols that core creates.
+
+- Methods for controlling the focused layer (used by lockscreens & similar)
+
+- Methods for focusing a particular output
+
+- Registering a view via `add_view`
+
+- Methods which are wrappers around seat and input related functionality - touch gestures, manipulating the cursor and keyboard focus.
+
+#### Private members
+
+The core implementation (not public API, accessible by `wf::get_core_impl()`) has a few further important members:
+
+- `input` is the object which contains input state like: currently active input grab, exclusive clients like lockscreens which disable input to other clients, active input devices.
+
+- `seat` represents a group of input devices which logically belong together. Each seat has a cursor and keyboard focus (which get the corresponding input events), has its own cursor image and position, and also supports primary selection, clipboard and drag-and-drop.
+
+Note: While some wlroots compositors support multiple seats, Wayfire's design currently does not allow more than one.
 
 ## Output
 TODO
