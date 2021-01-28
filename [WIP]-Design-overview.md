@@ -16,8 +16,9 @@ Wayfire follows a mostly object-oriented design (but individual functions are al
 - `wf::view_interface_t` is an abstraction for any window-like entity. Typically used to represent client windows together with their position, transforms, child views (dialogs), decorations and more.
 - `wf::plugin_interface_t` is the base class for all plugins.
 
-
 These objects form a hierarchy: Plugins and Views are part of an Output, Outputs are part of Core.
+
+Communication between these objects is done in two main ways: for calls up in the hierarchy (e.g. views -> output), a direct method call is used. For downward communication to outputs/views, methods are also often used, but communication with plugins is done only via signals and a few specialized callbacks (render hooks and input grabs). Both realize the Observer design pattern.
 
 The following sections should provide a little more detail on each of these parts.
 
@@ -80,13 +81,41 @@ Workspace manager is also a composition of multiple subobjects. Its main tasks a
 
   - An exception to this Z-ordering are fullscreen views. If and only if a fullscreen view is the topmost view in the workspace layer, this view is temporarily pushed on top of panels (it is promoted). However, as soon as another view is restacked on top of the fullscreen view, it loses its promoted status.
 
-- Keep track of the current workspace, and view <-> workspace mappings. In Wayfire, workspaces are arranged in a grid, and each workspace has different coordinates (the current workspace starts at (0, 0), the one on the left workspace at (1920, 0) if 1920 is the output's logical size). Since workspace's coordinates are relative to the current workspace, each workspace's coordinates actually change whenever the current workspace changes.
+- Keep track of the current workspace, and view <-> workspace mappings. In Wayfire, workspaces are arranged in a grid, and each workspace has different coordinates (the current workspace starts at `(0, 0)`, the one on the left at `(1920, 0)` if `1920` is the output's logical size). Since workspace's coordinates are relative to the current workspace, each workspace's coordinates actually change whenever the current workspace changes.
 
 ### Plugin Loader
 
 This is perhaps the simplest part of an output. The plugin loader is created after an output has been initialized, and it creates a plugin instance for each enabled plugin for this output. This plugin is then destroyed if it is disabled in the config file or the output is destroyed.
 
 ## Views
-TODO
+
+The `wf::view_interface_t` class is the base class for all windows visible on the screen. In the most basic sense, they are axis-aligned 2-D rectangles with some content, which can be moved around and managed by plugins. Each view has a position, size, bounding box (including subsurfaces, see the points below), all of which are located in the output-workspace-local coordinate system. In other words, their coordinates are relative to the current workspace.
+
+#### View types
+
+There are 4 main types of views:
+
+- Views which represent client windows. These views are all subclasses of `wf::wlr_view_t` (not part of the API). 
+  - `xdg-shell` views, they are used for Wayland-native clients.
+  - `xwayland` views. There are several subtypes of views here, depending on what the Xwayland view is.
+  - `layer-shell` views. These are created for special clients like panels, backgrounds, etc., which utilize the layer-shell protocol.
+- Views which have compositor-generated content. Examples of such views include colored rectangles used for previewing view geometry (for example Move's snap previews), or they can mirror the contents of another view. The latter case can be useful in case the view needs to be visible on multiple locations (or even multiple outputs) at the same time.
+
+#### Subsurfaces and dialogs
+
+Views can have two types of children: dialogs (part of the view tree) and subsurfaces (part of their surface tree). There are several notable differences:
+
+- Dialogs (child views) are views on their own. They are basically glued to the main view and are not kept separately in the stacking order of workspace-manager. However, because they are views, they can be moved around, they can have their own transforms, etc. Dialogs can be modal (they are always focused instead of the main views) or non-modal, in which case both the view and the dialogs can be focused. Note that in any case, dialogs remain on top of their parent.
+
+- Subsurfaces are not views, they are inseparable parts of the view. They are included in the view's bounding box, move together with the view and have the same transforms applied to them (rotation, scaling, etc.). Subsurface lifetime is tied to that of their main view, and are unmapped/destroyed together with it.
+
+#### Transformers
+
+A good number of plugins need to present views in a different way than they typically appear. For example, the Scale plugin needs to scale down and  translate views while it is active. Sometimes, the background views have to be dimmed a bit, or a view's background needs to be blurred. All of this is implemented via a mechanism called view transformers. Each view can have multiple transformers attached to it. In each transformation step (each transformer), the view is rendered to an auxiliary buffer, and its coordinates are changed according to the transformer. In this way, we can achieve arbitrary combination of transformers, each of which can use a different OpenGL shader and settings.
+
+#### View state
+
+Each view can be in a number of states. It can be fullscreen, maximized (in the code tiled), minimized or sticky. Note that changing the view's state should almost never be done by setting `view->fullscreen` & co directly. Instead, you should at least use the wrapper functions `set_fullscreen()/...`, or even better, `request_fullscreen()/...`. The former does basic sanity checking for the new state of the view, and might perform a few necessary actions, and will notify plugins of the change. The latter will allow core and/or other plugins to actively react to the change in the state - for example, `request_fullscreen()` will actually change the view size to match the full output size, and will also trigger an animation with the Grid plugin, if it is enabled.
+
 ## Plugins
 TODO
