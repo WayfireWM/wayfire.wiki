@@ -71,7 +71,7 @@ Render manager is, yet again, a composition of smaller modules with various rend
 
 Workspace manager is also a composition of multiple subobjects. Its main tasks are:
 
-- Keep track of the stacking order of views. All views on a workspace are part of a tree-like structure:
+- Keep track of the stacking order of views. All views on an output are part of a tree-like structure:
   - The workspace manager has a list of layers. These are used for rough ordering of the views, and differentiating them by their role (i.e panels, backgrounds, regular views, menus). The available layers and their Z-ordering are hardcoded.
 
   - Each layer consists of several sublayers. A sublayer is a container of several views, which are kept together in their stacking order relative to other views, but views inside a sublayer can be reordered relative to each other. A layer has three types of sublayers:
@@ -82,6 +82,8 @@ Workspace manager is also a composition of multiple subobjects. Its main tasks a
   - An exception to this Z-ordering are fullscreen views. If and only if a fullscreen view is the topmost view in the workspace layer, this view is temporarily pushed on top of panels (it is promoted). However, as soon as another view is restacked on top of the fullscreen view, it loses its promoted status.
 
 - Keep track of the current workspace, and view <-> workspace mappings. In Wayfire, workspaces are arranged in a grid, and each workspace has different coordinates (the current workspace starts at `(0, 0)`, the one on the left at `(1920, 0)` if `1920` is the output's logical size). Since workspace's coordinates are relative to the current workspace, each workspace's coordinates actually change whenever the current workspace changes.
+
+- Views are not constrained to a single workspace. They can be visible on two or more workspaces, depending on their geometry.
 
 ### Plugin Loader
 
