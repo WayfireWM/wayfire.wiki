@@ -371,6 +371,8 @@ your displays after another 300 seconds.
 
 See [Autostart] and [Idle] for more information.
 
+Note: for now [there is a trick](https://github.com/WayfireWM/wayfire/issues/455#issuecomment-630125354) for binding a key to instantly turn-off the screen (DPMS).
+
 ### Screen locker
 
 Lock your screen with [swaylock]:
