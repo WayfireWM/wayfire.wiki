@@ -66,3 +66,10 @@ Use the following command to show /dev/video0 in a native window with gst-launch
 gst-launch-1.0 -v v4l2src device=/dev/video0 ! glimagesink
 ```
 [gstreamer]: https://gitlab.freedesktop.org/gstreamer
+
+## High CPU usage
+
+Compile wayfire with the `release` buildtype to enable performance optimizations.
+```
+meson -Dbuildtype=release build
+```
