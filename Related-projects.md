@@ -5,7 +5,7 @@ See also https://github.com/swaywm/wlr-protocols/wiki for a list of projects whi
 
 Desktop environments:
 
-- [carbonOS](https://bitbucket.org/carbonOS/carbonshell/src/master/)
+- [carbonOS](https://gitlab.com/carbonOS/gde)
 - [waysmoke](https://github.com/DankBSD/waysmoke)
 - [Paper](https://gitlab.com/cubocore/paper)
 - [DesQ](https://desq-project.org/)
