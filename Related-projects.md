@@ -12,6 +12,7 @@ Desktop environments:
 
 Plugins:
 
+- [wayfire-plugins-extra](wayfire-plugins-extra) - Repository of additional Wayfire plugins
 - [wstroke](https://github.com/dkondor/wstroke) - Port of Easystroke mouse gestures
 - [ammen99-plugins](https://github.com/ammen99/wayfire-plugins) - ammen99's personal plugins
 - [wf-gsettings](https://github.com/DankBSD/wf-gsettings) - GSettings configuration backend
