@@ -10,6 +10,10 @@ Desktop environments:
 - [Paper](https://gitlab.com/cubocore/paper)
 - [DesQ](https://desq-project.org/)
 
+Linux distributions:
+
+- [Garuda Linux Wayfire](https://garudalinux.org/downloads.html) - An Arch based Linux distro with a Wayfire based Desktop Environment
+
 Plugins:
 
 - [wayfire-plugins-extra](wayfire-plugins-extra) - Repository of additional Wayfire plugins
