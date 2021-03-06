@@ -12,10 +12,10 @@ Desktop environments:
 
 Plugins:
 
-- [wstroke](https://github.com/dkondor/wstroke)
-- [ammen99-plugins](https://github.com/ammen99/wayfire-plugins)
-- [wf-gsettings](https://github.com/DankBSD/wf-gsettings)
-- [wf-mod2key](https://github.com/DankBSD/wf-mod2key)
-- [wf-wallpaper](https://github.com/DankBSD/wf-wallpaper)
-- [windecor](https://gitlab.com/marcusbritanicus/wayfire-plugins)
-- [swayfire](https://github.com/Javyre/swayfire)
+- [wstroke](https://github.com/dkondor/wstroke) - Port of Easystroke mouse gestures
+- [ammen99-plugins](https://github.com/ammen99/wayfire-plugins) - ammen99's personal plugins
+- [wf-gsettings](https://github.com/DankBSD/wf-gsettings) - GSettings configuration backend
+- [wf-mod2key](https://github.com/DankBSD/wf-mod2key) - xcape style "press modifier on its own to press another key combo" plugin
+- [wf-wallpaper](https://github.com/DankBSD/wf-wallpaper) - Advanced wallpaper plugin
+- [windecor](https://gitlab.com/marcusbritanicus/wayfire-plugins) - Alternative window decoration
+- [swayfire](https://github.com/Javyre/swayfire) -  Sway/I3 inspired tiling window management
