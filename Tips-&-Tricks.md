@@ -73,3 +73,7 @@ Compile wayfire with the `release` buildtype to enable performance optimizations
 ```
 meson -Dbuildtype=release build
 ```
+
+## Catch crashes with systemd-coredump
+
+Build wayfire with the flag `-Dprint_trace=false`
