@@ -99,6 +99,7 @@ Installing [wf-shell](https://github.com/WayfireWM/wf-shell) is recommended for 
 ``` sh
 yay -S wayfire
 ```
+or
 ``` sh
 paru -S wayfire
 ```
