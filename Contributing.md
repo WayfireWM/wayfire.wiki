@@ -1,6 +1,11 @@
 # Style guide
 
-In general, you should use [`uncrustify`](https://github.com/uncrustify/uncrustify) with the `uncrustify.ini` file from the repo. There are also automatic checks for your PR.
+In general, you should use [`uncrustify`](https://github.com/uncrustify/uncrustify) with the `uncrustify.ini` file from the repo. There are also [automatic checks for your PR](https://github.com/WayfireWM/wayfire/blob/master/.github/workflows/ci.yaml).
+
+To run `uncrustify` on all project files:
+```sh
+$ git ls-files | grep "hpp$\|cpp$" | xargs uncrustify -c uncrustify.ini --no-backup
+```
 
 ## Names
 
