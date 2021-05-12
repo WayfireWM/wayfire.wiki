@@ -3,6 +3,7 @@
 **Table of contents**
 
 - [Overview](#overview)
+  - [Location](#location)
 - [Syntax](#syntax)
 - [Values](#values)
 - [Options](#options)
@@ -56,6 +57,19 @@ It contains a number of options that affect the Wayland compositor’s behavior.
 ###### Notation
 
 The variables are divided into sections, wherein the fully qualified variable name of the variable itself is the last dot-separated segment and the section name is everything before the last dot.
+
+### Location
+
+Wayfire searches for a config file in the following locations, in this order:
+
+1. $WAYFIRE_CONFIG_FILE
+2. $XDG_CONFIG_HOME/wayfire.conf
+3. ~/.config/wayfire.conf
+
+If unset, $XDG_CONFIG_HOME defaults to ~/.config.
+After wayfire is started, it will write the current configuration path to the environment variable WAYFIRE_CONFIG_FILE.
+
+If you need to customize the configuration path， set the WAYFIRE_CONFIG_FILE variable before wayfire starts.
 
 ## Syntax
 
