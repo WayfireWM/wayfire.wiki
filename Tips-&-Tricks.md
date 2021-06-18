@@ -1,3 +1,12 @@
+## Gtk+3 applications slow startup
+
+This is due to GTK+ waiting for xdg-desktop-portal to start via D-Bus. This times out because the D-Bus activated service doesn't know what `WAYLAND_DISPLAY` to connect to. Add the following to your configuration file:
+```
+[autostart]
+0_environment = dbus-update-activation-environment --systemd WAYLAND_DISPLAY DISPLAY XAUTHORITY
+```
+For more details: https://github.com/WayfireWM/wayfire/issues/775
+
 ## Run xwayland apps as root
 
 This is a small wrapper script that uses `xhost` and `sudo` to launch x11 clients as root under xwayland. Save to a file, make executable and use in place of sudo to run an x11 client with privileges in wayfire.
