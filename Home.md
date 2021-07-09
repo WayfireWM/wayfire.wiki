@@ -147,9 +147,11 @@ See [nixpkgs-wayland].
 
 - *Ubuntu 18.04*: See the [build instructions][Ubuntu 18.04 build instructions] from [@soreau].
 - *Ubuntu 20.04*: See the [build instructions][Ubuntu 20.04 build instructions] from [@DurandA].
+- *Ubuntu >=20.04*: Install the [WayfireWM PPA][Ubuntu >=20.04 WayfireWM PPA] from [@soreau].
 
 [@soreau]: https://github.com/soreau
 [Ubuntu 18.04 build instructions]: http://blog.northfield.ws/wayfire/
+[Ubuntu >=20.04 WayfireWM PPA]: https://launchpad.net/~soreau/+archive/ubuntu/wayfirewm
 [@DurandA]: https://github.com/DurandA
 [Ubuntu 20.04 build instructions]: https://github.com/DurandA/wayfire/wiki/Ubuntu-20.04-installation
 
