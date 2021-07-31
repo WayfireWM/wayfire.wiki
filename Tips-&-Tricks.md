@@ -86,3 +86,39 @@ meson -Dbuildtype=release build
 ## Catch crashes with systemd-coredump
 
 Build wayfire with the flag `-Dprint_trace=false`
+
+## Screen sharing
+
+To enable screen sharing in chromium
+
+At the following lines to the configuration file `wayfire.ini`
+
+```
+[autostart]
+
+0_0 = systemctl --user import-environment
+xdg = sleep 1 && (XDG_SESSION_TYPE=wayland XDG_CURRENT_DESKTOP=sway /usr/lib/xdg-desktop-portal --replace & /usr/lib/xdg-desktop-portal-wlr)
+```
+(This is for arch linux, for other distributions the path could have /libexec/ instead of /lib/)
+
+Install `xdg-desktop-portal` and `xdg-desktop-portal-wlr`
+
+Edit the configuration file `~/.config/xdg-desktop-portal-wlr/config`
+
+```
+[screencast]
+output_name=
+max_fps=30
+chooser_cmd=slurp -f %o -or
+chooser_type=simple
+```
+(add should your output_name)
+
+
+test that this script works:
+https://gitlab.gnome.org/-/snippets/19
+
+
+set this flag on chrome
+
+chrome://flags/#enable-webrtc-pipewire-capturer
