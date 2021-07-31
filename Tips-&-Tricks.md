@@ -91,7 +91,7 @@ Build wayfire with the flag `-Dprint_trace=false`
 
 To enable screen sharing in chromium
 
-At the following lines to the configuration file `wayfire.ini`
+Add the following lines to the configuration file `wayfire.ini`
 
 ```
 [autostart]
