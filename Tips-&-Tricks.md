@@ -112,7 +112,7 @@ max_fps=30
 chooser_cmd=slurp -f %o -or
 chooser_type=simple
 ```
-(add should your output_name)
+(you should add your output_name)
 
 
 test that this script works:
