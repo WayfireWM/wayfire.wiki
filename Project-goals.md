@@ -21,6 +21,10 @@ Currently, the compositor (and so everything in group 1) is where the most devel
     - Plugins which try to push the boundaries of what is possible are sometimes also included. Blur, Wobbly, simple-tile.
 3. Plugins should be as modular and as self-contained as possible, even if this means missing on features which require integration between multiple plugins. Rationale: core plugins should be easy to replace, and to integrate in other projects/DEs based on Wayfire.
 
+### Is there a roadmap somewhere?
+
+The closest thing to a roadmap are the [milestones on Github](https://github.com/WayfireWM/wayfire/milestones). They represent a minimal set of bugs/features which need to be implemented for a given release. They are the 'priority' issues for a release. But of course, other contributions are welcome, we do not follow a strict plan (we can always implement more, not less).
+
 # DE Components
 
 A secondary goal for WayfireWM is the creation of a small desktop environment. This is especially useful as users can see a graphical interface to the compositor, with a background, panel, etc., because neither of these things are provided by the compositor itself.
