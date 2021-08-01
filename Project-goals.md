@@ -25,6 +25,8 @@ Currently, the compositor (and so everything in group 1) is where the most devel
 
 The closest thing to a roadmap are the [milestones on Github](https://github.com/WayfireWM/wayfire/milestones). They represent a minimal set of bugs/features which need to be implemented for a given release. They are the 'priority' issues for a release. But of course, other contributions are welcome, we do not follow a strict plan (we can always implement more, not less).
 
+In general, current development is focused on stabilizing core and the core plugins and polishing the API. Few new plugins and features are accepted, except if they don't fit the described goal. If you think that something important is missing though, feel free to reach out.
+
 # DE Components
 
 A secondary goal for WayfireWM is the creation of a small desktop environment. This is especially useful as users can see a graphical interface to the compositor, with a background, panel, etc., because neither of these things are provided by the compositor itself.
