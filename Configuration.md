@@ -593,26 +593,64 @@ Switches to workspace right with the specified activator.
 
 Switches to workspace up with the specified activator.
 
-###### `vswitch.binding_win_down`
+###### `vswitch.with_win_down`
 
 Switches to workspace down with the focused window with the specified activator.
 
-###### `vswitch.binding_win_left`
+###### `vswitch.with_win_left`
 
 Switches to workspace left with the focused window with the specified activator.
 
-###### `vswitch.binding_win_right`
+###### `vswitch.with_win_right`
 
 Switches to workspace right with the focused window with the specified activator.
 
-###### `vswitch.binding_win_up`
+###### `vswitch.with_win_up`
 
 Switches to workspace up with the focused window with the specified activator.
+
+###### `vswitch.send_win_down`
+
+Send the focused window to the workspace below.
+
+###### `vswitch.send_win_left`
+
+Send the focused window to the workspace on the left.
+
+###### `vswitch.send_win_right`
+
+Send the focused window to the workspace on the right.
+
+###### `vswitch.send_win_up`
+
+Send the focused window to the workspace above.
+
+###### `vswitch.binding_<N>`
+
+Sets the binding to go to workspace N.
+
+###### `vswitch.with_win_<N>`
+
+Sets the binding to go to workspace N with currently focused window.
+
+###### `vswitch.send_win_<N>`
+
+Sets the binding to move focused window to workspace N.
 
 ###### `vswitch.duration`
 
 Sets the duration of the workspace switching animation in milliseconds.
 The default is **300**.
+
+###### `vswitch.gap`
+
+Sets the gap between workspaces when animating the transition between them.
+The default is **20**.
+
+###### `vswitch.background`
+
+Sets the background color of gaps.
+The default is **0.1 0.1 0.1 1.0**.
 
 ###### `vswitch.wraparound`
 
