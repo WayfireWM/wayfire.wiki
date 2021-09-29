@@ -1775,8 +1775,8 @@ When the specified button is held down, you can drag windows to resize them.
 #### WM-Actions
 
 A plugin providing various window management functions.
-
-- [`plugins/single_plugins/wm-actions.cpp`](https://github.com/WayfireWM/wayfire/blob/master/plugins/single_plugins/wm-actions.cpp)
+- [`metadata/wm-actions.xml`](https://github.com/WayfireWM/wayfire/blob/master/metadata/wm-actions.xml)
+- [`plugins/wm-actions.cpp`](https://github.com/WayfireWM/wayfire/blob/master/plugins/wm-actions/wm-actions.cpp)
 
 ###### `wm-actions.toggle_fullscreen`
 
@@ -1784,4 +1784,24 @@ Makes focused view fullscreen with the specified key.
 
 ###### `wm-actions.toggle_always_on_top`
 
-Toggles the always-on-top state ofo the focused view (as a keybinding) or the view clicked on (as a button binding).
+Toggles the always-on-top state of the focused view (as a keybinding) or the view clicked on (as a button binding).
+
+###### `wm-actions.toggle_sticky`
+
+Toggle the sticky state of a view.
+
+###### `wm-actions.toggle_maximize`
+
+Toggle the maximize state of the active view.
+
+###### `wm-actions.minimize`
+
+Minimize the active view.
+
+###### `wm-actions.toggle_show_desktop`
+
+Show the desktop.
+
+###### `wm-actions.send_to_back`
+
+Send the active view to behind all other views.
