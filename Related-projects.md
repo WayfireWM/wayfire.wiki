@@ -25,3 +25,4 @@ Plugins:
 - [windecor](https://gitlab.com/marcusbritanicus/wayfire-plugins) - Alternative window decoration
 - [swayfire](https://github.com/Javyre/swayfire) -  Sway/I3 inspired tiling window management
 - [wayfire-shadows](https://github.com/timgott/wayfire-shadows) - Add shadows around windows
+- [wayfire-kbdd-plugin](https://github.com/AlexJakeGreen/wayfire-kbdd-plugin) - Per-window keyboard layout plugin
