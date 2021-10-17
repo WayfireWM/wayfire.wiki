@@ -26,3 +26,4 @@ Plugins:
 - [swayfire](https://github.com/Javyre/swayfire) -  Sway/I3 inspired tiling window management
 - [wayfire-shadows](https://github.com/timgott/wayfire-shadows) - Add shadows around windows
 - [wayfire-kbdd-plugin](https://github.com/AlexJakeGreen/wayfire-kbdd-plugin) - Per-window keyboard layout plugin
+- [wf-scud](https://gitlab.com/magus/wf-scud) - PaperWM-inspired window management plugin
