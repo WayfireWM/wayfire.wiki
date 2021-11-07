@@ -1798,7 +1798,7 @@ Toggle the maximize state of the active view.
 
 Minimize the active view.
 
-###### `wm-actions.toggle_show_desktop`
+###### `wm-actions.toggle_showdesktop`
 
 Show the desktop.
 
