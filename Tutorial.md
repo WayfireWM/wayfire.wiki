@@ -298,7 +298,7 @@ See [Autostart] for more information.
 
 See [Viewport switcher](https://github.com/WayfireWM/wayfire/wiki/Configuration#viewport-switcher) for more information.
 
-If you want to switch to another workspace by pressing $mod+num where num is the number of the workspace you want to use.
+If you want to switch to another workspace by pressing super+num where num is the number of the workspace you want to use.
 
 Follow the example below.
 
