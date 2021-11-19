@@ -138,7 +138,7 @@ The value represents a touchscreen gesture, as follows:
 ```
 pinch [in|out] <finger-count>
 swipe [up|down|left|right] <finger-count>
-edge-swipe [up|down|left|right]
+edge-swipe [up|down|left|right] <finger-count>
 ```
 
 Note: e.g. edge-swipe right means swiping from left to right.
