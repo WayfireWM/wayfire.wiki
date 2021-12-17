@@ -27,3 +27,5 @@ Plugins:
 - [wayfire-shadows](https://github.com/timgott/wayfire-shadows) - Add shadows around windows
 - [wayfire-kbdd-plugin](https://github.com/AlexJakeGreen/wayfire-kbdd-plugin) - Per-window keyboard layout plugin
 - [wf-scud](https://gitlab.com/magus/wf-scud) - PaperWM-inspired window management plugin
+- [wf-dynspaces](https://github.com/DankBSD/wf-dynspaces) - Dynamic workspace management with fullscreen-apps-as-workspaces
+- [wf-globalgestures](https://github.com/DankBSD/wf-globalgestures) - Allow clients to handle touchpad gestures globally via a special protocol
