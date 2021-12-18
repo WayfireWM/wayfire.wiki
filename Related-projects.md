@@ -29,3 +29,4 @@ Plugins:
 - [wf-scud](https://gitlab.com/magus/wf-scud) - PaperWM-inspired window management plugin
 - [wf-dynspaces](https://github.com/DankBSD/wf-dynspaces) - Dynamic workspace management with fullscreen-apps-as-workspaces
 - [wf-globalgestures](https://github.com/DankBSD/wf-globalgestures) - Allow clients to handle touchpad gestures globally via a special protocol
+- [wf-touchpad-gesture-drag](https://github.com/DankBSD/wf-touchpad-gesture-drag) - Implements 3-finger drag for multi-touch touchpads
