@@ -4,6 +4,7 @@ Here is a non-extensive list of some common issues which arise when using Wayfir
 * [1. Wayfire shows just a black screen with a cursor visible](#1-wayfire-shows-just-a-black-screen-with-a-cursor-visible)
 * [2. The mouse cursor is invisible](#2-the-mouse-cursor-is-invisible)
 * [3. Compilation error X](#3-compilation-error-x)
+* [4. Monitor displays garbage/ is flickering/ is black ](#4-Monitor-displays-garbage/-is-flickering/-is-black)
 
 #### 1. Wayfire shows just a black screen with a cursor visible
 
@@ -22,3 +23,6 @@ Wayfire depends on `wlroots`, which sometimes has breaking changes. To find a co
 2. Wayfire master branch usually compiles with wlroots master branch.
 3. When in doubt, look at the `subprojects/` folder. The wlroots submodule listed there always points towards a wlroots commit which is compatible with the checked out Wayfire version.
 
+#### 4. Monitor displays garbage/ is flickering/ is black
+Try setting the evironment variable ```WLR_DRM_NO_MODIFIERS=1``` before launching wayfire. See [#1397](https://github.com/WayfireWM/wayfire/issues/1397).
+ 
