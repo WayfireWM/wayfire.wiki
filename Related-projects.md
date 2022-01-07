@@ -13,6 +13,7 @@ Desktop environments:
 Linux distributions:
 
 - [Garuda Linux Wayfire](https://garudalinux.org/downloads.html) - An Arch based Linux distro with a Wayfire based Desktop Environment
+- [Peux OS Wayfire](https://peux-os.netlify.app/twms) - An Arch based Linux distro with a Wayfire based Desktop Environment
 
 Plugins:
 
