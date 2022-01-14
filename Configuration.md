@@ -597,47 +597,47 @@ Switches to workspace up with the specified activator.
 
 ###### `vswitch.with_win_down`
 
-Switches to workspace down with the focused window with the specified activator.
+Switches to workspace down with the focused window with the specified activator. For Wayfire version 0.7.X and earlier, this was called `vswitch.binding_win_down`
 
 ###### `vswitch.with_win_left`
 
-Switches to workspace left with the focused window with the specified activator.
+Switches to workspace left with the focused window with the specified activator. For Wayfire version 0.7.X and earlier, this was called `vswitch.binding_win_left`
 
 ###### `vswitch.with_win_right`
 
-Switches to workspace right with the focused window with the specified activator.
+Switches to workspace right with the focused window with the specified activator. For Wayfire version 0.7.X and earlier, this was called `vswitch.binding_win_right`
 
 ###### `vswitch.with_win_up`
 
-Switches to workspace up with the focused window with the specified activator.
+Switches to workspace up with the focused window with the specified activator. For Wayfire version 0.7.X and earlier, this was called `vswitch.binding_win_up`
 
 ###### `vswitch.send_win_down`
 
-Send the focused window to the workspace below.
+Send the focused window to the workspace below. Since Wayfire 0.8.0.
 
 ###### `vswitch.send_win_left`
 
-Send the focused window to the workspace on the left.
+Send the focused window to the workspace on the left. Since Wayfire 0.8.0.
 
 ###### `vswitch.send_win_right`
 
-Send the focused window to the workspace on the right.
+Send the focused window to the workspace on the right. Since Wayfire 0.8.0.
 
 ###### `vswitch.send_win_up`
 
-Send the focused window to the workspace above.
+Send the focused window to the workspace above. Since Wayfire 0.8.0.
 
 ###### `vswitch.binding_<N>`
 
-Sets the binding to go to workspace N.
+Sets the binding to go to workspace N. Since Wayfire 0.8.0.
 
 ###### `vswitch.with_win_<N>`
 
-Sets the binding to go to workspace N with currently focused window.
+Sets the binding to go to workspace N with currently focused window. Since Wayfire 0.8.0.
 
 ###### `vswitch.send_win_<N>`
 
-Sets the binding to move focused window to workspace N.
+Sets the binding to move focused window to workspace N. Since Wayfire 0.8.0.
 
 ###### `vswitch.duration`
 
