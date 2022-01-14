@@ -595,19 +595,19 @@ Switches to workspace right with the specified activator.
 
 Switches to workspace up with the specified activator.
 
-###### `vswitch.with_win_down`
+###### `vswitch.binding_win_down`
 
 Switches to workspace down with the focused window with the specified activator.
 
-###### `vswitch.with_win_left`
+###### `vswitch.binding_win_left`
 
 Switches to workspace left with the focused window with the specified activator.
 
-###### `vswitch.with_win_right`
+###### `vswitch.binding_win_right`
 
 Switches to workspace right with the focused window with the specified activator.
 
-###### `vswitch.with_win_up`
+###### `vswitch.binding_win_up`
 
 Switches to workspace up with the focused window with the specified activator.
 
