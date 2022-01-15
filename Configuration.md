@@ -595,6 +595,10 @@ Switches to workspace right with the specified activator.
 
 Switches to workspace up with the specified activator.
 
+###### `vswitch.binding_last`
+
+Switches to last active workspace with the specified activator.
+
 ###### `vswitch.with_win_down`
 
 Switches to workspace down with the focused window with the specified activator. For Wayfire version 0.7.X and earlier, this was called `vswitch.binding_win_down`
