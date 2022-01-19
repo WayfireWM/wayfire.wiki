@@ -9,6 +9,7 @@ Desktop environments:
 - [waysmoke](https://github.com/DankBSD/waysmoke)
 - [Paper](https://gitlab.com/cubocore/paper)
 - [DesQ](https://desq-project.org/)
+- [Genesis](https://github.com/ExpidusOS/genesis)
 
 Linux distributions:
 
