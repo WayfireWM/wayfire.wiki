@@ -122,3 +122,16 @@ https://gitlab.gnome.org/-/snippets/19
 set this flag on chrome
 
 chrome://flags/#enable-webrtc-pipewire-capturer
+
+## Setting up monitor frequency if wayfire.ini does not work 
+
+If your output = kanshi as default, you may need to create a config file in $HOME/.config/kanshi/config with your desired settings
+e.g:
+```
+profile { 
+	`output DP-1 mode 2560x1080@74.990997 position 0,0`
+}
+```
+
+See [kanshi] for more information. 
+[kanshi]: https://github.com/emersion/kanshi
