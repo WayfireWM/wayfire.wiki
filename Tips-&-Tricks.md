@@ -133,5 +133,4 @@ profile {
 }
 ```
 
-See [kanshi] for more information. 
-[kanshi]: https://github.com/emersion/kanshi
+See kanshi git for more info: https://github.com/emersion/kanshi
