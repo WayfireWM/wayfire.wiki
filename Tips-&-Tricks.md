@@ -129,7 +129,7 @@ If your output = kanshi as default, you may need to create a config file in $HOM
 e.g:
 ```
 profile { 
-	`output DP-1 mode 2560x1080@74.990997 position 0,0`
+	output DP-1 mode 2560x1080@74.990997 position 0,0
 }
 ```
 
