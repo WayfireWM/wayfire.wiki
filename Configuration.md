@@ -530,7 +530,7 @@ A plugin to apply specific commands to windows by using various criteria.
 Defined in:
 
 - [`metadata/window-rules.xml`](https://github.com/WayfireWM/wayfire/blob/master/metadata/window-rules.xml)
-- [`single_plugins/window-rules.cpp`](https://github.com/WayfireWM/wayfire/blob/master/plugins/single_plugins/window-rules.cpp)
+- [`plugins/window-rules/window-rules.cpp`](https://github.com/WayfireWM/wayfire/blob/master/plugins/window-rules/window-rules.cpp)
 
 Rules syntax:
 
