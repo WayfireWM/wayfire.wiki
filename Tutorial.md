@@ -146,7 +146,7 @@ To move a window to another workspace, simply press <kbd>Super</kbd> + <kbd>Shif
 
 ### Changing the opacity
 
-When the modifier key <kbd>Super</kbd> is held down, you can scroll down and up to adjust the opacity of the window.
+When the modifier key <kbd>Super</kbd> + <kbd>Alt<kbd> is held down, you can scroll down and up to adjust the opacity of the window.
 
 ### Reloading the configuration
 
