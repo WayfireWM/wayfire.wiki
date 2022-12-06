@@ -33,3 +33,4 @@ Plugins:
 - [wf-globalgestures](https://codeberg.org/valpackett/wf-globalgestures) - Allow clients to handle touchpad gestures globally via a special protocol
 - [wf-touchpad-gesture-drag](https://codeberg.org/valpackett/wf-touchpad-gesture-drag) - Implements 3-finger drag for multi-touch touchpads
 - [wayfire-firedecor](https://github.com/AhoyISki/wayfire-firedecor) - Alternative window decoration plugin for much greater configuration
+- [hjson-config-backend](https://gitlab.com/wayfireplugins/wf-config-hjson) - HJson based config backend for wayfire (Also available as a subproject in wayfire-plugins-extra).
