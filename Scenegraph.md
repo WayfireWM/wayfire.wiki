@@ -4,7 +4,7 @@ The scenegraph is an extensible core structure which contains the rendering and 
 
 The first and simplest task accomplished with the scenegraph is that its structure encodes the stacking order of views and other rendering/input elements. This used to be a task of each output's workspace-manager. And as they say, a picture is worth a thousand words, so here is an example of Wayfire's scenegraph at runtime (many nodes were omitted for the sake of clarity):
 
-[[https://github.com/WayfireWM/wayfire.wiki.git/blob/master/images/scenegraph.png|alt=Scenegraph]]
+![Scenegraph](https://user-images.githubusercontent.com/6287487/206867663-32686c75-6190-4011-8e62-f3daa3d2e0e6.png)
 
 There are multiple notable things here.
 
