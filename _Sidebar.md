@@ -12,3 +12,4 @@
 * [Project goals ](https://github.com/WayfireWM/wayfire/wiki/Project-goals)
 * [Plugin architecture](https://github.com/WayfireWM/wayfire/wiki/Plugin-architecture)
 * [Contributing](https://github.com/WayfireWM/wayfire/wiki/Contributing)
+* [Scenegraph](https://github.com/WayfireWM/wayfire/wiki/Scenegraph)
