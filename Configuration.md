@@ -1330,6 +1330,15 @@ See [Tap-to-click behaviour] for details.
 
 [Tap-to-click behaviour]: https://wayland.freedesktop.org/libinput/doc/latest/tapping.html
 
+###### `input.drag_lock`
+
+Enables or disables drag lock.
+The default is **false**.
+
+See [Tap-and-drag] for details.
+
+[Tap-and-drag]: https://wayland.freedesktop.org/libinput/doc/latest/tapping.html#tap-and-drag
+
 ###### `input.click_method`
 
 Changes the click method.
