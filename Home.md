@@ -11,9 +11,9 @@
 
 ###### [Get started] | [Manual] | [Configuration]
 
-[Get started]: Tutorial
-[Manual]: General
-[Configuration]: Configuration
+[Get started]: wiki/Tutorial
+[Manual]: wiki/General
+[Configuration]: wiki/Configuration
 
 Wayfire is a 3D [Wayland] compositor, inspired by [Compiz] and based on [wlroots].
 
