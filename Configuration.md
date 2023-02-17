@@ -806,6 +806,16 @@ The default is **2000**.
 Sets the size of the fire particles in pixels.
 The default is **16.0**.
 
+###### `animate.fire_color`
+
+Sets the color of the fire effects, alpha is ignored.
+The default is `0.7 0.14 0.01`.
+
+###### `animate.random_fire_color`
+
+Sets whether to use one solid color or select a random color for each particle.
+The default is `false`.
+
 ###### `animate.open_animation`
 
 Specifies the type of animation when opening a window.
