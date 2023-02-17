@@ -809,7 +809,7 @@ The default is **16.0**.
 ###### `animate.fire_color`
 
 Sets the color of the fire effects, alpha is ignored.
-The default is `0.7 0.14 0.01`.
+The default is `0.7 0.14 0.01 1.0`.
 
 ###### `animate.random_fire_color`
 
