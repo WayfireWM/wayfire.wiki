@@ -10,6 +10,7 @@ Desktop environments:
 - [Paper](https://gitlab.com/cubocore/paper)
 - [DesQ](https://desq-project.org/)
 - [Genesis](https://github.com/ExpidusOS/genesis)
+- [RDE](https://gitlab.com/eocene/rde)
 
 Linux distributions:
 
