@@ -535,13 +535,14 @@ Defined in:
 Rules syntax:
 
 ```
-rule_N = on <event> if <criteria> then <if_command> [else <else_command>]
-rule_N = on <event> then <command>
+rule_name = on <event> if <criteria> then <if_command> [else <else_command>]
+rule_name = on <event> then <command>
 ```
 
 See [`criteria`] for details on the available conditions.
 
-Note: `if <criteria>` can be omitted but special care must be taken, because the rules apply even for panel and background windows.
+Note 1: `if <criteria>` can be omitted but special care must be taken, because the rules apply even for panel and background windows.
+Note 2: `rule_name` can take any value that is acceptable for a key of the ini format. It would be beneficial to have names that describe the action, like `make_term_sticky` or `<app>_maximize`, etc.
 
 Available events:
 - `created`: A new window has been opened.
