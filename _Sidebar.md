@@ -13,3 +13,4 @@
 * [Plugin architecture](https://github.com/WayfireWM/wayfire/wiki/Plugin-architecture)
 * [Contributing](https://github.com/WayfireWM/wayfire/wiki/Contributing)
 * [Scenegraph](https://github.com/WayfireWM/wayfire/wiki/Scenegraph)
+* [Views, Toplevels and Transactions](https://github.com/WayfireWM/wayfire/wiki/Views,-Toplevels-and-Transactions)
