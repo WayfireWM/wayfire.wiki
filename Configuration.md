@@ -149,6 +149,11 @@ Defined in:
 
 - [`wf-config/src/types.cpp`](https://github.com/WayfireWM/wf-config/blob/master/src/types.cpp)
 
+
+Set input.gesture_sensitivity to change the sensitivity of the built-in gesture detection. Higher values mean that less finger movement is required to trigger the gesture. Default 1.0, min 0.1, max 5.0. Changing requires restart. Defined in:
+
+- [`metadata/input.xml`](https://github.com/WayfireWM/wayfire/blob/master/metadata/input.xml)
+
 ###### `hotspot`
 It is also possible to activate items by a "hot corner"
 
