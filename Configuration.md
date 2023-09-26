@@ -1303,6 +1303,24 @@ Defined in:
 
 - [`src/core/seat/pointing-device.cpp`](https://github.com/WayfireWM/wayfire/blob/master/src/core/seat/pointing-device.cpp)
 
+###### `input.left_handed_mode`
+
+Enables or disables left-handed mode.
+The default is **false**.
+
+See [Left-handed Mode] for details.
+
+[Left-handed Mode]: https://wayland.freedesktop.org/libinput/doc/latest/configuration.html#left-handed-mode
+
+###### `input.middle_emulation`
+
+Enables or disables middle button emulation. Middle button emulation converts a simultaneous left and right button click into a middle button event. Enabling this option effectively disables the hardware middle button. 
+The default is **false**.
+
+See [Middle Button Emulation] for details.
+
+[Middle Button Emulation]: https://wayland.freedesktop.org/libinput/doc/latest/configuration.html#middle-button-emulation
+
 ###### `input.mouse_accel_profile`
 
 Sets the pointer acceleration profile.
