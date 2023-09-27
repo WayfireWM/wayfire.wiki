@@ -973,7 +973,7 @@ Sets the shortcut to toggle blurring for a specific window.
 
 #### Decoration
 
-Default decorations around [XWayland] windows.
+Default decorations around Wayland and [XWayland] windows.
 
 Defined in:
 
