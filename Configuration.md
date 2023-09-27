@@ -1003,7 +1003,7 @@ The default is `minimize maximize close`.
 
 ###### `decoration.font`
 
-Sets the font to use for the title bars.
+Sets the font to use for the title bars, via a Pango font description string (e.g. `Gentium Plus 12`).
 The default is `sans-serif`.
 
 ###### `decoration.inactive_color`
