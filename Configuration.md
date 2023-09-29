@@ -20,6 +20,7 @@
     - [Window rules](#window-rules)
     - [Viewport switcher](#viewport-switcher)
     - [Viewport swipe](#viewport-swipe)
+    - [Workspace sets](#workspace-sets)
   - [Effects](#effects)
     - [Animate](#animate)
     - [Blur](#blur)
@@ -732,6 +733,25 @@ The default is **256.0**.
 
 Sets the threshold.
 The default is **0.35**.
+
+#### Workspace sets
+
+A plugin which provides multiple workspace grids which can be moved between outputs. See the [demo on Youtube](https://youtu.be/QhGqlLK8Elo).
+
+###### `wsets.wset_<N>`
+
+An activator binding to switch to workspace set `N`.
+Disabled by default.
+
+###### `wsets.send_to_wset_<N>`
+
+An activator binding to send the currently focused window to workspace set `N`.
+Disabled by default.
+
+###### `wsets.label_duration`
+
+The duration for which the notification showing the current workspace name should be shown after using a `wset_<N>` binding.
+Default is **2000** ms.
 
 ### Effects
 
