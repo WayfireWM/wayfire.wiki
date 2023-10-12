@@ -1,6 +1,6 @@
 Here is a list of projects which are related to Wayfire.
 
-See also https://github.com/swaywm/wlr-protocols/wiki and https://github.com/solarkraft/awesome-wlroots for a list of projects which utilize `wlr` protocols, which are also supported in Wayfire.
+See also the [wlroots wiki](https://gitlab.freedesktop.org/wlroots/wlroots/-/wikis/Projects-which-use-wlroots) and [awesome-wlroots]( https://github.com/solarkraft/awesome-wlroots) for a list of projects which utilize `wlr` protocols, which are also supported in Wayfire.
 
 
 Desktop environments:
