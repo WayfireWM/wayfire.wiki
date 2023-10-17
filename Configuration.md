@@ -564,7 +564,7 @@ Available commands:
 - `move X Y`: Move the window to `(X,Y)`.
 - `resize W H`: Resize the window to size `(W, H)`.
 - `snap <slot>`: Snap the view to a particular slot using the grid plugin. Available slots: `top_left`, `top`, `top_right`, `right`, `bottom_right`, `bottom`, `bottom_left`, `left`, `center`(same as maximize).
-- `assign_workspace X Y`: Move the view to workspace with coordinates `(X,Y)`.
+- `assign_workspace X Y`: Move the view to workspace with coordinates `(X,Y)`. The top-left workspace has coordinate (0,0).
 - `sticky`: sticky across all workspaces.
 
 **Example** – Maximize each new alacritty window and set its opacity to 50%:
