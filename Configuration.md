@@ -1248,6 +1248,19 @@ The default is **true**.
 Controls a latency optimization. Lower values mean that Wayfire will reserve less time for redrawing an output, which leaves more time for clients to update themselves. Values that are too low however will lead to Wayfire missing a frame and lowering the refresh rate.
 Set to `-1` to disable.
 
+###### `core.focus_buttons`
+
+A list of buttons which will focus the view currently under the cursor and bring it to the front. Default is **`BTN_LEFT | BTN_RIGHT | BTN_MIDDLE`**.
+
+
+###### `core.focus_button_with_modifiers`
+
+If set to `true`, the focus action described by `core.focus_buttons` will work even when modifiers are pressed. Default is **`false`**.
+
+###### `core.focus_buttons_passthrough`
+
+Whether to send the actual button event to the client under the cursor for clicks handled by `core.focus_buttons`. Default is **`true`**.
+
 #### Input
 
 Input configuration.
