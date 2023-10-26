@@ -1314,7 +1314,7 @@ This has an influence for some extra keys your keyboard might have.
 
 ###### `input.xkb_options`
 
-Sets extra XKB configuration options for the keyboard.
+Sets extra XKB configuration options for the keyboard, such as keyboard shortcuts to [switch layouts](https://man.archlinux.org/man/xkeyboard-config.7#Switching_to_another_layout).
 Multiple options can be specified by separating them with commas.
 
 ###### `input.xkb_rules`
