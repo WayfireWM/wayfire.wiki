@@ -95,11 +95,11 @@ Restore default.
 
 Switch to the next output.
 
-* oswitch.next_output = <kbd>&lt;super&gt;</kbd> + <kbd>O</kbd>
+* `oswitch.next_output` = <kbd>&lt;super&gt;</kbd> + <kbd>O</kbd>
 
 Same with the window.
 
-* oswitch.next_output_with_win = <kbd>&lt;super&gt;</kbd> + <kbd>&lt;shift&gt;</kbd> + <kbd>O</kbd>
+* `oswitch.next_output_with_win` = <kbd>&lt;super&gt;</kbd> + <kbd>&lt;shift&gt;</kbd> + <kbd>O</kbd>
 
 ### Resize window.
 
