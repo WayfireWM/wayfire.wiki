@@ -15,6 +15,7 @@
 - [Screen sharing](#screen-sharing)
 - [Setting up monitor frequency if wayfire.ini does not work](#setting-up-monitor-frequency-if-wayfire.ini-does-not-work)
 - [GTK Theme not working](#gtk-theme-not-working)
+- [Getting the title and app-id of windows](#getting-the-title-and-app-id-of-windows)
 
 ## Gtk+3 applications slow startup
 
@@ -182,3 +183,9 @@ add the script to autostart in your wayfire.ini. don't forget to add exec permis
 [autostart]
 a0 = ~/.config/setWaylandTheme.sh
 ```
+
+## Getting the title and app-id of windows
+
+Getting the title and/or app-id of a view/window (e.g. for use with the `window-rules` plugin) requires the use of the [`wlr-foreign-toplevel-management-v1`](https://wayland.app/protocols/wlr-foreign-toplevel-management-unstable-v1) protocol. Prior to Wayfire 0.8.0, this was implemented in core, but it's now implemented by the `foreign-toplevel` plugin.
+
+Once support is enabled, a list of the title and app-id of views/windows can be found via the [`lswt` program](https://sr.ht/~leon_plickat/lswt/). Alternatively, one can compile and run the `foreign-toplevel.c` program; prior to 2023-10-12, this was available in the `examples` directory of the wlroots source, but is now [part of the wlr-clients repository](https://gitlab.freedesktop.org/wlroots/wlr-clients/-/blob/master/foreign-toplevel.c?ref_type=heads).
