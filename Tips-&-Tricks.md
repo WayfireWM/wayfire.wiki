@@ -1,3 +1,21 @@
+# Tips & Tricks
+
+**Table of Contents**
+
+- [Gtk+3 applications slow startup](#gtk+3-applications-slow-startup)
+- [Run xwayland apps as root](#run-xwayland-apps-as-root) 
+- [Wine](#wine)
+- [Screensavers](#wcreensavers)
+- [Login and gtkgreet with wayfire](#login-and-gtkgreet-with-wayfire)
+- [Logout and shutdown](#logout-and-shutdown)
+- [Remote desktop](#remote-desktop)
+- [Native webcam](#native-webcam)
+- [High CPU usage](#high-cpu-usage)
+- [Catch crashes with systemd-coredump](#catch-crashes-with-systemd-coredump)
+- [Screen sharing](#screen-sharing)
+- [Setting up monitor frequency if wayfire.ini does not work](#setting-up-monitor-frequency-if-wayfire.ini-does-not-work)
+- [GTK Theme not working](#gtk-theme-not-working)
+
 ## Gtk+3 applications slow startup
 
 This is due to GTK+ waiting for xdg-desktop-portal to start via D-Bus. This times out because the D-Bus activated service doesn't know what `WAYLAND_DISPLAY` to connect to. Add the following to your configuration file:
@@ -135,7 +153,7 @@ profile {
 
 See kanshi git for more info: https://github.com/emersion/kanshi
 
-## GTK Theme not working.
+## GTK Theme not working
 
 [This script from a sway article](https://github.com/swaywm/sway/wiki/GTK-3-settings-on-Wayland) can set your theme for you, assuming you already had one set with X.
 
