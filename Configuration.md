@@ -1579,7 +1579,11 @@ Defined in:
 
 ###### `fast-switcher.activate`
 
-Activates fast switcher with the specified key.
+Activates fast switcher, switching between windows in forward order, using the specified key.
+
+###### `fast-switcher.activate_backward`
+
+Activates fast switcher, switching between windows in reverse order, using the specified key.
 
 #### Grid
 
