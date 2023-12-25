@@ -461,6 +461,23 @@ command_mute = pactl set-sink-mute 0 toggle
 
 [PulseAudio]: https://freedesktop.org/wiki/Software/PulseAudio/
 
+**Example** – Changing the volume with [WirePlumber] for [PipeWire]:
+
+`~/.config/wayfire.ini`
+
+``` ini
+[command]
+repeatable_binding_volume_up = KEY_VOLUMEUP
+command_volume_up = wpctl set-volume @DEFAULT_AUDIO_SINK@ 5%+
+repeatable_binding_volume_down = KEY_VOLUMEDOWN
+command_volume_down = wpctl set-volume @DEFAULT_AUDIO_SINK@ 5%-
+binding_mute = KEY_MUTE
+command_mute = wpctl set-mute @DEFAULT_AUDIO_SINK@ toggle
+```
+
+[WirePlumber]: https://pipewire.pages.freedesktop.org/wireplumber/
+[PipeWire]: https://pipewire.org/
+
 See [Command] for more information.
 
 ### Changing the screen brightness
