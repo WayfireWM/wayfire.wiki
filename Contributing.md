@@ -17,7 +17,7 @@ File names are all lowercase, with `-` as word separator. Headers end in `.hpp`.
 
 1. Use #pragma once instead of `#ifdef`.
 
-## Environment variABLES
+## Environment variables
 
 * WAYFIRE_PLUGIN_XML_PATH: Wayfire will search this path for plugin XML files. Useful if you're developing custom plugins.
 * WAYFIRE_PLUGIN_PATH: Wayfire will search this path for plugin shared object files. Useful if you're developing custom plugins.
