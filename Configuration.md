@@ -34,6 +34,7 @@
     - [Core](#core)
     - [Input](#input)
     - [Output](#output)
+    - [Workarounds](#workarounds)
   - [Window management](#window-management)
     - [Fast switcher](#fast-switcher)
     - [Grid](#grid)
@@ -1565,6 +1566,78 @@ Scales the specified output by the specified scale factor.
 ###### `<output>.transform`
 
 Sets the background transform for the specified output.
+
+#### Workarounds
+
+Some hacks that might be required to make things work.
+
+Defined in:
+
+- [`metadata/workarounds.xml`](https://github.com/WayfireWM/wayfire/blob/master/metadata/workarounds.xml)
+
+###### `workarounds.app_id_mode`
+
+Application ID mode.
+
+Specifies the application ID mode.
+
+Possible values are:
+
+- `stock`
+- `gtk-shell`
+- `full`
+
+The default is `stock`.
+
+###### `workarounds.all_dialogs_modal`
+
+Make all dialogs modal.
+
+If false, the main window can be focused even if it has a dialog. The dialog is nevertheless kept on top of the main window. Kwin defaults to false.
+
+The default is `true`.
+
+###### `workarounds.dynamic_repaint_delay`
+
+Allow dynamic repaint delay.
+
+If true, allows Wayfire to dynamically recalculate its max_render_time, i.e allow render time higher than max_render_time.
+
+The default is `true`.
+
+###### `workarounds.use_external_output_configuration`
+
+Use external output configuration instead of Wayfire's own.
+
+If true, Wayfire will not handle any configuration options for outputs in the config file once an
+external daemon like [kansi](https://github.com/emersion/kanshi) sets the output configuration via the wlr-output-management protocol.
+Exceptions are made for options not available via wlr-output-management, like output mirroring and custom modelines.
+
+The default is `false`.
+
+###### `workarounds.remove_output_limits`
+
+Allow views to overlap between multiple outputs. Many of the core plugins will not behave properly with this option set!
+
+The default is `false`.
+
+###### `workarounds.force_preferred_decoration_mode`
+
+Force xdg-decoration clients to use the compositor-preferred decoration mode regardless of the client's preference.
+
+The default is `false`.
+
+###### `workarounds.enable_so_unloading`
+
+Enable calling dlclose() when a plugin is unloaded. Note that this may not work well with all plugins.
+
+The default is `false`.
+
+###### `workarounds.discard_command_output`
+
+Discard output from commands invoked by Wayfire, so that they don't end up in the logs.
+
+The default is `true`.
 
 ### Window management
 
