@@ -567,6 +567,7 @@ Available commands:
 - `snap <slot>`: Snap the view to a particular slot using the grid plugin. Available slots: `top_left`, `top`, `top_right`, `right`, `bottom_right`, `bottom`, `bottom_left`, `left`, `center`(same as maximize).
 - `assign_workspace X Y`: Move the view to workspace with coordinates `(X,Y)`. The top-left workspace has coordinate (0,0).
 - `sticky`: sticky across all workspaces.
+- `start_on_output`: start window on specific output.
 
 **Example** – Maximize each new alacritty window and set its opacity to 50%:
 
