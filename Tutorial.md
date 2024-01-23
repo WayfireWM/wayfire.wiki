@@ -42,7 +42,7 @@ Here is an overview (non-exhaustive) of the key-bindings you can find in the [`w
 
 [`wayfire.ini`]: https://github.com/WayfireWM/wayfire/blob/master/wayfire.ini
 
-- <kbd>Super</kbd> ⇒ Overview all workspaces.
+- <kbd>Super</kbd> + <kbd>e</kbd> ⇒ Overview all workspaces.
   - [<kbd>h</kbd><kbd>j</kbd><kbd>k</kbd><kbd>l</kbd><kbd>Enter</kbd><kbd>Home</kbd><kbd>End</kbd>] ⇒ Switch to the specified workspace; add <kbd>Shift</kbd> for bottom.
 - <kbd>Super</kbd> + <kbd>Enter</kbd> ⇒ Open a terminal ([Alacritty]).
 - <kbd>Super</kbd> + <kbd>Shift</kbd> + <kbd>Enter</kbd> ⇒ Open the launcher ([Wofi]).
