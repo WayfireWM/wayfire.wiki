@@ -5,16 +5,16 @@ See also the [wlroots wiki](https://gitlab.freedesktop.org/wlroots/wlroots/-/wik
 
 Desktop environments:
 
-- [carbonOS](https://gitlab.com/carbonOS/gde)
-- [waysmoke](https://github.com/DankBSD/waysmoke)
+- [carbonOS](https://gitlab.com/carbonOS/gde) (project archived)
+- [waysmoke](https://github.com/DankBSD/waysmoke) (project archived)
 - [Paper](https://gitlab.com/cubocore/paper)
-- [DesQ](https://desq-project.org/)
+- ~~[DesQ](https://desq-project.org/)~~ (dead link)
 - [Genesis](https://github.com/ExpidusOS/genesis)
 - [RDE](https://gitlab.com/eocene/rde)
 
 Linux distributions:
 
-- [Garuda Linux Wayfire](https://garudalinux.org/downloads.html) - An Arch based Linux distro with a Wayfire based Desktop Environment
+- [Garuda Linux Wayfire](https://garudalinux.org/downloads.html) - An Arch based Linux distro with a Wayfire based Desktop Environment (2024-03: there is no Wayfire edition on this page)
 - [Peux OS Wayfire](https://peux-os.netlify.app/twms) - An Arch based Linux distro with a Wayfire based Desktop Environment
 
 Plugins:
