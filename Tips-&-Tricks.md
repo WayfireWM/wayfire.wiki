@@ -2,10 +2,10 @@
 
 **Table of Contents**
 
-- [Gtk+3 applications slow startup](#gtk+3-applications-slow-startup)
+- [Gtk+3 applications slow startup or .desktop files not opening](#gtk3-applications-slow-startup-or-desktop-files-not-opening)
 - [Run xwayland apps as root](#run-xwayland-apps-as-root) 
 - [Wine](#wine)
-- [Screensavers](#wcreensavers)
+- [Screensavers](#screensavers)
 - [Login and gtkgreet with wayfire](#login-and-gtkgreet-with-wayfire)
 - [Logout and shutdown](#logout-and-shutdown)
 - [Remote desktop](#remote-desktop)
@@ -13,13 +13,13 @@
 - [High CPU usage](#high-cpu-usage)
 - [Catch crashes with systemd-coredump](#catch-crashes-with-systemd-coredump)
 - [Screen sharing](#screen-sharing)
-- [Setting up monitor frequency if wayfire.ini does not work](#setting-up-monitor-frequency-if-wayfire.ini-does-not-work)
+- [Setting up monitor frequency if wayfire.ini does not work](#setting-up-monitor-frequency-if-wayfireini-does-not-work)
 - [GTK Theme not working](#gtk-theme-not-working)
 - [Getting the title and app-id of windows](#getting-the-title-and-app-id-of-windows)
 
-## Gtk+3 applications slow startup
+## Gtk+3 applications slow startup or .desktop files not opening
 
-This is due to GTK+ waiting for xdg-desktop-portal to start via D-Bus. This times out because the D-Bus activated service doesn't know what `WAYLAND_DISPLAY` to connect to. Add the following to your configuration file:
+This is due to GTK+ waiting for xdg-desktop-portal to start via D-Bus. This times out because the D-Bus activated service doesn't know what `WAYLAND_DISPLAY` to connect to. This can also cause some .desktop files not to open on XDG Desktop Entry spec-compliant menus (like `wf-panel`) if they are `DBusActivatable=true`. Add the following to your configuration file:
 ```
 [autostart]
 0_environment = dbus-update-activation-environment --systemd WAYLAND_DISPLAY DISPLAY XAUTHORITY
