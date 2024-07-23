@@ -2,8 +2,7 @@ Here is a list of projects which are related to Wayfire.
 
 See also the [wlroots wiki](https://gitlab.freedesktop.org/wlroots/wlroots/-/wikis/Projects-which-use-wlroots) and [awesome-wlroots]( https://github.com/solarkraft/awesome-wlroots) for a list of projects which utilize `wlr` protocols, which are also supported in Wayfire.
 
-
-## Desktop environments:
+## Desktop environments
 
 - [carbonOS](https://gitlab.com/carbonOS/gde) (project archived)
 - [waysmoke](https://github.com/DankBSD/waysmoke) (project archived)
@@ -12,12 +11,12 @@ See also the [wlroots wiki](https://gitlab.freedesktop.org/wlroots/wlroots/-/wik
 - [Genesis](https://github.com/ExpidusOS/genesis)
 - [RDE](https://gitlab.com/eocene/rde)
 
-## Linux distributions:
+## Linux distributions
 
 - [Garuda Linux Wayfire](https://garudalinux.org/downloads.html) - An Arch based Linux distro with a Wayfire based Desktop Environment (2024-03: there is no Wayfire edition on this page)
 - [Peux OS Wayfire](https://peux-os.netlify.app/twms) - An Arch based Linux distro with a Wayfire based Desktop Environment
 
-## Plugins:
+## Plugins
 
 ### Plugin collections
 
