@@ -31,7 +31,7 @@ See also the [wlroots wiki](https://gitlab.freedesktop.org/wlroots/wlroots/-/wik
 
 ### Switchers
 
-- [wwp-switcher](https://github.com/wb9688/wwp-switcher) - Classic switcher plugin for Wayfire
+- [wWP Switcher](https://github.com/wb9688/wwp-switcher) - Classic switcher plugin for Wayfire
 
 ### Gestures
 
