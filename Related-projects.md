@@ -7,7 +7,7 @@ See also the [wlroots wiki](https://gitlab.freedesktop.org/wlroots/wlroots/-/wik
 - [carbonOS](https://gitlab.com/carbonOS/gde) (project archived)
 - [waysmoke](https://github.com/DankBSD/waysmoke) (project archived)
 - [Paper](https://gitlab.com/cubocore/paper)
-- ~~[DesQ](https://desq-project.org/)~~ (dead link)
+- [DesQ](https://desq.gitlab.io//)
 - [Genesis](https://github.com/ExpidusOS/genesis)
 - [RDE](https://gitlab.com/eocene/rde)
 
