@@ -3,7 +3,7 @@ Here is a list of projects which are related to Wayfire.
 See also the [wlroots wiki](https://gitlab.freedesktop.org/wlroots/wlroots/-/wikis/Projects-which-use-wlroots) and [awesome-wlroots]( https://github.com/solarkraft/awesome-wlroots) for a list of projects which utilize `wlr` protocols, which are also supported in Wayfire.
 
 
-Desktop environments:
+## Desktop environments:
 
 - [carbonOS](https://gitlab.com/carbonOS/gde) (project archived)
 - [waysmoke](https://github.com/DankBSD/waysmoke) (project archived)
@@ -12,20 +12,26 @@ Desktop environments:
 - [Genesis](https://github.com/ExpidusOS/genesis)
 - [RDE](https://gitlab.com/eocene/rde)
 
-Linux distributions:
+## Linux distributions:
 
 - [Garuda Linux Wayfire](https://garudalinux.org/downloads.html) - An Arch based Linux distro with a Wayfire based Desktop Environment (2024-03: there is no Wayfire edition on this page)
 - [Peux OS Wayfire](https://peux-os.netlify.app/twms) - An Arch based Linux distro with a Wayfire based Desktop Environment
 
-Plugins:
+## Plugins:
+
+### Plugin collections
 
 - [wayfire-plugins-extra](https://github.com/WayfireWM/wayfire-plugins-extra) - Repository of additional Wayfire plugins
-- [wstroke](https://github.com/dkondor/wstroke) - Port of Easystroke mouse gestures
 - [ammen99-plugins](https://github.com/ammen99/wayfire-plugins) - ammen99's personal plugins
+
+### Decorations
+
+
+- [wstroke](https://github.com/dkondor/wstroke) - Port of Easystroke mouse gestures
 - [wf-gsettings](https://codeberg.org/valpackett/wf-gsettings) - GSettings configuration backend
 - [wf-mod2key](https://codeberg.org/valpackett/wf-mod2key) - xcape style "press modifier on its own to press another key combo" plugin
 - [wf-wallpaper](https://codeberg.org/valpackett/wf-wallpaper) - Advanced wallpaper plugin
-- [windecor](https://gitlab.com/marcusbritanicus/wayfire-plugins) - Alternative window decoration
+
 - [swayfire](https://github.com/Javyre/swayfire) -  Sway/I3 inspired tiling window management
 - [wayfire-shadows](https://github.com/timgott/wayfire-shadows) - Add shadows around windows
 - [wayfire-kbdd-plugin](https://github.com/AlexJakeGreen/wayfire-kbdd-plugin) - Per-window keyboard layout plugin
