@@ -560,6 +560,7 @@ Available events:
 Available commands:
 - `set alpha <alpha>`: Set window opacity in range `[0, 1]`.
 - `set geometry X Y W H`: Set window geometry.
+- `set always on top`: Sets window to be always-on-top.
 - `(un)maximize`: Maximize or unmaximize the window.
 - `(un)minimize`: Minimize or restore the window.
 - `move X Y`: Move the window to `(X,Y)`.
