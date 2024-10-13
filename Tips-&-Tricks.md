@@ -89,7 +89,22 @@ Wayfire has a hard coded keybinding Ctrl+Alt+BkSpc to shutdown. It also supports
 
 ## Remote desktop
 
-With virtual pointer support, programs like [wayvnc] are possible. No special wayfire configuration is required.
+With virtual pointer support, programs like [wayvnc] are possible.
+
+If you find that your pointer is not following the cursor on the virtual desktop you might need to map the virtual input to the specific output wayvnc is running on. https://github.com/WayfireWM/wayfire/wiki/Configuration#input-device-specific-options
+
+In your wayfire config file add:
+```
+[input-device:wlr_virtual_pointer_v1]
+output = DP-1
+
+[input-device:wlr_virtual_keyboard_v1]
+output = DP-1
+```
+change device and output names accordingly. 
+
+You can get the name of the input device by reviewing the wayfire log when connecting to a wayvnc session. Wayfire should be run with the debug option wayfire -d
+
 
 [wayvnc]: https://github.com/any1/wayvnc
 
