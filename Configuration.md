@@ -35,6 +35,8 @@
     - [Input](#input)
     - [Output](#output)
     - [Workarounds](#workarounds)
+  - [Utility](#utility)
+    - [Session lock protocol](#session-lock-protocol)
   - [Window management](#window-management)
     - [Fast switcher](#fast-switcher)
     - [Grid](#grid)
