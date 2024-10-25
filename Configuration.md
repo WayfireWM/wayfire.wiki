@@ -1641,6 +1641,17 @@ Discard output from commands invoked by Wayfire, so that they don't end up in th
 
 The default is `true`.
 
+### Utility
+
+#### Session lock protocol
+
+An implementation of the ext-session-lock-v1 protocol. Provides more secure screen locking.
+
+Defined in:
+
+- [`metadata/session-lock.xml`](https://github.com/WayfireWM/wayfire/blob/master/metadata/session-lock.xml)
+- [`plugins/protocols/session-lock.cpp`](https://github.com/WayfireWM/wayfire/blob/master/plugins/protocols/session-lock.cpp)
+
 ### Window management
 
 #### Fast switcher
