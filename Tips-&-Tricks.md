@@ -16,6 +16,7 @@
 - [Setting up monitor frequency if wayfire.ini does not work](#setting-up-monitor-frequency-if-wayfireini-does-not-work)
 - [GTK Theme not working](#gtk-theme-not-working)
 - [Getting the title and app-id of windows](#getting-the-title-and-app-id-of-windows)
+- [Starting Wayfire as a systemd service](#starting-wayfire-as-a-systemd-service)
 
 ## Gtk+3 applications slow startup or .desktop files not opening
 
@@ -210,3 +211,61 @@ a0 = ~/.config/setWaylandTheme.sh
 Getting the title and/or app-id of a view/window (e.g. for use with the `window-rules` plugin) requires the use of the [`wlr-foreign-toplevel-management-v1`](https://wayland.app/protocols/wlr-foreign-toplevel-management-unstable-v1) protocol. Prior to Wayfire 0.8.0, this was implemented in core, but it's now implemented by the `foreign-toplevel` plugin.
 
 Once support is enabled, a list of the title and app-id of views/windows can be found via the [`lswt` program](https://sr.ht/~leon_plickat/lswt/). Alternatively, one can compile and run the `foreign-toplevel.c` program; prior to 2023-10-12, this was available in the `examples` directory of the wlroots source, but is now [part of the wlr-clients repository](https://gitlab.freedesktop.org/wlroots/wlr-clients/-/blob/master/foreign-toplevel.c?ref_type=heads).
+
+
+## Starting Wayfire as a systemd service
+
+### System Unit
+
+You should obviously consider the security implications that starting wayfire automatically could have.
+
+These instructions are inspired from [Weston's](https://lists.freedesktop.org/archives/wayland-devel/2017-November/035973.html).
+In order to start wayfire, we need to have a libseat session running (which is why it's not possible eg. to start it directly from an ssh session), and the unit adds boilerplate that enables it.
+
+```ini
+[Unit]
+Description=Wayland Compositor Service
+After=systemd-user-sessions.service
+After=graphical.target
+After=session-c1.scope
+
+[Service]
+Type=simple
+ExecStart=/usr/bin/wayfire
+Restart=always
+RestartSec=10
+User=wayfireuser
+
+# Reuse /etc/pam.d/login
+PAMName=login
+
+# Set some useful variables
+Environment=XDG_RUNTIME_DIR=/run/user/%U
+Environment=DBUS_SESSION_BUS_ADDRESS=unix:path=/run/user/%U/bus
+Environment=LIBSEAT_BACKEND=logind
+Environment=XDG_SESSION_CLASS=greeter
+Environment=XDG_SESSION_TYPE=wayland
+
+# A virtual terminal is needed, we're using #7
+TTYPath=/dev/tty7
+TTYReset=yes
+TTYVHangup=yes
+TTYVTDisallocate=yes
+
+# Fail to start if not controlling the tty.
+StandardInput=tty-fail
+
+# To get -d output
+StandardOutput=journal
+StandardError=journal
+
+# Log this user with utmp, letting it show up with commands 'w' and 'who'.
+UtmpIdentifier=tty7
+UtmpMode=user
+
+# Activate seat... cf. https://github.com/cage-kiosk/cage/issues/383
+ExecStartPre=+chvt 7
+
+[Install]
+WantedBy=graphical.target
+```
