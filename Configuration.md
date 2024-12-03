@@ -1561,6 +1561,8 @@ Option value in config file:
 custom_mode_1 = 74.50  1280 1344 1472 1664  720 723 728 748 -hsync +vsync
 ```
 
+Optionally append "interlaced" at the end of the modeline to enable interlaced scan.
+
 After that, you can use the new mode in the `<output>.mode` option or via kanshi.
 
 ###### `<output>.scale`
