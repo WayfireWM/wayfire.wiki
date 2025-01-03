@@ -18,6 +18,7 @@ All messages going from clients to Wayfire are method calls. As such, they must 
 "data": {
  <whatever data is needed for the particular method>
 }
+}
 ```
 
 A particular example with the `wm-actions/set-always-on-top` method:
@@ -28,6 +29,7 @@ A particular example with the `wm-actions/set-always-on-top` method:
 "data": {
  "view-id": 15,
  "state": true,
+}
 }
 ```
 
