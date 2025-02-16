@@ -1645,6 +1645,24 @@ Discard output from commands invoked by Wayfire, so that they don't end up in th
 
 The default is `true`.
 
+###### `workarounds.enable_input_method_v2`
+
+Enable support for the newer input-method-v2 protocol. Note that the input-method-v1 protocol works better in many cases.
+
+The default is `false`.
+
+###### `workarounds.enable_opaque_region_damage_optimizations`
+
+Enable certain damage optimizations which are based on a surfaces' opaque regions. In some cases, this optimization might give unexpected results (i.e background app stops updating) even though this is fine according to Wayland's protocol.
+
+The default is `false`.
+
+###### `workarounds.force_frame_sync`
+
+This option can be used to workaround driver bugs that cause rendering artifacts, though can cause more resource usage. Leave disabled if unsure.
+
+The default is `false`.
+
 ### Utility
 
 #### Session lock protocol
