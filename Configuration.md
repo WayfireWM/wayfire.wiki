@@ -1899,13 +1899,24 @@ See [`criteria`] for details.
 
 Example: Excluding a Specific Window from Tiling
 To exclude a window from tiling based on its title, you can use the following syntax:
-###### `simple-tile.tile_by_default = !(title is "ExactWindowTitle")`
+
+```
+[simple-tile]
+tile_by_default = !(title is "ExactWindowTitle")
+```
 
 or, to exclude any window whose title contains a specific phrase:
-###### `simple-tile.tile_by_default = !(title contains "PartialTitle")`
+
+```
+[simple-tile]
+tile_by_default = !(title contains "PartialTitle")
+```
 
 For example, if you want to prevent tiling for any window with the title "Floating Notes", you would use:
-###### `simple-tile.tile_by_default = !(title is "Floating Notes")`
+```
+[simple-tile]
+tile_by_default = !(title is "Floating Notes")
+```
 
 This will ensure that any window with the exact title "Floating Notes" remains floating while all others are tiled.
 
