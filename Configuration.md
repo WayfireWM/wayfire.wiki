@@ -1503,8 +1503,29 @@ The default is **24**.
 
 ##### Input device-specific options
 
-You can map a specific input device to a specific output (useful for touchscreens). Look at the output of Wayfire
-to find the name of the device you want to map to an output (`handle new input: <device_name>`), then create a section like this:
+The `[input]` section contains input configuration options which apply to all devices.
+If needed, the options can be configured for each device separately by using the `[input:<device_name>]` sections.
+These per-device sections support the exact same options as the generic `[input]` section, but apply only to the specific device.
+Note that if a device-specific section exists, it is used exclusively instead of the common section.
+Therefore, it is a good idea to explicitly set all the options on the given device and not to rely on a fallback to the common section
+for options not specified in the device-specific section.
+
+The device name can most easily be found by looking at Wayfire's log.
+By default, you will see lines `handle new input: <device_name>`.
+You can also run Wayfire with `-d input-devices` to see more information about which config section names can be used for which devices,
+as the device name can also be a UDEV identifier.
+Examples:
+
+```ini
+[input:platform-i8042-serio-0] # or [input:AT Translated Set 2 keyboard]
+xkb_layout = de
+```
+
+Last but not least, there are also `input-device:<device_name>` sections. These include additional options that can be set only **per-device**.
+
+###### `input-device.output`
+
+You can map a specific input device to a specific output (useful for touchscreens).
 
 ```ini
 [input-device:Wacom Pen and multitouch sensor Finger]
@@ -1512,6 +1533,10 @@ output = eDP-1
 ```
 
 Replace `Wacom Pen and multitouch sensor Finger` with the name of your device and `eDP-1` with the name of the output you want to bind the input device to.
+
+###### `input-device.calibration`
+
+Can be used to set a 2x3 calibration matrix for touchscreen devices.
 
 #### Output
 
