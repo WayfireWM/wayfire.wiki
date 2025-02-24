@@ -1268,11 +1268,11 @@ Whether to send the actual button event to the client under the cursor for click
 
 #### Input
 
-Input configuration.
+On a typical setup, the input configuration is managed in the config section `[input]`.
 
-Defined in:
+The options in `[input]` are defined in [`metadata/input.xml`](https://github.com/WayfireWM/wayfire/blob/master/metadata/input.xml).
 
-- [`metadata/input.xml`](https://github.com/WayfireWM/wayfire/blob/master/metadata/input.xml)
+On some setups, this simple configuration (where keys apply to all input devices) is not expressive enough, and wayfire can be configured using `[input:<device_name>]` and `[input-device:<device_name>]` configurations, see [Input device-specific options](#input-device-specific-options) for more info.
 
 ##### Keyboard configuration
 
@@ -1506,15 +1506,18 @@ The default is **24**.
 The `[input]` section contains input configuration options which apply to all devices.
 If needed, the options can be configured for each device separately by using the `[input:<device_name>]` sections.
 These per-device sections support the exact same options as the generic `[input]` section, but apply only to the specific device.
-Note that if a device-specific section exists, it is used exclusively instead of the common section.
-Therefore, it is a good idea to explicitly set all the options on the given device and not to rely on a fallback to the common section
-for options not specified in the device-specific section.
+
+> [!IMPORTANT]
+> If a device-specific section exists, it is used exclusively instead of the common section;
+> do not rely on a fallback to the common section for options not specified in the device-specific section,
+> but explicitly set all the options on the given device`[input:<device_name>]` section.
 
 The device name can most easily be found by looking at Wayfire's log.
 By default, you will see lines `handle new input: <device_name>`.
 You can also run Wayfire with `-d input-devices` to see more information about which config section names can be used for which devices,
 as the device name can also be a UDEV identifier.
-Examples:
+
+The following example configures a keyboard to use German layout (while the other keyboard-like devices would use others); this use case can arise when using a bar-code reader which would only support English layout.
 
 ```ini
 [input:platform-i8042-serio-0] # or [input:AT Translated Set 2 keyboard]
@@ -1522,6 +1525,9 @@ xkb_layout = de
 ```
 
 Last but not least, there are also `input-device:<device_name>` sections. These include additional options that can be set only **per-device**.
+
+`[input-device:<device-name>]` is defined in [`metadata/input-device.xml`](https://github.com/WayfireWM/wayfire/blob/master/metadata/input-device.xml).
+
 
 ###### `input-device.output`
 
