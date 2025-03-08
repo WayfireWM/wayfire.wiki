@@ -37,6 +37,7 @@
     - [Workarounds](#workarounds)
   - [Utility](#utility)
     - [Session lock protocol](#session-lock-protocol)
+    - [XDG Activation protocol](#xdg-activation-protocol)
   - [Window management](#window-management)
     - [Fast switcher](#fast-switcher)
     - [Grid](#grid)
@@ -1704,6 +1705,32 @@ Defined in:
 
 - [`metadata/session-lock.xml`](https://github.com/WayfireWM/wayfire/blob/master/metadata/session-lock.xml)
 - [`plugins/protocols/session-lock.cpp`](https://github.com/WayfireWM/wayfire/blob/master/plugins/protocols/session-lock.cpp)
+
+#### XDG Activation protocol
+
+A implementation of the [XDG Activation protocol](https://wayland.app/protocols/xdg-activation-v1). This allows already open views to be "activated" (focused) in response to some user action, e.g. a text editor might use this to request focus when you open a document from a file manager. Enable this by adding `xdg-activation` to `core.plugins`.
+
+Note: newly opened views are currently always focused by Wayfire; this protocol is only concerned with allowing to focus already open views.
+
+Defined in:
+
+- [`metadata/xdg-activation.xml`](https://github.com/WayfireWM/wayfire/blob/master/metadata/xdg-activation.xml)
+- [`plugins/protocols/xdg-activation.cpp`](https://github.com/WayfireWM/wayfire/blob/master/plugins/protocols/xdg-activation.cpp)
+
+By default, activation requests are granted for most cases, including for "self-generated" activation tokens. This could in theory allow apps to "steal" focus in unexpected ways. The following options make the handling of activation requests more strict:
+
+##### `xdg-activation.check_surface`
+
+If set to true, an activation request must come from the currently focused view and in response to some user interaction. This restricts activation requests for the case when the currently focused view explicitly "passes" focus to a newly activated one (e.g. opening a file from a file manager). If set to false, any app can use this protocol to request focus, even without user interaction. Note that this is currently required for focusing an already open view from the command line (e.g. opening a file from the terminal in a text editor that has an aleady open view).
+
+##### `xdg-activation.only_last_request`
+
+If set to true, a view can only be activated using the last generated activation token (in response to the latest user interaction). This is to avoid race conditions when multiple tokens are generated in a short time in response to multiple user actions.
+
+##### `xdg-activation.timeout`
+
+Timeout (in seconds) for activation requests to expire. Default is 30s.
+
 
 ### Window management
 
