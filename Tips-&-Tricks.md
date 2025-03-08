@@ -17,6 +17,7 @@
 - [GTK Theme not working](#gtk-theme-not-working)
 - [Getting the title and app-id of windows](#getting-the-title-and-app-id-of-windows)
 - [Starting Wayfire as a systemd service](#starting-wayfire-as-a-systemd-service)
+- [Apps are not focused when expected](#apps-are-not-focused-when-expected)
 
 ## Gtk+3 applications slow startup or .desktop files not opening
 
@@ -269,3 +270,8 @@ ExecStartPre=+chvt 7
 [Install]
 WantedBy=graphical.target
 ```
+
+## Apps are not focused when expected
+
+E.g. when opening a file, an already open text editor view should be focused. If this is not working, you need to enable the [XDG Activation protocol](https://github.com/WayfireWM/wayfire/wiki/Configuration#xdg-activation-protocol) plugin
+
