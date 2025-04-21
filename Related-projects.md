@@ -32,6 +32,7 @@ See also the [wlroots wiki](https://gitlab.freedesktop.org/wlroots/wlroots/-/wik
 ### Switchers
 
 - [wWP Switcher](https://github.com/wb9688/wwp-switcher) - Classic switcher plugin for Wayfire
+- [qwf-overview](https://codeberg.org/qtea/qwf-overview) - Displays an overview of all open windows, similar to the GNOME Activity Overview
 
 ### Gestures
 
