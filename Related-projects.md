@@ -13,7 +13,7 @@ See also the [wlroots wiki](https://gitlab.freedesktop.org/wlroots/wlroots/-/wik
 
 ## Linux distributions
 
-- [Garuda Linux Wayfire](https://garudalinux.org/downloads.html) - An Arch based Linux distro with a Wayfire based Desktop Environment (2024-03: there is no Wayfire edition on this page)
+- ~~[Garuda Linux Wayfire](https://garudalinux.org/downloads.html)~~ - An Arch based Linux distro with a Wayfire based Desktop Environment (was removed in 2022 [but might come back](https://forum.garudalinux.org/t/why-no-more-wayfire/17284/2))
 - [Peux OS Wayfire](https://peux-os.netlify.app/twms) - An Arch based Linux distro with a Wayfire based Desktop Environment
 
 ## Plugins
