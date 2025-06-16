@@ -5,6 +5,7 @@ Here is a non-extensive list of some common issues which arise when using Wayfir
 * [2. The mouse cursor is invisible](#2-the-mouse-cursor-is-invisible)
 * [3. Compilation error X](#3-compilation-error-x)
 * [4. Monitor displays garbage/ is flickering/ is black ](#4-Monitor-displays-garbage/-is-flickering/-is-black)
+* [5. A plugin is enabled but does nothing](#5-a-plugin-is-enabled-but-does-nothing)
 
 #### 1. Wayfire shows just a black screen with a cursor visible
 
