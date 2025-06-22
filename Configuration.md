@@ -1500,6 +1500,17 @@ Changes the touchpad scroll factor.
 Scroll speed will be scaled by the given value, which must be non-negative.
 The default is **1.0**.
 
+###### `input.tablet_motion_mode`
+
+Changes the tablet (example, by Wacom) motion mode.
+
+Possible values are:
+
+- `absolute`
+- `relative`
+
+The default is **absolute**.
+
 ##### Cursor configuration
 
 Defined in:
