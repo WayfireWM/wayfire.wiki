@@ -21,3 +21,9 @@ File names are all lowercase, with `-` as word separator. Headers end in `.hpp`.
 
 * WAYFIRE_PLUGIN_XML_PATH: Wayfire will search this path for plugin XML files. Useful if you're developing custom plugins.
 * WAYFIRE_PLUGIN_PATH: Wayfire will search this path for plugin shared object files. Useful if you're developing custom plugins.
+
+# Wayfire Tests
+
+The [`wayfire-tests`](https://github.com/ammen99/wayfire-tests) are a suite of tests for wayfire.
+
+Wayfire pull requests accompanied by a wayfire test pull request to demonstrate a bug fix will be prioritized.
