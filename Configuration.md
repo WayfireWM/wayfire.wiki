@@ -1848,10 +1848,10 @@ Sets the type of the animation.
 Possible values are:
 
 - `none`
-- `simple`
+- `crossfade`
 - `wobbly`
 
-The default is `simple`.
+The default is `crossfade`.
 
 #### Move
 
