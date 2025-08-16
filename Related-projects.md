@@ -16,6 +16,13 @@ See also the [wlroots wiki](https://gitlab.freedesktop.org/wlroots/wlroots/-/wik
 - ~~[Garuda Linux Wayfire](https://garudalinux.org/downloads.html)~~ - An Arch based Linux distro with a Wayfire based Desktop Environment (was removed in 2022 [but might come back](https://forum.garudalinux.org/t/why-no-more-wayfire/17284/2))
 - [Peux OS Wayfire](https://peux-os.netlify.app/twms) - An Arch based Linux distro with a Wayfire based Desktop Environment
 
+## Panels
+
+- [Waybar](https://github.com/Alexays/Waybar) - Highly customizable Wayland bar for Wlroots based compositors.
+- [Wf-panel (Gtk3)](https://github.com/WayfireWM/wf-shell) - A GTK3-based panel for wayfire
+- [Wf-panel (Gtk4)](https://github.com/trigg/wf-shell/tree/gtk4) - A GTK4-based panel for wayfire
+- [Panorama Panel](https://roundabout-host.com/roundabout/panorama-panel) - Panorama Panel provides a configurable and traditional desktop panel (taskbar) for traditional environments, especially the upcoming "Panorama DE". It only runs correctly in Wayland compositors with layer-shell support, and is designed specifically for Wayfire.
+
 ## Plugins
 
 ### Plugin collections
@@ -47,9 +54,9 @@ See also the [wlroots wiki](https://gitlab.freedesktop.org/wlroots/wlroots/-/wik
 
 ### Other stuff
 
+- [wf-info](https://github.com/soreau/wf-info) - A simple wayfire plugin and program to get information from wayfire.
 - [wf-mod2key](https://codeberg.org/valpackett/wf-mod2key) - xcape style "press modifier on its own to press another key combo" plugin
 - [wf-wallpaper](https://codeberg.org/valpackett/wf-wallpaper) - Advanced wallpaper plugin
-- [swayfire](https://github.com/Javyre/swayfire) -  Sway/I3 inspired tiling window management
 - [wayfire-shadows](https://github.com/timgott/wayfire-shadows) - Add shadows around windows
 - [wayfire-kbdd-plugin](https://github.com/AlexJakeGreen/wayfire-kbdd-plugin) - Per-window keyboard layout plugin
 - [wf-scud](https://gitlab.com/magus/wf-scud) - PaperWM-inspired window management plugin
