@@ -10,6 +10,7 @@ See also the [wlroots wiki](https://gitlab.freedesktop.org/wlroots/wlroots/-/wik
 - [DesQ](https://desq.gitlab.io//)
 - [Genesis](https://github.com/ExpidusOS/genesis)
 - [RDE](https://gitlab.com/eocene/rde)
+- [Wayfire Dots](https://github.com/bluebyt/Wayfire-dots)
 
 ## Linux distributions
 
