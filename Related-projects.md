@@ -54,6 +54,7 @@ See also the [wlroots wiki](https://gitlab.freedesktop.org/wlroots/wlroots/-/wik
 
 ### Other stuff
 
+- [laser-search](https://github.com/soreau/laser-search) - Search and launch applications with a stylish standalone application
 - [wf-info](https://github.com/soreau/wf-info) - A simple wayfire plugin and program to get information from wayfire.
 - [wf-mod2key](https://codeberg.org/valpackett/wf-mod2key) - xcape style "press modifier on its own to press another key combo" plugin
 - [wf-wallpaper](https://codeberg.org/valpackett/wf-wallpaper) - Advanced wallpaper plugin
