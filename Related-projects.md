@@ -29,6 +29,7 @@ See also the [wlroots wiki](https://gitlab.freedesktop.org/wlroots/wlroots/-/wik
 ### Plugin collections
 
 - [wayfire-plugins-extra](https://github.com/WayfireWM/wayfire-plugins-extra) - Repository of additional Wayfire plugins
+- [filters](https://github.com/soreau/filters) - Apply shaders to windows or outputs via ipc scripts
 - [ammen99-plugins](https://github.com/ammen99/wayfire-plugins) - ammen99's personal plugins
 
 ### Decorations
