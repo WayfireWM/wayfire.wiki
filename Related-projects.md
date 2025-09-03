@@ -34,7 +34,8 @@ See also the [wlroots wiki](https://gitlab.freedesktop.org/wlroots/wlroots/-/wik
 ### Decorations
 
 - [pixdecor](https://github.com/soreau/pixdecor) - A highly configurable decorator plugin featuring antialiased rounded corners with shadows and optional animated effects
-- [wayfire-firedecor](https://github.com/AhoyISki/wayfire-firedecor) - Alternative window decoration plugin for much greater configuration
+- ~[wayfire-firedecor](https://github.com/AhoyISki/wayfire-firedecor)~ - Alternative window decoration plugin for much greater configuration
+- [cosmodecor](https://github.com/CosmicFusion/cosmodecor) - An advanced window decoration plugin for the wayfire window manager, continuation of firedecor.
 
 ### Switchers
 
