@@ -44,12 +44,12 @@ See also the [wlroots wiki](https://gitlab.freedesktop.org/wlroots/wlroots/-/wik
 ### Gestures
 
 - [wstroke](https://github.com/dkondor/wstroke) - Port of Easystroke mouse gestures
-- [wf-globalgestures](https://codeberg.org/valpackett/wf-globalgestures) - Allow clients to handle touchpad gestures globally via a special protocol
-- [wf-touchpad-gesture-drag](https://codeberg.org/valpackett/wf-touchpad-gesture-drag) - Implements 3-finger drag for multi-touch touchpads
+- ~[wf-globalgestures](https://codeberg.org/valpackett/wf-globalgestures)~ - Allow clients to handle touchpad gestures globally via a special protocol - **not maintained**
+- ~[wf-touchpad-gesture-drag](https://codeberg.org/valpackett/wf-touchpad-gesture-drag)~ - Implements 3-finger drag for multi-touch touchpads - **not maintained**
 
 ### Configuration backends
 
-- [wf-gsettings](https://codeberg.org/valpackett/wf-gsettings) - GSettings configuration backend
+- ~[wf-gsettings](https://codeberg.org/valpackett/wf-gsettings)~ - GSettings configuration backend - **not maintained**
 - [hjson-config-backend](https://gitlab.com/wayfireplugins/wf-config-hjson) - HJson based config backend for wayfire.
 
 ### Other stuff
