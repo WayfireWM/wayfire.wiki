@@ -1,4 +1,4 @@
-Since the cycle of v0.11.0, the WCM and some components of Wayfire that display user-visible text are localised using gettext. These are the WCM and the plugins. Translation catalogues are installed in `<PREFIX>/locale` and the WCM looks for a catalogue/domain named `wf-plugin-PLUGINNAME` for each plugin, which will provide translations for the option names, description and enum value names in the XML file; these can be extracted to a pot file with [itstool](//itstool.org) using the following ITS schema:
+Since the cycle of v0.11.0, the WCM is localised using gettext and can display localised metadata info for the plugins which provide suitable gettext catalogues. Translation catalogues are installed in `<PREFIX>/locale` and the WCM looks for a catalogue/domain named `wf-plugin-PLUGINNAME` for each plugin, which will provide translations for the option names, description and enum value names in the XML file; these can be extracted to a pot file with [itstool](//itstool.org) using the following ITS schema:
 
 ~~~xml
 <?xml version="1.0" encoding="UTF-8"?>
