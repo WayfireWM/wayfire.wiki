@@ -30,6 +30,8 @@ To merge a pot with a po, try:
 msgmerge -o YOUR_PO.po YOUR_PO.po YOUR_POT.pot
 ~~~
 
+*It is mandatory to make a fresh POT and merge it into your PO whenever you update translations.* Otherwise the messages you translate won't be up to date and you might end up missing new messages or translating ones that are no longer used.
+
 Note to use the correct format as the basename of the catalogue files, so `pixdecor` has, for instance, `pixdecor/locale/ro_RO/LC_MESSAGES/wf-plugin-pixdecor.po`, which gets compiled to `/usr/share/locale/ro_RO/LC_MESSAGES/wf-plugin-pixdecor.mo`.
 
 Don't generate a mo because they will be made at build time and also don't commit the pot. You can use the usual gettext commands or a graphical editor such as [Poedit](//poedit.org) which will greatly simplify navigating the po files.
