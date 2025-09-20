@@ -11,6 +11,12 @@ Since the cycle of v0.11.0, the WCM is localised using gettext and can display l
 </its:rules>
 ~~~
 
+Example command:
+
+~~~
+itstool --its=SCHEMA-FILE.xml METADATA-FILE.xml -o OUTPUT.pot
+~~~
+
 ## Translator's workflow
 
 1. Extract your pot file as mentioned above
