@@ -24,6 +24,12 @@ itstool --its=SCHEMA-FILE.xml METADATA-FILE.xml -o OUTPUT.pot
 3. Edit your po
 4. Remove path comments (`#:` lines) from the po files; you can use `msgcat --no-location POFILE -o POFILE` or the script included in large repositories (`util/strip_po_comments.py`)
 
+To merge a pot with a po, try:
+
+~~~
+msgmerge -o YOUR_PO.po YOUR_PO.po YOUR_POT.pot
+~~~
+
 Note to use the correct format as the basename of the catalogue files, so `pixdecor` has, for instance, `pixdecor/locale/ro_RO/LC_MESSAGES/wf-plugin-pixdecor.po`, which gets compiled to `/usr/share/locale/ro_RO/LC_MESSAGES/wf-plugin-pixdecor.mo`.
 
 Don't generate a mo because they will be made at build time and also don't commit the pot. You can use the usual gettext commands or a graphical editor such as [Poedit](//poedit.org) which will greatly simplify navigating the po files.
