@@ -18,6 +18,8 @@ Since the cycle of v0.11.0, the WCM is localised using gettext and can display l
 3. Edit your po
 4. Remove path comments (`#:` lines) from the po files; you can use `msgcat --no-location POFILE -o POFILE` or the script included in large repositories (`util/strip_po_comments.py`)
 
+Note to use the correct format as the basename of the catalogue files, so `pixdecor` has, for instance, `pixdecor/locale/ro_RO/LC_MESSAGES/wf-plugin-pixdecor.po`, which gets compiled to `/usr/share/locale/ro_RO/LC_MESSAGES/wf-plugin-pixdecor.mo`.
+
 Don't generate a mo because they will be made at build time and also don't commit the pot. You can use the usual gettext commands or a graphical editor such as [Poedit](//poedit.org) which will greatly simplify navigating the po files.
 
 To translate wcm, do a similar process but use xgettext normally, extracting from all cpp and hpp files in the source directory.
