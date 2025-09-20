@@ -36,6 +36,12 @@ Don't generate a mo because they will be made at build time and also don't commi
 
 To translate wcm, do a similar process but use xgettext normally, extracting from all cpp and hpp files in the source directory.
 
+Command to extract a pot from WCM's own UI:
+
+~~~
+xgettext --language=C++ --verbose -k_ -o locale/messages.pot src/*.cpp src/*.hpp
+~~~
+
 For repositories of many plugins, the Wayfire repository provides an example python script (`util/make_pots.py`) that can be used to extract each XML file to a POT and then you can use them normally, but remember not to commit them.
 
 ## For plugin authors
