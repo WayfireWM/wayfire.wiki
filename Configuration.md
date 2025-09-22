@@ -487,51 +487,148 @@ A plugin which shows all the windows on the current or on all workspaces, simila
 
 Defined in:
 
-- [`metadata/scale.xml`](https://github.com/WayfireWM/wayfire/blob/master/metadata/scale.xml)
-- [`plugins/scale/scale.cpp`](https://github.com/WayfireWM/wayfire/blob/master/plugins/scale/scale.cpp)
+- [`metadata/scale.xml`](https://github.com/WayfireWM/wayfire/blob/master/metadata/scale.xml)  
+- [`plugins/scale/scale.cpp`](https://github.com/WayfireWM/wayfire/blob/master/plugins/scale/scale.cpp)  
+
+---
 
 ###### `scale.toggle`
 
-Toggle scale for the windows on the current workspace.
+Toggle scale for the windows on the current workspace.  
 Default is **<super> KEY_P**.
+
+---
 
 ###### `scale.toggle_all`
 
-Toggle scale for the windows on all workspaces.
+Toggle scale for the windows on all workspaces.  
 **disabled** by default.
+
+---
 
 ###### `scale.spacing`
 
-The spacing between adjacent windows when scaled.
+The spacing between adjacent windows when scaled.  
 Default is **50** pixels.
+
+---
 
 ###### `scale.duration`
 
-The duration of the scale initial animation.
+The duration of the scale initial animation.  
 Default is **750** milliseconds.
+
+---
 
 ###### `scale.interact`
 
-Whether scale is started in interactive mode.
-Interactive mode allows the user to actually type or
-click in the scaled windows, and can only be exited by using the toggle bindings.
+Whether scale is started in interactive mode.  
+Interactive mode allows the user to actually type or click in the scaled windows, and can only be exited by using the toggle bindings.
 
-If interactive mode is disabled, then a view may be selected by clicking on it. In addition, the arrow keys can be used to change the currently selected views, `KEY_ENTER` can be used to exit scale and focus the currently selected view, and `KEY_ESC` will exit scale without changing the focused view.
+If interactive mode is disabled:
+- A view may be selected by clicking on it.  
+- The arrow keys can be used to change the currently selected view.  
+- `KEY_ENTER` will exit scale and focus the selected view.  
+- `KEY_ESC` will exit scale without changing focus.  
 
-Default is **false**, i.e not interactive.
+Default is **false**, i.e. not interactive.
+
+---
 
 ###### `scale.inactive_alpha`
 
-Controls the opacity of windows that are not selected.
-Default is **0.75** percent.
+Controls the opacity of windows that are not selected.  
+Default is **0.75** (75% opacity).
+
+---
 
 ###### `scale.allow_zoom`
 
-Controls whether views may be bigger than their regular size when scaled. Default is **false**.
+Controls whether views may be bigger than their regular size when scaled.  
+Default is **false**.
+
+---
 
 ###### `scale.middle_click_close`
 
-Make middle click on a window close that window in both interactive and non-interactive mode. Default is **false**.
+Make middle click on a window close that window in both interactive and non-interactive mode.  
+Default is **false**.
+
+---
+
+###### `scale.include_minimized`
+
+Whether minimized windows should also be shown in scale.  
+Default is **false**.
+
+---
+
+###### `scale.minimized_alpha`
+
+Controls the opacity of minimized windows when they are shown in scale.  
+Default is **0.45**.
+
+---
+
+###### `scale.close_on_new_view`
+
+Automatically closes scale mode if a new window is opened.  
+Default is **false**.
+
+---
+
+###### `scale.outer_margin`
+
+The margin between scaled windows and the screen edges.  
+Default is **0** pixels.
+
+---
+
+###### `scale.title_overlay`
+
+Controls whether and how window titles are displayed as overlays in scale.  
+Possible values:  
+- `never`: never show titles.  
+- `mouse`: only show the title for the window under the pointer.  
+- `all`: show titles for all windows.  
+
+Default is **all**.
+
+---
+
+###### `scale.title_font_size`
+
+Font size (in pixels) for the title overlays.  
+Default is **16**.
+
+---
+
+###### `scale.title_position`
+
+Controls the position of the window title overlay.  
+Possible values:  
+- `top`  
+- `center`  
+- `bottom`  
+
+Default is **center**.
+
+---
+
+###### `scale.bg_color`
+
+Background color of the window title overlay text, given as RGBA values.  
+Default is **0.1 0.1 0.1 0.9**.
+
+---
+
+###### `scale.text_color`
+
+Text color of the window title overlay, given as RGBA values.  
+Default is **0.8 0.8 0.8 1.0**.
+
+---
+
 
 #### Window rules
 
