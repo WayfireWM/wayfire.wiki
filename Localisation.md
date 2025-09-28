@@ -25,13 +25,13 @@ itstool --its=SCHEMA-FILE.xml METADATA-FILE.xml -o OUTPUT.pot
 3. Edit the .po file to add the translated message strings.
 4. Remove path comments (`#:` lines) from the po files:
 
-~~~
-msgcat --no-location POFILE -o POFILE
-~~~
+    ~~~
+    msgcat --no-location POFILE -o POFILE
+    ~~~
 
-You can also use [the script](https://raw.githubusercontent.com/WayfireWM/wayfire/refs/heads/master/util/strip_po_comments.py) included in the Wayfire repository.
+    You can also use [the script](https://raw.githubusercontent.com/WayfireWM/wayfire/refs/heads/master/util/strip_po_comments.py) included in the Wayfire repository.
 
-5: Finally, add and commit `locale/<LANGUAGE>` directory with git.
+5. Finally, add and commit `locale/<LANGUAGE>` directory with git.
 
 To merge a pot with a po:
 
