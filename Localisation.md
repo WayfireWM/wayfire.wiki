@@ -20,7 +20,7 @@ itstool --its=SCHEMA-FILE.xml METADATA-FILE.xml -o OUTPUT.pot
 ## Translator's workflow
 
 1. Create a new directory for the translation in the root of the source directory `locale/<LANGUAGE>/LC_MESSAGES/`. This will be the location of the .po file.
-2. Extract your pot file as mentioned above
+2. Extract your pot file as mentioned above.
 3. Copy the .pot file as `wf-plugin-PLUGINNAME.po` in the newly created directory.
 3. Edit the .po file to add the translated message strings.
 4. Remove path comments (`#:` lines) from the po files:
@@ -39,7 +39,7 @@ To merge a pot with a po:
 msgmerge -o YOUR_PO.po YOUR_PO.po YOUR_POT.pot
 ~~~
 
-*It is mandatory to make a fresh POT and merge it into your PO whenever you update translations.* Otherwise the messages you translate won't be up to date and you might end up missing new messages or translating ones that are no longer used.
+*It is mandatory to make a fresh POT and merge it into your PO whenever you update translations.* Otherwise the messages you translate won't be up to date and you might end up with missing new messages or translating ones that are no longer used.
 
 Note to use the correct format as the basename of the catalogue files, so `pixdecor` has, for instance, `pixdecor/locale/ro_RO/LC_MESSAGES/wf-plugin-pixdecor.po`, which gets compiled to `<PREFIX>/locale/ro_RO/LC_MESSAGES/wf-plugin-pixdecor.mo`.
 
