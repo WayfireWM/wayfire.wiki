@@ -21,7 +21,7 @@ itstool --its=SCHEMA-FILE.xml METADATA-FILE.xml -o OUTPUT.pot
 
 1. Create a new directory for the translation in the root of the source directory `locale/<LANGUAGE>/LC_MESSAGES/`. This will be the location of the .po file.
 2. Extract your pot file as mentioned above
-3: Copy the .pot file as `wf-plugin-PLUGINNAME.po` in the newly created directory.
+3. Copy the .pot file as `wf-plugin-PLUGINNAME.po` in the newly created directory.
 3. Edit the .po file to add the translated message strings.
 4. Remove path comments (`#:` lines) from the po files:
 
