@@ -22,8 +22,8 @@ itstool --its=SCHEMA-FILE.xml METADATA-FILE.xml -o OUTPUT.pot
 1. Create a new directory for the translation in the root of the source directory `locale/<LANGUAGE>/LC_MESSAGES/`. This will be the location of the .po file.
 2. Extract your pot file as mentioned above.
 3. Copy the .pot file as `wf-plugin-PLUGINNAME.po` in the newly created directory.
-3. Edit the .po file to add the translated message strings.
-4. Remove path comments (`#:` lines) from the po files:
+4. Edit the .po file to add the translated message strings.
+5. Remove path comments (`#:` lines) from the po files:
 
     ~~~
     msgcat --no-location POFILE -o POFILE
@@ -31,7 +31,9 @@ itstool --its=SCHEMA-FILE.xml METADATA-FILE.xml -o OUTPUT.pot
 
     You can also use [the script](https://raw.githubusercontent.com/WayfireWM/wayfire/refs/heads/master/util/strip_po_comments.py) included in the Wayfire repository.
 
-5. Finally, add and commit `locale/<LANGUAGE>` directory with git.
+6. Remove the meson build directory and reinstall to test.
+
+7. Finally, add and commit `locale/<LANGUAGE>` directory with git.
 
 To merge a pot with a po:
 
