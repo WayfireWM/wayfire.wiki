@@ -33,6 +33,8 @@ itstool --its=SCHEMA-FILE.xml METADATA-FILE.xml -o OUTPUT.pot
 
 6. Remove the meson build directory and reinstall to test.
 
+NOTE: Meson uses debug build type by default, which effectively disables translation installation. You may pass `-Dbuild_locales=enabled` as a meson option or set the build type `-Dbuildtype=release` to enable translation generation and installation.
+
 7. Finally, add and commit `locale/<LANGUAGE>` directory with git.
 
 To merge a pot with a po:
