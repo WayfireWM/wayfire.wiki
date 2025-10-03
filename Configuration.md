@@ -38,6 +38,7 @@
   - [Utility](#utility)
     - [Session lock protocol](#session-lock-protocol)
     - [XDG Activation protocol](#xdg-activation-protocol)
+    - [Input Methods protocol](#input-method-protocols)
   - [Window management](#window-management)
     - [Fast switcher](#fast-switcher)
     - [Grid](#grid)
@@ -1830,7 +1831,7 @@ Defined in:
 
 #### XDG Activation protocol
 
-A implementation of the [XDG Activation protocol](https://wayland.app/protocols/xdg-activation-v1). This allows already open views to be "activated" (focused) in response to some user action, e.g. a text editor might use this to request focus when you open a document from a file manager. Enable this by adding `xdg-activation` to `core.plugins`.
+An implementation of the [XDG Activation protocol](https://wayland.app/protocols/xdg-activation-v1). This allows already open views to be "activated" (focused) in response to some user action, e.g. a text editor might use this to request focus when you open a document from a file manager. Enable this by adding `xdg-activation` to `core.plugins`.
 
 Note: newly opened views are currently always focused by Wayfire; this protocol is only concerned with allowing to focus already open views.
 
@@ -1852,6 +1853,21 @@ If set to true, a view can only be activated using the last generated activation
 ##### `xdg-activation.timeout`
 
 Timeout (in seconds) for activation requests to expire. Default is 30s.
+
+#### Input Method Protocols
+
+Implementations of the [Input method v2 protocol](https://wayland.app/protocols/input-method-unstable-v2) and the [Text input protocol](https://wayland.app/protocols/text-input-unstable-v3). This allows fcitx5 to work properly with Chromium without XWayland, GTK IM Module and QT IM Module. 
+
+Note: Configure `~/.config/chromium-flags.conf` if you are using Chromium: 
+```bash
+$ vim ~/.config/chromium-flags.conf
+--enable-wayland-ime --wayland-text-input-version=3
+```
+
+Defined in:
+- [`metadata/input-method-v1.xml`](https://github.com/WayfireWM/wayfire/blob/master/metadata/input-method-v1.xml)
+- [`plugins/protocols/input-method-v1.cpp`](https://github.com/WayfireWM/wayfire/blob/master/plugins/protocols/input-method-v1.cpp)
+- [`plugins/protocols/text-input-v1-v3.hpp`](https://github.com/WayfireWM/wayfire/blob/master/plugins/protocols/text-input-v1-v3.hpp)
 
 
 ### Window management
