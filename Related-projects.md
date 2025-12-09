@@ -4,13 +4,12 @@ See also the [wlroots wiki](https://gitlab.freedesktop.org/wlroots/wlroots/-/wik
 
 ## Desktop environments
 
-- [carbonOS](https://gitlab.com/carbonOS/gde) (project archived)
-- [waysmoke](https://github.com/DankBSD/waysmoke) (project archived)
 - [Paper](https://gitlab.com/cubocore/paper)
 - [DesQ](https://desq.gitlab.io//)
 - [Genesis](https://github.com/ExpidusOS/genesis)
 - [RDE](https://gitlab.com/eocene/rde)
-- [Wayfire Dots](https://github.com/bluebyt/Wayfire-dots)
+- [carbonOS](https://gitlab.com/carbonOS/gde) (project archived)
+- [waysmoke](https://github.com/DankBSD/waysmoke) (project archived)
 
 ## Linux distributions
 
@@ -64,3 +63,7 @@ See also the [wlroots wiki](https://gitlab.freedesktop.org/wlroots/wlroots/-/wik
 - [wf-scud](https://gitlab.com/magus/wf-scud) - PaperWM-inspired window management plugin
 - [wf-dynspaces](https://codeberg.org/valpackett/wf-dynspaces) - Dynamic workspace management with fullscreen-apps-as-workspaces
 - [wayfire-toplevel-management](https://gitlab.com/wayfireplugins/windowmanager) - A more advanced version of the foreign-toplevel-management protocol.
+
+## Setups
+
+- [Wayfire Dots](https://github.com/bluebyt/Wayfire-dots)
