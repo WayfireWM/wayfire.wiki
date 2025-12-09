@@ -19,10 +19,9 @@ See also the [wlroots wiki](https://gitlab.freedesktop.org/wlroots/wlroots/-/wik
 
 ## Panels
 
-- [Waybar](https://github.com/Alexays/Waybar) - Highly customizable Wayland bar for Wlroots based compositors.
-- [Wf-panel (Gtk3)](https://github.com/WayfireWM/wf-shell) - A GTK3-based panel for wayfire
-- [Wf-panel (Gtk4)](https://github.com/trigg/wf-shell/tree/gtk4) - A GTK4-based panel for wayfire
-- [Panorama Panel](https://roundabout-host.com/roundabout/panorama-panel) - Panorama Panel provides a configurable and traditional desktop panel (taskbar) for traditional environments, especially the upcoming "Panorama DE". It only runs correctly in Wayland compositors with layer-shell support, and is designed specifically for Wayfire.
+- [Waybar](https://github.com/Alexays/Waybar) - Highly customizable Wayland bar for Wlroots based compositors, written in C++.
+- [Wf-panel (Gtk3)](https://github.com/WayfireWM/wf-shell) - A GTK4-based panel for Wayfire, written in C++.
+- [Panorama Panel](https://roundabout-host.com/roundabout/panorama-panel) - Configurable, modular and traditional desktop panel, designed for Wayfire and written in Python.
 
 ## Plugins
 
