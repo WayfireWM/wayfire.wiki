@@ -1726,7 +1726,7 @@ Scales the specified output by the specified scale factor.
 
 ###### `<output>.transform`
 
-Sets the background transform for the specified output.
+Sets the background transform for the specified output. Possible values are any members of the `wl_output::transform` enum, viewable [here](https://wayland.app/protocols/wayland#wl_output:enum:transform).
 
 #### Workarounds
 
