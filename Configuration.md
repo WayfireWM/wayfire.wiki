@@ -1740,13 +1740,13 @@ Defined in:
 
 Application ID mode.
 
-Specifies the application ID mode.
+Specifies how Wayfire reports the application ID to clients using the `wlr-foreign-toplevel-management` or the `ext-foreign-toplevel-list` protocols. Adjusting this will affect how desktop components (e.g. panels and docks) can identify apps.
 
 Possible values are:
 
-- `stock`
-- `gtk-shell`
-- `full`
+- `stock`: use the `app-id` set for a view using the `xdg-shell` protocol. This is the standard way for apps to identify themselves.
+- `gtk-shell`: use the `application_id` property set by clients using the [gtk-shell](https://wayland.app/protocols/gtk-shell#gtk_surface1:request:set_dbus_properties) protocol if given, otherwise use the `app-id` from the `xdg-shell` protocol. This can be useful for GTK3 apps where the latter sometimes does not correspond to the `.desktop` file name of the app.
+- `full`: use the `app-id` from the `xdg-shell` protocol for Wayland-native apps; for XWayland apps use directly the value of the `WM_CLASS` property. Additionally, append (separated by a space) the ID that is used for this view in the IPC protocol as `wf-ipc-{num}`. This is useful for desktop components that combine the use of the `wlr-foreign-toplevel-management` protocol and Wayfire's IPC interface to manage views. However, this can cause problems with `wlr-foreign-toplevel-management` clients that do not expect the IPC ID to be included.
 
 The default is `stock`.
 
