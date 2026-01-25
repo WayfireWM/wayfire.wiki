@@ -39,6 +39,8 @@
     - [Session lock protocol](#session-lock-protocol)
     - [XDG Activation protocol](#xdg-activation-protocol)
     - [Input Methods protocol](#input-method-protocols)
+    - [GTK shell protocol](#gtk-shell-protocol)
+    - [KDE Appmenu protocol](#kde-appmenu-protocol)
   - [Window management](#window-management)
     - [Fast switcher](#fast-switcher)
     - [Grid](#grid)
@@ -1868,6 +1870,22 @@ Defined in:
 - [`metadata/input-method-v1.xml`](https://github.com/WayfireWM/wayfire/blob/master/metadata/input-method-v1.xml)
 - [`plugins/protocols/input-method-v1.cpp`](https://github.com/WayfireWM/wayfire/blob/master/plugins/protocols/input-method-v1.cpp)
 - [`plugins/protocols/text-input-v1-v3.hpp`](https://github.com/WayfireWM/wayfire/blob/master/plugins/protocols/text-input-v1-v3.hpp)
+
+#### GTK shell protocol
+
+An implementation of the [gtk-shell](https://wayland.app/protocols/gtk-shell) protocol. This is currently used for the following for apps that implement this protocol (typically GTK apps):
+ - communicating which edges of a view are tiled (useful for adjusting window decoration accordingly)
+ - allowing apps using this protocol to request focus (however, most apps will now use the xdg-activation protocol, see above)
+ - allowing apps to set an additional app-id (only used if `workarounds.app_id_mode` is set to `gtk-shell`); this is required for properly identifying some GTK3 apps
+ - allowing apps to communicate the DBus address and object paths at which they export their menus to be displayed by the desktop environment (i.e. as "global menus", see e.g. https://github.com/WayfireWM/wf-shell/issues/197); currently, these can be accessed via IPC, as the following properties set on the corresponding view: `gtk-shell-app-menu-path, gtk-shell-application-object-path, gtk-shell-menubar-path, gtk-shell-unique-bus-name, gtk-shell-window-object-path`
+
+##### `gtk-shell.global_menu_bar`
+
+When set, Wayfire will send the [gtk_shell1::capabilities](https://wayland.app/protocols/gtk-shell#gtk_shell1:event:capabilities) event to clients using this protocol with the `global_menu_bar` capability set. This communicates to apps that the desktop environment is displaying global menus and will cause GTK3 apps to not display their menubar.
+
+#### KDE Appmenu protocol
+
+An implementation of the [KDE Appmenu](https://wayland.app/protocols/kde-appmenu) protocol. This allows apps to advertise the DBus address and object path at which they export their menus using the `com.canonical.dbusmenu` interface to be displayed by the desktop environment (i.e. as global menus). The value set by apps can be accessed via IPC as the following properties set on views: `kde-appmenu-service-name, kde-appmenu-object-path`. Note that for Qt apps, you may need to set the environment variable `XDG_CURRENT_DESKTOP` to start with `KDE` for this to work.
 
 
 ### Window management
