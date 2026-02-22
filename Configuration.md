@@ -672,11 +672,19 @@ Available commands:
 - `snap <slot>`: Snap the view to a particular slot using the grid plugin. Available slots: `top_left`, `top`, `top_right`, `right`, `bottom_right`, `bottom`, `bottom_left`, `left`, `center`(same as maximize).
 - `assign_workspace X Y`: Move the view to workspace with coordinates `(X,Y)`. The top-left workspace has coordinate (0,0).
 - `sticky`: sticky across all workspaces.
-- `start_on_output`: start window on specific output. example: `start_on_output "HDMI-A-1"`
+- `start_on_output`: start window on specific output. example: `start_on_output "HDMI-A-1"`   
+  Output values:   
+  - Connector name (e.g. "HDMI-A-1")
+  - Display make + model (e.g. "HP Inc. HP N246v")
+  - Display make + model + serial (e.g. "HP Inc. HP N246v 1CR9300Q0Y")   
+  Notes:
+  - At minimum, either the connector name OR the display make+model must match.
+  - If multiple displays share the same make+model, the serial number may be added
+    to uniquely identify a specific display.
 
 **Example** – Maximize each new alacritty window and set its opacity to 50%:
 
-``` ini
+``` 
 [window-rules]
 rule_1 = on created if app_id is "Alacritty" then maximize
 rule_2 = on created if app_id is "Alacritty" then set alpha 0.5
