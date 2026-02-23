@@ -6,7 +6,7 @@
 - [Run xwayland apps as root](#run-xwayland-apps-as-root) 
 - [Wine](#wine)
 - [Screensavers](#screensavers)
-- [Login and gtkgreet with wayfire](#login-and-gtkgreet-with-wayfire)
+- [Login with gtkgreet and wayfire](#login-with-gtkgreet-and-wayfire)
 - [Logout and shutdown](#logout-and-shutdown)
 - [Remote desktop](#remote-desktop)
 - [Native webcam](#native-webcam)
@@ -64,7 +64,7 @@ a3 = swayidle timeout 60 '/opt/xscreensaver/bin/xscreensaver-command -activate' 
 ```
 Change the prefix accordingly. The first will start the daemon and the second will activate the screensaver after 60 seconds of inactivity. You may change this value to your liking.
 
-## Login and gtkgreet with wayfire
+## Login with gtkgreet and wayfire
 
 1) Install `greetd` using your package manager.
 
