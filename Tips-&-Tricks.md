@@ -66,11 +66,34 @@ Change the prefix accordingly. The first will start the daemon and the second wi
 
 ## Login and gtkgreet with wayfire
 
-This is a sample config that uses [gtkgreet] and [wayland-logout] and can be used with `wayfire -c`
+1) Install `greetd` using your package manager.
+
+2) Install [gtkgreet] to `/opt/gtkgreet`:
+
+```
+git clone https://git.sr.ht/~kennylevinsen/gtkgreet
+cd gtkgreet
+meson setup --prefix=/opt/gtkgreet build
+ninja -C build install
+```
+
+3) Install [wayland-logout] to `/usr/`:
+
+NOTE: This step can be skipped if `wf-shell` is installed to $prefix/bin/ in $PATH, as it provides [wayland-logout] by default:
+
+```
+git clone https://github.com/soreau/wayland-logout
+cd wayland-logout
+meson setup --prefix=/usr build
+ninja -C build install
+```
+
+4) Create a `wayfire.ini` for [gtkgreet] in `/opt/gtkgreet/share/`:
+
 ```
 [autostart]
 autostart_wf_shell = false
-dm = gtkgreet -l && wayland-logout
+dm = /opt/gtkgreet/bin/gtkgreet -l && wayland-logout
 
 [core]
 plugins = autostart
@@ -78,6 +101,42 @@ vheight = 1
 vwidth = 1
 xwayland = false
 ```
+
+5) Create a `wayfire-gtkgreet` script somewhere in $PATH such as `/usr/local/bin/`:
+
+```
+#!/bin/bash
+
+cd
+dbus-launch --exit-with-session wayfire -c /opt/gtkgreet/share/wayfire.ini
+```
+
+6) Make the `wayfire-gtkgreet` script executable:
+
+`chmod +x /usr/local/bin/wayfire-gtkgreet`
+
+7) Configure `greetd` to start `wayfire` as the default session by using this `/etc/greetd/config.toml` config:
+
+```
+[terminal]
+vt = 7
+
+[default_session]
+command = "wayfire-gtkgreet"
+user = "replace_with_your_user_name"
+```
+
+8) Enable the greetd service:
+
+`systemctl enable greetd`
+
+9) Start the greetd service:
+
+`systemctl start greetd`
+
+10) Verify:
+
+When [gtkgreet] appears, login by entering your user name, `wayfire` as the session and finally, enter your password.
 
 [gtkgreet]: https://git.sr.ht/~kennylevinsen/gtkgreet
 [wayland-logout]: https://github.com/soreau/wayland-logout
