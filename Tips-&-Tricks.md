@@ -171,9 +171,9 @@ You can get the name of the input device by reviewing the wayfire log when conne
 
 ## Native webcam
 
-Use the following command to show /dev/video0 in a native window with gst-launch-1.0 ([gstreamer]). Note that glimagesink must be available.
+Use the following command to show /dev/video0 in a native window with gst-launch-1.0 ([gstreamer]).
 ```
-gst-launch-1.0 -v v4l2src device=/dev/video0 ! glimagesink
+gst-launch-1.0 --prog-name="webcam-app-id" v4l2src device=/dev/video0 ! videoconvert ! waylandsink
 ```
 [gstreamer]: https://gitlab.freedesktop.org/gstreamer
 
