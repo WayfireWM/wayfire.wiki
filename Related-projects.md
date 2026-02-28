@@ -35,6 +35,7 @@ See also the [wlroots wiki](https://gitlab.freedesktop.org/wlroots/wlroots/-/wik
 - [pixdecor](https://github.com/soreau/pixdecor) - A highly configurable decorator plugin featuring antialiased rounded corners with shadows and optional animated effects
 - ~[wayfire-firedecor](https://github.com/AhoyISki/wayfire-firedecor)~ - Alternative window decoration plugin for much greater configuration
 - [cosmodecor](https://github.com/CosmicFusion/cosmodecor) - An advanced window decoration plugin for the wayfire window manager, continuation of firedecor.
+- [gtkdecor](https://github.com/mkay/gtkdecor) - AI-written decoration plugin which tries to match the native GTK theme.
 
 ### Switchers
 
@@ -54,15 +55,19 @@ See also the [wlroots wiki](https://gitlab.freedesktop.org/wlroots/wlroots/-/wik
 
 ### Other stuff
 
-- [laser-search](https://github.com/soreau/laser-search) - Search and launch applications with a stylish, intuitive, standalone application
+- [screen-tools](https://github.com/mkay/screen-tools) - A plugin providing crosshair guides, pixel measurement, and a color picker with magnifying loupe.
 - [wf-info](https://github.com/soreau/wf-info) - A simple wayfire plugin and program to get information from wayfire.
-- [wf-mod2key](https://codeberg.org/valpackett/wf-mod2key) - xcape style "press modifier on its own to press another key combo" plugin
-- [wf-wallpaper](https://codeberg.org/valpackett/wf-wallpaper) - Advanced wallpaper plugin
+- ~[wf-mod2key](https://codeberg.org/valpackett/wf-mod2key)~ - xcape style "press modifier on its own to press another key combo" plugin
+- ~[wf-wallpaper](https://codeberg.org/valpackett/wf-wallpaper)~ - Advanced wallpaper plugin
 - [wayfire-shadows](https://github.com/timgott/wayfire-shadows) - Add shadows around windows
 - [wayfire-kbdd-plugin](https://github.com/AlexJakeGreen/wayfire-kbdd-plugin) - Per-window keyboard layout plugin
-- [wf-scud](https://gitlab.com/magus/wf-scud) - PaperWM-inspired window management plugin
-- [wf-dynspaces](https://codeberg.org/valpackett/wf-dynspaces) - Dynamic workspace management with fullscreen-apps-as-workspaces
+- ~[wf-scud](https://gitlab.com/magus/wf-scud)~ - PaperWM-inspired window management plugin
+- ~[wf-dynspaces](https://codeberg.org/valpackett/wf-dynspaces)~ - Dynamic workspace management with fullscreen-apps-as-workspaces
 - [wayfire-toplevel-management](https://gitlab.com/wayfireplugins/windowmanager) - A more advanced version of the foreign-toplevel-management protocol.
+
+## Apps
+
+- [laser-search](https://github.com/soreau/laser-search) - Search and launch applications with a stylish, intuitive, standalone application
 
 ## Setups
 
