@@ -18,6 +18,7 @@
 - [Getting the title and app-id of windows](#getting-the-title-and-app-id-of-windows)
 - [Starting Wayfire as a systemd service](#starting-wayfire-as-a-systemd-service)
 - [Apps are not focused when expected](#apps-are-not-focused-when-expected)
+- [Wayfire Parent Shim](#wayfire-parent-shim)
 
 ## Gtk+3 applications slow startup or .desktop files not opening
 
@@ -334,3 +335,26 @@ WantedBy=graphical.target
 
 E.g. when opening a file, an already open text editor view should be focused. If this is not working, you need to enable the [XDG Activation protocol](https://github.com/WayfireWM/wayfire/wiki/Configuration#xdg-activation-protocol) plugin
 
+## Wayfire Parent Shim
+
+This is a way to run a wayfire nested instance with a window per output running fullscreen on each output in a parent session. This has many benefits, but also might incur a slight performance hit. To set this up, it requires scripting. This assumes that you have two outputs, `DP-1` at 0, 0 and `HDMI-A-1` to the right of `DP-1`. It also assumes that wayfire is installed in `/opt/wayfire/` and that there are no other wayfire installations in `/usr/` or `/usr/local/`. The output names will likely have to be changed in the .py and .ini files to match the particular setup. The result is that running `wayfire` will first start a parent session and then start a nested session with `WLR_WL_OUTPUTS` set to 2, so there is a window on each output. It will start one nested window on each output and fullscreen them on each output's workspace 0, 0. It will also start `geany` (or any other apps you want to run in the theoretically more robust parent session) on `DP-1` workspace 1, 0. Use `Ctrl+Alt+BkSpc` to kill the nested session and `Ctrl+Super+Alt+R` to start it again. The parent session remains unaffected. `Ctrl+Alt+Delete` brings up a terminal in the parent session, on top of all other windows, including the nested sessions. `Super+Arrow Keys` switch the parent workspaces while `Shift+Super+Alt+Arrow Keys` switch the parent workspaces with window, such as the nested fullscreen session.
+
+1) Copy the [wayfire-master] script to `/usr/local/bin/wayfire-master` and make it executable with `chmod +x`.
+
+2) Copy the [wayfire-nested] script to `/usr/local/bin/wayfire-nested` and make it executable with `chmod +x`.
+
+3) Copy the [wayfire] script to `/usr/local/bin/wayfire` and make it executable with `chmod +x`.
+
+4) Copy the [wayfire-robust.py] script to `/opt/wayfire/bin/wayfire-robust.py` and make it executable with `chmod +x`.
+
+5) Copy the [wayfire-robust.ini] configuration file to `/opt/wayfire/share/wayfire/wayfire-robust.ini`.
+
+6) Create the directory `/var/log/wayfire/` and change the user and group to your user with `chown`.
+
+7) Run `/usr/local/bin/wayfire` of simply `wayfire` from i.e. gtkgreet or a tty.
+
+[wayfire-master]: https://gist.github.com/soreau/434cdd5e3b86b4d0ad300348bfdc6f9d#file-wayfire-master
+[wayfire-nested]: https://gist.github.com/soreau/a4a8e15ec61ec169e4ff3d310084750b#file-wayfire-nested
+[wayfire]: https://gist.github.com/soreau/b628a522e14fc55086c2abc6666d06c1#file-wayfire
+[wayfire-robust.py]: https://gist.github.com/soreau/4bad5769c0514609836a5ac362abf756#file-wayfire-robust-py
+[wayfire-robust.ini]: https://gist.github.com/soreau/ac1a0df42e3862f31554c840e718e53d#file-wayfire-robust-ini
