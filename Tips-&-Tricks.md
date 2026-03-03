@@ -89,7 +89,7 @@ meson setup --prefix=/usr build
 ninja -C build install
 ```
 
-4) Create a `wayfire.ini` for [gtkgreet] in `/opt/gtkgreet/share/`:
+4) Create a `wayfire.ini` for [gtkgreet](https://git.sr.ht/~kennylevinsen/gtkgreet) in `/opt/gtkgreet/share/`:
 
 ```
 [autostart]
@@ -137,9 +137,8 @@ user = "replace_with_your_user_name"
 
 10) Verify:
 
-When [gtkgreet] appears, login by entering your user name, `wayfire` as the session and finally, enter your password.
+When [gtkgreet](https://git.sr.ht/~kennylevinsen/gtkgreet) appears, login by entering your user name, `wayfire` as the session and finally, enter your password.
 
-[gtkgreet]: https://git.sr.ht/~kennylevinsen/gtkgreet
 [wayland-logout]: https://github.com/soreau/wayland-logout
 
 ## Logout and shutdown
