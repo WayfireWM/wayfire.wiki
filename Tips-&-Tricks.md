@@ -135,7 +135,7 @@ user = "replace_with_your_user_name"
 
 When [gtkgreet](https://git.sr.ht/~kennylevinsen/gtkgreet) appears, login by entering your user name, `wayfire` as the session and finally, enter your password.
 
-10) If everything works, enable the greetd service so that it starts on boot:
+10) If everything works, enable the `greetd` service so that it starts on boot:
 
 `systemctl enable greetd`
 
