@@ -127,17 +127,17 @@ command = "wayfire-gtkgreet"
 user = "replace_with_your_user_name"
 ```
 
-8) Enable the greetd service:
-
-`systemctl enable greetd`
-
-9) Start the greetd service:
+8) Start the greetd service:
 
 `systemctl start greetd`
 
-10) Verify:
+9) Verify:
 
 When [gtkgreet](https://git.sr.ht/~kennylevinsen/gtkgreet) appears, login by entering your user name, `wayfire` as the session and finally, enter your password.
+
+10) If everything works, enable the greetd service so that it starts on boot:
+
+`systemctl enable greetd`
 
 [wayland-logout]: https://github.com/soreau/wayland-logout
 
