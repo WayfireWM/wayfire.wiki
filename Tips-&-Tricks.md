@@ -109,7 +109,7 @@ xwayland = false
 #!/bin/bash
 
 cd
-dbus-launch --exit-with-session wayfire -c /opt/gtkgreet/share/wayfire.ini
+wayfire -c /opt/gtkgreet/share/wayfire.ini
 ```
 
 6) Make the `wayfire-gtkgreet` script executable:
