@@ -80,7 +80,7 @@ ninja -C build install
 
 3) Install [wayland-logout] to `/usr/`:
 
-NOTE: This step can be skipped if `wf-shell` is installed to $prefix/bin/ in $PATH, as it provides [wayland-logout] by default:
+NOTE: This step can be skipped if `wf-shell` is installed to `$prefix/` and `$prefix/bin/` in $PATH, as it provides [wayland-logout] by default.
 
 ```
 git clone https://github.com/soreau/wayland-logout
