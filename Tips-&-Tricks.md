@@ -351,10 +351,11 @@ This is a way to run a wayfire nested instance with a window per output running 
 
 6) Create the directory `/var/log/wayfire/` and change the user and group to your user with `chown`.
 
-7) Run `/usr/local/bin/wayfire` or simply `wayfire` from i.e. gtkgreet or a tty.
+7) Run `/usr/local/bin/wayfire` or simply `wayfire` from i.e. [gtkgreet] or a tty.
 
 [wayfire-master]: https://gist.github.com/soreau/434cdd5e3b86b4d0ad300348bfdc6f9d#file-wayfire-master
 [wayfire-nested]: https://gist.github.com/soreau/a4a8e15ec61ec169e4ff3d310084750b#file-wayfire-nested
 [wayfire]: https://gist.github.com/soreau/b628a522e14fc55086c2abc6666d06c1#file-wayfire
 [wayfire-robust.py]: https://gist.github.com/soreau/4bad5769c0514609836a5ac362abf756#file-wayfire-robust-py
 [wayfire-robust.ini]: https://gist.github.com/soreau/ac1a0df42e3862f31554c840e718e53d#file-wayfire-robust-ini
+[gtkgreet]: https://github.com/WayfireWM/wayfire/wiki/Tips-&-Tricks#login-with-gtkgreet-and-wayfire
