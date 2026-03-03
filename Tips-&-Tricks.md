@@ -69,7 +69,7 @@ Change the prefix accordingly. The first will start the daemon and the second wi
 
 1) Install `greetd` using your package manager.
 
-2) Install [gtkgreet] to `/opt/gtkgreet`:
+2) Install [gtkgreet](https://git.sr.ht/~kennylevinsen/gtkgreet) to `/opt/gtkgreet`:
 
 ```
 git clone https://git.sr.ht/~kennylevinsen/gtkgreet
