@@ -338,19 +338,21 @@ E.g. when opening a file, an already open text editor view should be focused. If
 
 This is a way to run a wayfire nested instance with a window per output running fullscreen on each output in a parent session. This has many benefits, but also might incur a slight performance hit. To set this up, it requires scripting. This assumes that wayfire is installed in `/opt/wayfire/` and that there are no other wayfire installations in `/usr/` or `/usr/local/`. The result is that running `wayfire` will first start a parent session and then start a nested session with `WLR_WL_OUTPUTS` set to the number of physical outputs, so there is a window on each output. It will start one nested window on each output and fullscreen them on each output's workspace 0, 0. It will also start `geany` (or any other apps you want to run in the theoretically more robust parent session) on the first output using workspace 1+n, 0, the n being the position in the `robust_app_commands` in the .py script. Use `Ctrl+Alt+BkSpc` to kill the nested session and `Ctrl+Super+Alt+R` to start it again. The parent session remains unaffected. `Ctrl+Alt+Delete` brings up a terminal in the parent session, on top of all other windows, including the nested sessions. `Super+Arrow Keys` switch the parent workspaces while `Shift+Super+Alt+Arrow Keys` switch the parent workspaces with window, such as the nested fullscreen session windows. To log out of the parent session, set `WAYLAND_DISPLAY=wayland-1` and run [wayland-logout](https://github.com/soreau/wayland-logout).
 
-1) Copy the [wayfire-master] script to `/usr/local/bin/wayfire-master` and make it executable with `chmod +x`.
+1) Install pywayfire with `pip install wayfire --break-system-packages`, the package providing dbus-launch and alacritty.
 
-2) Copy the [wayfire-nested] script to `/usr/local/bin/wayfire-nested` and make it executable with `chmod +x`.
+2) Copy the [wayfire-master] script to `/usr/local/bin/wayfire-master` and make it executable with `chmod +x`.
 
-3) Copy the [wayfire] script to `/usr/local/bin/wayfire` and make it executable with `chmod +x`.
+3) Copy the [wayfire-nested] script to `/usr/local/bin/wayfire-nested` and make it executable with `chmod +x`.
 
-4) Copy the [wayfire-robust.py] script to `/opt/wayfire/bin/wayfire-robust.py` and make it executable with `chmod +x`.
+4) Copy the [wayfire] script to `/usr/local/bin/wayfire` and make it executable with `chmod +x`.
 
-5) Copy the [wayfire-robust.ini.in] configuration file to `/opt/wayfire/share/wayfire/wayfire-robust.ini.in`.
+5) Copy the [wayfire-robust.py] script to `/opt/wayfire/bin/wayfire-robust.py` and make it executable with `chmod +x`.
 
-6) Create the directory `/var/log/wayfire/` and change the user and group to your user with `chown`.
+6) Copy the [wayfire-robust.ini.in] configuration file to `/opt/wayfire/share/wayfire/wayfire-robust.ini.in` *and* `/opt/wayfire/share/wayfire/wayfire-robust.ini`.
 
-7) Run `/usr/local/bin/wayfire` or simply `wayfire` from i.e. [gtkgreet](#login-with-gtkgreet-and-wayfire) or a tty.
+7) Create the directory `/var/log/wayfire/` and change the user and group to your user with `chown`.
+
+8) Run `/usr/local/bin/wayfire` or simply `wayfire` from i.e. [gtkgreet](#login-with-gtkgreet-and-wayfire) or a tty.
 
 [wayfire-master]: https://gist.github.com/soreau/434cdd5e3b86b4d0ad300348bfdc6f9d#file-wayfire-master
 [wayfire-nested]: https://gist.github.com/soreau/a4a8e15ec61ec169e4ff3d310084750b#file-wayfire-nested
