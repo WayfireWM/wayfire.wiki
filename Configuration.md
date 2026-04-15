@@ -1799,6 +1799,13 @@ Force xdg-decoration clients to use the compositor-preferred decoration mode reg
 
 The default is `false`.
 
+###### `workarounds.force_xwayland_scaling`
+
+Xwayland handles output scaling by rendering at the logical resolution and then stretching windows to match the display resolution.
+This results in blurry fonts and icons. When `force_xwayland_scaling` is set to `true`, Wayfire will lie to Xwayland so that it renders each Xwayland application at the native resolution. Fonts and icons will be crisp, but potentially very tiny. In this case, users will need to manually specify the DPI / font size in Xwayland applications to make them match the font sizes in wayland-native applications.
+
+The default is `false`.
+
 ###### `workarounds.enable_so_unloading`
 
 Enable calling dlclose() when a plugin is unloaded. Note that this may not work well with all plugins.
