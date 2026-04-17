@@ -1739,6 +1739,18 @@ Scales the specified output by the specified scale factor.
 
 Sets the background transform for the specified output. Possible values are any members of the `wl_output::transform` enum, viewable [here](https://wayland.app/protocols/wayland#wl_output:enum:transform).
 
+###### `<output>.depth`
+
+Set the color bit depth to be used for the output. Currently only 8-bit and 10-bit depths are supported.
+
+The default is `8`.
+
+###### `<output>.hdr`
+
+Enable or disable High Dynamic Range (HDR) support for the output. Note that for best results, when HDR is enabled, output depth should be set to 10.
+
+The default is `false`.
+
 #### Workarounds
 
 Some hacks that might be required to make things work.
