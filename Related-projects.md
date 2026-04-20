@@ -8,6 +8,7 @@ See also the [wlroots wiki](https://gitlab.freedesktop.org/wlroots/wlroots/-/wik
 - [DesQ](https://desq.gitlab.io//)
 - [Genesis](https://github.com/ExpidusOS/genesis)
 - [RDE](https://gitlab.com/eocene/rde)
+- [Aqueous](https://github.com/Seafoam-Labs/Aqueous)
 - [carbonOS](https://gitlab.com/carbonOS/gde) (project archived)
 - [waysmoke](https://github.com/DankBSD/waysmoke) (project archived)
 
