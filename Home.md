@@ -168,6 +168,7 @@ xbps-install -S wayfire
 Copy [`wayfire.ini`] to `~/.config/wayfire.ini`.
 Before running Wayfire, you may want to change the command to start a terminal.
 See the [Configuration] document for information on the options.
+Please note that any keybindings use the the US-qwerty key name.
 
 [`wayfire.ini`]: https://github.com/WayfireWM/wayfire/blob/master/wayfire.ini
 
