@@ -197,7 +197,7 @@ Add the following lines to the configuration file `wayfire.ini`
 ```
 [autostart]
 
-0_0 = systemctl --user import-environment
+0_0 = dbus-update-activation-environment --systemd WAYLAND_DISPLAY DISPLAY XAUTHORITY WAYFIRE_SOCKET XDG_CURRENT_DESKTOP=wayfire
 xdg = systemctl --user restart xdg-desktop-portal-wlr
 ```
 (This is for arch linux, for other distributions the path could have /libexec/ instead of /lib/)
