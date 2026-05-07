@@ -129,7 +129,7 @@ Keys are space-separated and can be:
 - Key
 - Button
 
-See [Keys] for a complete reference of key and button names.
+See [Keys] for a complete reference of key and button names, but please note that the names are based on the US-qwerty layout.
 The document is based on [`input-event-codes.h`] from the [Linux] kernel.
 
 [Keys]: https://github.com/alexherbo2/wayfire-resources/blob/master/docs/keys.txt
