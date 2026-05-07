@@ -198,7 +198,7 @@ Add the following lines to the configuration file `wayfire.ini`
 [autostart]
 
 0_0 = systemctl --user import-environment
-xdg = sleep 1 && (XDG_SESSION_TYPE=wayland XDG_CURRENT_DESKTOP=sway /usr/lib/xdg-desktop-portal --replace & /usr/lib/xdg-desktop-portal-wlr)
+xdg = systemctl --user restart xdg-desktop-portal-wlr
 ```
 (This is for arch linux, for other distributions the path could have /libexec/ instead of /lib/)
 
@@ -208,12 +208,11 @@ Edit the configuration file `~/.config/xdg-desktop-portal-wlr/config`
 
 ```
 [screencast]
-output_name=
 max_fps=30
-chooser_cmd=slurp -f %o -or
+chooser_cmd=wf-stream-chooser
 chooser_type=simple
 ```
-(you should add your output_name)
+(wf-stream-chooser included with wf-shell)
 
 
 test that this script works:
