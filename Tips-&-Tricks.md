@@ -198,7 +198,7 @@ Add the following lines to the configuration file `wayfire.ini`
 [autostart]
 
 0_0 = dbus-update-activation-environment --systemd WAYLAND_DISPLAY DISPLAY XAUTHORITY WAYFIRE_SOCKET XDG_CURRENT_DESKTOP=wayfire
-xdg = systemctl --user restart xdg-desktop-portal-wlr
+xdp = systemctl --user restart xdg-desktop-portal xdg-desktop-portal-wlr
 ```
 (This is for arch linux, for other distributions the path could have /libexec/ instead of /lib/)
 
@@ -217,11 +217,6 @@ chooser_type=simple
 
 test that this script works:
 https://gitlab.gnome.org/-/snippets/19
-
-
-set this flag on chrome
-
-chrome://flags/#enable-webrtc-pipewire-capturer
 
 ## Setting up monitor frequency if wayfire.ini does not work 
 
