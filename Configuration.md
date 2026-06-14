@@ -782,8 +782,13 @@ The default is **0.1 0.1 0.1 1.0**.
 
 ###### `vswitch.wraparound`
 
-Whether to wrap around when switching workspaces and there is no workspace in the desired direction.
-Default is **false**.
+Wrap around mode when switching workspaces and there is no workspace in the desired direction. Possible values:
+
+- `"false"` - no wrap around (stay on current workspace)
+- `"true"` - wrap at the edge of the workspace grid (from row end to begin of the same row, etc)
+- `"on_end"` - wrap at the last/first workspace in numeric order (right/left switching is wrapped at the end/begin of a row to the next/previous row)
+
+Default is **"false"**.
 
 #### Viewport swipe
 
@@ -1140,6 +1145,21 @@ The default is `minimize maximize close`.
 
 Sets the font to use for the title bars, via a Pango font description string (e.g. `Gentium Plus 12`).
 The default is `sans-serif`.
+
+###### `decoration.font_scale`
+
+Sets the font scale to use for the title bars. Scale is relative to title bar height.
+The default is `0.8`.
+
+###### `decoration.button_scale`
+
+Sets the scale for window buttons. Scale is relative to title bar height.
+The default is `0.7`.
+
+###### `decoration.button_padding`
+
+Sets the vertical padding for window buttons (space between buttons) in pixels.
+The default is `4`.
 
 ###### `decoration.inactive_color`
 
