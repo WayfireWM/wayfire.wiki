@@ -190,21 +190,16 @@ Build wayfire with the flag `-Dprint_trace=false`
 
 ## Screen sharing
 
-To enable screen sharing in chromium
-
-Add the following lines to the configuration file `wayfire.ini`
+To enable screen sharing in Firefox, Chromium, or any other XDG Desktop Portal client, add the following lines to the configuration file `wayfire.ini`:
 
 ```
 [autostart]
-
 0_0 = dbus-update-activation-environment --systemd WAYLAND_DISPLAY DISPLAY XAUTHORITY WAYFIRE_SOCKET XDG_CURRENT_DESKTOP=wayfire
-xdp = systemctl --user restart xdg-desktop-portal xdg-desktop-portal-wlr
+xdp = sleep 1 && systemctl --user restart xdg-desktop-portal xdg-desktop-portal-wlr
 ```
-(This is for arch linux, for other distributions the path could have /libexec/ instead of /lib/)
+Without `sleep 1 &&`, screen sharing may fail: [Issue #3053](https://github.com/WayfireWM/wayfire/issues/3053).
 
-Install `xdg-desktop-portal` and `xdg-desktop-portal-wlr`
-
-Edit the configuration file `~/.config/xdg-desktop-portal-wlr/config`
+Install `xdg-desktop-portal` and `xdg-desktop-portal-wlr`. Edit the configuration file `~/.config/xdg-desktop-portal-wlr/config`:
 
 ```
 [screencast]
@@ -212,11 +207,9 @@ max_fps=30
 chooser_cmd=wf-stream-chooser
 chooser_type=simple
 ```
-(wf-stream-chooser included with wf-shell)
+`wf-stream-chooser` is included in `wf-shell`
 
-
-test that this script works:
-https://gitlab.gnome.org/-/snippets/19
+To test, use the following script: https://gitlab.gnome.org/-/snippets/19
 
 ## Setting up monitor frequency if wayfire.ini does not work 
 
