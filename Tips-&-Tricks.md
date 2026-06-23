@@ -207,9 +207,9 @@ max_fps=30
 chooser_cmd=wf-stream-chooser
 chooser_type=simple
 ```
-`wf-stream-chooser` is included in `wf-shell`
+`wf-stream-chooser` is included in `wf-shell`.
 
-To test, use the following script: https://gitlab.gnome.org/-/snippets/19
+To test locally, use the following script: https://gitlab.gnome.org/-/snippets/19. Test online: https://mozilla.github.io/webrtc-landing/gum_test.html (press the _Screen capture_ button).
 
 ## Setting up monitor frequency if wayfire.ini does not work 
 
