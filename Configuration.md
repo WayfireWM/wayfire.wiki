@@ -523,21 +523,6 @@ Default is **750** milliseconds.
 
 ---
 
-###### `scale.interact`
-
-Whether scale is started in interactive mode.  
-Interactive mode allows the user to actually type or click in the scaled windows, and can only be exited by using the toggle bindings.
-
-If interactive mode is disabled:
-- A view may be selected by clicking on it.  
-- The arrow keys can be used to change the currently selected view.  
-- `KEY_ENTER` will exit scale and focus the selected view.  
-- `KEY_ESC` will exit scale without changing focus.  
-
-Default is **false**, i.e. not interactive.
-
----
-
 ###### `scale.inactive_alpha`
 
 Controls the opacity of windows that are not selected.  
