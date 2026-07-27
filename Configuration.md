@@ -663,6 +663,9 @@ Available events:
 Available commands:
 - `set alpha <alpha>`: Set window opacity in range `[0, 1]`.
 - `set geometry X Y W H`: Set window geometry.
+- `set geometry "WxH+x-y"`: Set window geometry in X11 style; it supports positioning relative to right or bottom edge of the workarea
+  (e.g. "-0-0" puts the view into the lower right corner), and it allows to specify the position without changing the size
+  (uses the application's default size)
 - `set geometry_ppt X Y W H`: Set window geometry in screen percentage.
 - `set always_on_top`: Sets window to be always-on-top.
 - `(un)maximize`: Maximize or unmaximize the window.
@@ -2092,6 +2095,7 @@ Possible values are:
 - `center`
 - `cascade`
 - `random`
+- `pointer`
 
 The default is `center`.
 
@@ -2282,3 +2286,7 @@ Show the desktop.
 ###### `wm-actions.send_to_back`
 
 Send the active view to behind all other views.
+
+###### `wm-actions.bring_to_front`
+
+Raise the active view above all other views.
