@@ -15,6 +15,10 @@
 [Manual]: wiki/General
 [Configuration]: wiki/Configuration
 
+###### [Wayfire Plugins Extra Wiki]
+
+[Wayfire Plugins Extra Wiki]: https://github.com/WayfireWM/wayfire-plugins-extra/wiki
+
 Wayfire is a 3D [Wayland] compositor, inspired by [Compiz] and based on [wlroots].
 
 It aims to create a customizable, extendable and lightweight environment without sacrificing its appearance.
