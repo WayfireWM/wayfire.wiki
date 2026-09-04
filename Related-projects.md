@@ -37,6 +37,7 @@ See also the [wlroots wiki](https://gitlab.freedesktop.org/wlroots/wlroots/-/wik
 - ~[wayfire-firedecor](https://github.com/AhoyISki/wayfire-firedecor)~ - Alternative window decoration plugin for much greater configuration
 - [cosmodecor](https://github.com/CosmicFusion/cosmodecor) - An advanced window decoration plugin for the wayfire window manager, continuation of firedecor.
 - [gtkdecor](https://github.com/mkay/gtkdecor) - AI-written decoration plugin which tries to match the native GTK theme.
+- [wf-csd-deco](https://github.com/soreau/wf-csd-deco) - Toolkit themed decorator for Wayfire. Currently decorators are GTK4 and Qt6.
 
 ### Switchers
 
