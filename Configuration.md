@@ -666,7 +666,7 @@ Available commands:
   - Display make + model (e.g. "HP Inc. HP N246v")
   - Display make + model + serial (e.g. "HP Inc. HP N246v 1CR9300Q0Y")   
   Notes:
-  - At minimum, either the connector name OR the display make+model must match.
+  - At minimum, either the connector name OR the display make+model must be used.
   - If multiple displays share the same make+model, the serial number may be added
     to uniquely identify a specific display.
 
