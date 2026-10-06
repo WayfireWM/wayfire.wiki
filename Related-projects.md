@@ -66,6 +66,7 @@ See also the [wlroots wiki](https://gitlab.freedesktop.org/wlroots/wlroots/-/wik
 - ~[wf-scud](https://gitlab.com/magus/wf-scud)~ - PaperWM-inspired window management plugin
 - ~[wf-dynspaces](https://codeberg.org/valpackett/wf-dynspaces)~ - Dynamic workspace management with fullscreen-apps-as-workspaces
 - [wayfire-toplevel-management](https://gitlab.com/wayfireplugins/windowmanager) - A more advanced version of the foreign-toplevel-management protocol.
+- [wf-menu](https://github.com/soreau/wf-menu) - A right-click-on-titlebar window management menu
 
 ## Apps
 
