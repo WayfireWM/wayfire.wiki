@@ -70,6 +70,7 @@ See also the [wlroots wiki](https://gitlab.freedesktop.org/wlroots/wlroots/-/wik
 
 ## Apps
 
+- [wf-recorder](https://github.com/ammen99/wf-recorder) - Screen recorder with many features
 - [laser-search](https://github.com/soreau/laser-search) - Search and launch applications with a stylish, intuitive, standalone application
 
 ## Setups
