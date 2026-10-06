@@ -20,7 +20,7 @@ See also the [wlroots wiki](https://gitlab.freedesktop.org/wlroots/wlroots/-/wik
 ## Panels
 
 - [Waybar](https://github.com/Alexays/Waybar) - Highly customizable Wayland bar for Wlroots based compositors, written in C++.
-- [Wf-panel (Gtk3)](https://github.com/WayfireWM/wf-shell) - A GTK4-based panel for Wayfire, written in C++.
+- [Wf-panel](https://github.com/WayfireWM/wf-shell) - A GTK4-based panel for Wayfire, written in C++.
 - [Panorama Panel](https://roundabout-host.com/roundabout/panorama-panel) - Configurable, modular and traditional desktop panel, designed for Wayfire and written in Python.
 
 ## Plugins
