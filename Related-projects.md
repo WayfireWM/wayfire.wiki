@@ -31,6 +31,9 @@ See also the [wlroots wiki](https://gitlab.freedesktop.org/wlroots/wlroots/-/wik
 - [filters](https://github.com/soreau/filters) - Apply shaders to windows or outputs via ipc scripts
 - [ammen99-plugins](https://github.com/ammen99/wayfire-plugins) - ammen99's personal plugins
 
+### Display Color Settings
+- [wayfire-hw-saturation-plugin](https://github.com/radless01/wayfire-hw-saturation-plugin) - Lets you adjust display color settings (saturation and brightness for now) on Linux, just like you can on Windows.
+
 ### Decorations
 
 - [pixdecor](https://github.com/soreau/pixdecor) - A highly configurable decorator plugin featuring antialiased rounded corners with shadows and optional animated effects
