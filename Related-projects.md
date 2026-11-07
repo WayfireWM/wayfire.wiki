@@ -52,6 +52,7 @@ See also the [wlroots wiki](https://gitlab.freedesktop.org/wlroots/wlroots/-/wik
 - [wstroke](https://github.com/dkondor/wstroke) - Port of Easystroke mouse gestures
 - ~[wf-globalgestures](https://codeberg.org/valpackett/wf-globalgestures)~ - Allow clients to handle touchpad gestures globally via a special protocol - **not maintained**
 - ~[wf-touchpad-gesture-drag](https://codeberg.org/valpackett/wf-touchpad-gesture-drag)~ - Implements 3-finger drag for multi-touch touchpads - **not maintained**
+- [waygaps](https://github.com/Ind-E/waygaps) - Allows to run arbitrary commands on cursor event (enter/leave/button/scroll) in a hot corner/edge, on any compositor implementing *wlr layer shell*, including wayfire.
 
 ### Configuration backends
 
