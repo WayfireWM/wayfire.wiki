@@ -62,6 +62,7 @@ See also the [wlroots wiki](https://gitlab.freedesktop.org/wlroots/wlroots/-/wik
 ### Other stuff
 
 - [screen-tools](https://github.com/mkay/screen-tools) - A plugin providing crosshair guides, pixel measurement, and a color picker with magnifying loupe.
+- [wf-copy-capture](github.com/soreau/wf-copy-capture) - A plugin that implements ext-image-* protocols for wayfire.
 - [wf-info](https://github.com/soreau/wf-info) - A simple wayfire plugin and program to get information from wayfire.
 - ~[wf-mod2key](https://codeberg.org/valpackett/wf-mod2key)~ - xcape style "press modifier on its own to press another key combo" plugin
 - ~[wf-wallpaper](https://codeberg.org/valpackett/wf-wallpaper)~ - Advanced wallpaper plugin
