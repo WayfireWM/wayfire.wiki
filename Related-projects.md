@@ -71,6 +71,7 @@ See also the [wlroots wiki](https://gitlab.freedesktop.org/wlroots/wlroots/-/wik
 - ~[wf-dynspaces](https://codeberg.org/valpackett/wf-dynspaces)~ - Dynamic workspace management with fullscreen-apps-as-workspaces
 - [wayfire-toplevel-management](https://gitlab.com/wayfireplugins/windowmanager) - A more advanced version of the foreign-toplevel-management protocol.
 - [wf-menu](https://github.com/soreau/wf-menu) - A right-click-on-titlebar window management menu
+- [keyboard-state](https://gitlab.com/wayfireplugins/keyboard-state) - A plugin to track the active keyboard's device name, layout, Caps Lock state, and Num Lock state.
 
 ## Apps
 
